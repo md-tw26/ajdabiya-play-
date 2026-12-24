@@ -1,10 +1,14 @@
 """Walks through the app on an Android phone (a real one, or an emulator) with adb.
 
-    python .github/android_tour.py AjdabiyaPlay.apk shots
+    python .github/android_tour.py emulator.apk shots
 
-The server must be running with its sample data. Signs in as a sample captain,
-books a pitch, pays from the wallet, sends a message and opens a shared link.
-Saves a picture of every step and fails when a step or the app itself fails.
+The server must be running with its sample data. The walk is what a new person
+does: opens the app while it cannot see the server, lets it look for the server
+on the network, signs in as a sample captain, books a pitch and pays, writes a
+message, opens a shared link, and starts the app again.
+
+Saves a picture of every step. Fails when a step fails or the app reports an
+error in the phone's log.
 """
 
 import json
@@ -17,143 +21,206 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 APP = "ly.ajdabiyaplay.app"
-API = "http://127.0.0.1:8000/api/v1"
+SCREEN = f"{APP}/com.example.ajdabiya_play.MainActivity"
+WALL = ["-p", "tcp", "--dport", "8000", "-j", "DROP"]
+
 shots = Path("shots")
+count = 0
 
 
-def adb(*args, binary=False, check=True):
+def adb(*args, check=True):
     done = subprocess.run(["adb", *args], capture_output=True, timeout=180)
     if check and done.returncode:
         raise SystemExit(f"adb {' '.join(args)}\n{done.stdout.decode()}{done.stderr.decode()}")
-    return done.stdout if binary else done.stdout.decode(errors="replace")
+    return done.stdout
 
 
-def nodes():
-    """Everything on the screen that has words: (words, centre x, centre y)."""
-    for _ in range(6):
-        adb("shell", "uiautomator dump /sdcard/screen.xml", check=False)
-        text = adb("shell", "cat /sdcard/screen.xml", check=False)
+def shell(*args, check=True):
+    return adb("shell", *args, check=check).decode(errors="replace")
+
+
+# ------------------------------------------------------------- the screen ----
+
+
+class Thing:
+    """Something on the screen that has words."""
+
+    def __init__(self, node):
+        self.words = "\n".join(filter(None, (node.get("text"), node.get("content-desc"), node.get("hint"))))
+        # The invisible marks that keep numbers in order are not words.
+        self.words = re.sub("[\u200e\u200f\u2066-\u2069]", "", self.words)
+        left, top, right, bottom = map(int, re.findall(r"-?\d+", node.get("bounds")))
+        self.x, self.y = (left + right) // 2, (top + bottom) // 2
+        self.size = max(right - left, 0) * max(bottom - top, 0)
+
+
+def look():
+    for _ in range(8):
+        shell("uiautomator dump /sdcard/screen.xml", check=False)
+        text = shell("cat /sdcard/screen.xml", check=False)
         try:
             tree = ET.fromstring(text[text.index("<") :])
-            break
         except (ValueError, ET.ParseError):
             time.sleep(1.5)  # still moving
-    else:
-        return []
-    found = []
-    for node in tree.iter("node"):
-        words = " ".join(filter(None, (node.get("text"), node.get("content-desc"), node.get("hint"))))
-        left, top, right, bottom = map(int, re.findall(r"-?\d+", node.get("bounds")))
-        if words and right > left and bottom > top:
-            found.append((words, (left + right) // 2, (top + bottom) // 2, (right - left) * (bottom - top)))
-    return found
+            continue
+        return [t for t in map(Thing, tree.iter("node")) if t.words and t.size]
+    return []
 
 
-def find(*choices, wait=25):
-    """The smallest thing on the screen that says one of these."""
+def match(things, words, low):
+    """What says exactly these words, or else contains them. The smallest wins."""
+    if low:  # only the bar at the bottom
+        things = [t for t in things if t.y > 2000]
+    exact = [t for t in things if words in t.words.split("\n")]
+    return sorted(exact or [t for t in things if words in t.words], key=lambda t: t.size)
+
+
+def find(words, wait=25, low=False):
     end = time.time() + wait
     while True:
-        seen = nodes()
-        for choice in choices:
-            hits = sorted((n for n in seen if choice in n[0]), key=lambda n: n[3])
-            if hits:
-                return hits[0]
+        things = look()
+        if hits := match(things, words, low):
+            return hits[0]
         if time.time() > end:
-            shot("not-found")
-            raise SystemExit(f"Not on the screen: {choices}\nThere is: {[n[0][:60] for n in seen]}")
+            picture("not-found")
+            raise SystemExit(f"Not on the screen: {words}\nThere is: {[t.words[:50] for t in things]}")
         time.sleep(1)
 
 
-def tap(*choices, wait=25, rest=1.5):
-    _, x, y, _ = find(*choices, wait=wait)
-    adb("shell", "input", "tap", str(x), str(y))
+def tap(words, wait=25, low=False, rest=1.5):
+    thing = find(words, wait, low)
+    shell("input", "tap", str(thing.x), str(thing.y))
     time.sleep(rest)
 
 
-def has(*choices):
-    return any(choice in n[0] for n in nodes() for choice in choices)
+def picture(name):
+    global count
+    count += 1
+    (shots / f"{count:02d}-{name}.png").write_bytes(adb("exec-out", "screencap", "-p"))
+    print(f"{count:2d} {name}", flush=True)
 
 
-number = 0
-
-
-def shot(name):
-    global number
-    number += 1
-    (shots / f"{number:02d}-{name}.png").write_bytes(adb("exec-out", "screencap", "-p", binary=True))
-    print("step", number, name, flush=True)
-
-
-def scroll_to(*choices, tries=8):
-    for _ in range(tries):
-        if has(*choices):
-            return
-        adb("shell", "input", "swipe", "540", "1500", "540", "900", "300")
-        time.sleep(1)
-    raise SystemExit(f"Never came into view: {choices}")
-
-
-def walk(apk):
-    adb("install", "-r", apk)
-    adb("shell", "settings", "put", "global", "window_animation_scale", "0")
-    adb("logcat", "-c")
-    adb("shell", "am", "start", "-W", "-n", f"{APP}/com.example.ajdabiya_play.MainActivity")
-    find("تجريبياً", "sample account", wait=90)
-    shot("sign-in")
-    tap("تجريبياً", "sample account")
-    tap("يوسف المبروك", "Youssef")
-    find("العب", "Play", wait=40)
-    time.sleep(3)
-    shot("home")
-
-    tap("العب", "Play")
-    find("ملعب الواحة", "Waha", wait=30)
-    shot("pitches")
-    tap("ملعب الواحة", "Waha", rest=2.5)
-    shot("pitch")
-    tap("احجز الآن", "Book now", rest=2.5)
-    shot("times")
-    days = [
-        n
-        for n in nodes()
-        if re.search(r"(يناير|ديسمبر|فبراير|January|December|February)", n[0]) and n[3] < 90000
-    ]
-    if len(days) > 2:  # the day after tomorrow has every hour free
-        adb("shell", "input", "tap", str(days[2][1]), str(days[2][2]))
-        time.sleep(2)
-    tap("6:00", "7:00", "8:00", rest=1)
-    tap("تابع", "Continue", rest=3)
-    find("ادفع وأكّد", "Pay and confirm")
-    shot("payment")
-    tap("ادفع وأكّد", "Pay and confirm", rest=3)
-    find("تم تأكيد حجزك", "confirmed")
-    shot("booked")
-    tap("إغلاق", "Close")
-
-    adb("shell", "input", "keyevent", "BACK") if not has("الرسائل", "Messages") else None
-    tap("الرسائل", "Messages", "Chat", rest=2.5)
-    shot("inbox")
-
-    venue = json.load(urllib.request.urlopen(f"{API}/venues/"))["venues"][0]["id"]
-    adb("shell", "am", "start", "-a", "android.intent.action.VIEW", "-d", f"ajdabiyaplay://open/v/{venue}")
-    find("ساعات العمل", "Opening hours", "Hours", wait=20)
-    shot("shared-link")
-    adb("shell", "input", "keyevent", "BACK")
+def back():
+    shell("input", "keyevent", "BACK")
     time.sleep(1.5)
-    shot("after-back")
+
+
+def to_the_bar():
+    """Back until the bar with the five tabs is there."""
+    for _ in range(5):
+        if match(look(), "حسابي", low=True):
+            return
+        back()
+    raise SystemExit("The bar at the bottom did not come back")
+
+
+# --------------------------------------------------------------- the walk ----
+
+
+def wall(up):
+    """Hides the server from the phone, the way another network would."""
+    subprocess.run(["sudo", "iptables", "-I" if up else "-D", "INPUT", *WALL], check=True)
+
+
+def open_app():
+    shell("am", "start", "-W", "-n", SCREEN)
+
+
+def meet_the_server():
+    wall(up=True)
+    try:
+        open_app()
+        find("أين الخادم؟", wait=90)
+        picture("no-server-yet")
+        tap("ابحث عن الخادم")
+        picture("server-sheet")
+    finally:
+        wall(up=False)
+    tap("ابحث عنه في هذه الشبكة", rest=0)
+    find("اختر حساباً تجريبياً", wait=30)
+    picture("found-it")
+
+
+def sign_in():
+    tap("اختر حساباً تجريبياً")
+    tap("يوسف المبروك")
+    find("العب", wait=40, low=True)
+    time.sleep(3)
+    picture("home")
+
+
+def book_a_pitch():
+    tap("العب", low=True)
+    find("ملعب الواحة الخماسي")
+    picture("pitches")
+    tap("ملعب الواحة الخماسي", rest=2.5)
+    picture("pitch")
+    tap("احجز الآن", rest=2.5)
+    days = [t for t in look() if re.search(r"^\S+ \d+ (ديسمبر|يناير|فبراير|\S+)( \d{4})?\n", t.words)]
+    shell("input", "tap", str(days[2].x), str(days[2].y))  # nobody has booked it yet
+    time.sleep(2)
+    hours = [t for t in look() if re.fullmatch(r"\d+:00 [صم](\n.*)?", t.words, re.S)]
+    shell("input", "tap", str(hours[-1].x), str(hours[-1].y))
+    time.sleep(1)
+    picture("time-chosen")
+    tap("تابع", rest=3)
+    find("ادفع وأكّد")
+    picture("payment")
+    tap("ادفع وأكّد", rest=3)
+    find("تم تأكيد حجزك")
+    picture("booked")
+    tap("إغلاق")
+    to_the_bar()
+
+
+def write_a_message():
+    tap("الرسائل", low=True, rest=2.5)
+    picture("messages")
+    tap("نسور أجدابيا", rest=2.5)
+    tap("اكتب رسالة…")
+    shell("input", "text", "Salam%sfrom%sAndroid")
+    time.sleep(1)
+    picture("writing")
+    tap("إرسال", rest=2)
+    find("Salam from Android")
+    picture("sent")
+    back()  # the keyboard
+    to_the_bar()
+
+
+def follow_a_link():
+    answer = urllib.request.urlopen("http://127.0.0.1:8000/api/v1/venues/")  # noqa: S310
+    venue = json.load(answer)["venues"][0]
+    shell("am", "start", "-a", "android.intent.action.VIEW", "-d", f"ajdabiyaplay://open/v/{venue['id']}")
+    find("ساعات العمل")
+    picture("shared-link")
+    back()
+    to_the_bar()
+
+
+def start_again():
+    shell("am", "force-stop", APP)
+    open_app()
+    find("العب", wait=60, low=True)
+    time.sleep(3)
+    tap("حسابي", low=True, rest=2.5)
+    picture("still-signed-in")
 
 
 def trouble():
-    log = adb("logcat", "-d", "-v", "brief")
-    lines = [n for n in log.splitlines() if re.search(r"E/flutter|FATAL EXCEPTION|ANR in " + APP, n)]
-    return lines[:60]
+    log = adb("logcat", "-d", "-v", "brief").decode(errors="replace").splitlines()
+    return [n for n in log if re.search(rf"E/flutter|FATAL EXCEPTION|ANR in {APP}", n)][:60]
 
 
 if __name__ == "__main__":
     shots = Path(sys.argv[2])
     shots.mkdir(parents=True, exist_ok=True)
+    adb("install", "-r", sys.argv[1])
+    shell("settings", "put", "global", "window_animation_scale", "0")
+    adb("logcat", "-c")
     try:
-        walk(sys.argv[1])
+        for step in (meet_the_server, sign_in, book_a_pitch, write_a_message, follow_a_link, start_again):
+            step()
     finally:
         problems = trouble()
         print("\n".join(problems) or "No errors in the phone's log.")

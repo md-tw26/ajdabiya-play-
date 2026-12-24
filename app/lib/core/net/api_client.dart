@@ -15,7 +15,6 @@ import 'package:flutter/foundation.dart';
 class ApiClient {
   ApiClient({required this.address, required this.store, Dio? dio}) : _dio = dio ?? Dio() {
     _dio.options = BaseOptions(
-      connectTimeout: const Duration(seconds: 10),
       receiveTimeout: const Duration(seconds: 25),
       // Statuses are read below, together with the server's own error code.
       validateStatus: (int? status) => true,
@@ -156,6 +155,8 @@ class ApiClient {
   }) async {
     final String? key = keyed ? _keys?.access : null;
     final Object? data = body is Object Function() ? body() : body;
+    // A guess is right at once or not at all, so do not wait long for it.
+    _dio.options.connectTimeout = Duration(seconds: address.guessed ? 3 : 10);
     try {
       final Response<Object?> r = await _dio.request<Object?>(
         '${address.base}/api/v1$path',

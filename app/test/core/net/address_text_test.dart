@@ -15,4 +15,29 @@ void main() {
       expect(readAddress(bad), isNull, reason: '"$bad"');
     }
   });
+
+  test('the other computers on a home network, the nearest first', () {
+    final List<String> all = neighbours('192.168.1.7');
+    expect(all.take(4), <String>['192.168.1.6', '192.168.1.8', '192.168.1.5', '192.168.1.9']);
+    expect(all, hasLength(253));
+    expect(all.toSet(), hasLength(253));
+    expect(all, isNot(contains('192.168.1.7')));
+    expect(all, containsAll(<String>['192.168.1.1', '192.168.1.254']));
+    expect(neighbours('10.0.2.16'), contains('10.0.2.2'));
+    expect(neighbours('172.20.10.1'), contains('172.20.10.4'));
+  });
+
+  test('strangers are left alone', () {
+    for (final String own in <String>[
+      '8.8.8.8',
+      '100.70.1.2',
+      '172.32.0.5',
+      '169.254.3.4',
+      'fe80::1',
+      '',
+      '1.2.3',
+    ]) {
+      expect(neighbours(own), isEmpty, reason: own);
+    }
+  });
 }

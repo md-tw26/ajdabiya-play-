@@ -18,3 +18,27 @@ String? readAddress(String typed) {
   final bool bare = uri.scheme == 'http' && !uri.hasPort;
   return tidyAddress((bare ? uri.replace(port: 8000) : uri).toString());
 }
+
+/// The other addresses of the home network that [own] is on, the nearest
+/// first, because a router hands them out in order. Empty when [own]
+/// ("192.168.1.7") is not an address of a home network.
+List<String> neighbours(String own) {
+  final List<int> part = <int>[for (final String p in own.split('.')) int.tryParse(p) ?? -1];
+  if (part.length != 4 || part.any((int p) => p < 0 || p > 255)) {
+    return const <String>[];
+  }
+  final bool home = switch (part) {
+    [192, 168, _, _] || [10, _, _, _] => true,
+    [172, final int second, _, _] => second >= 16 && second <= 31,
+    _ => false,
+  };
+  if (!home) {
+    return const <String>[];
+  }
+  final String net = part.take(3).join('.');
+  return <String>[
+    for (int step = 1; step < 255; step++)
+      for (final int last in <int>[part[3] - step, part[3] + step])
+        if (last >= 1 && last <= 254) '$net.$last',
+  ];
+}

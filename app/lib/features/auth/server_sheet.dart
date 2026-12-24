@@ -3,10 +3,11 @@ import 'dart:async';
 import 'package:ajdabiya_play/app/app_state.dart';
 import 'package:ajdabiya_play/app/l10n.dart';
 import 'package:ajdabiya_play/core/net/address_text.dart';
+import 'package:ajdabiya_play/core/net/find_server.dart';
 import 'package:ajdabiya_play/core/theme/material.dart';
 import 'package:ajdabiya_play/core/ui/ui.dart';
 
-/// Where the server is, for people who run it themselves while developing.
+/// Where the server is, for people who run it on their own computer.
 /// Apps built with an address (`--dart-define=API_URL=…`) never show this.
 Future<void> showServerSheet(BuildContext context) => showUiSheet<void>(
   context,
@@ -22,13 +23,36 @@ class _ServerForm extends StatefulWidget {
 }
 
 class _ServerFormState extends State<_ServerForm> {
-  late final TextEditingController _address = TextEditingController(text: context.app.address.base);
+  late final TextEditingController _address = TextEditingController(
+    text: context.app.address.guessed ? '' : context.app.address.base,
+  );
   String? _problem;
+  bool _looking = false;
+  bool _notFound = false;
 
   @override
   void dispose() {
     _address.dispose();
     super.dispose();
+  }
+
+  Future<void> _find() async {
+    setState(() {
+      _looking = true;
+      _notFound = false;
+    });
+    final String? base = await findServer();
+    if (!mounted) {
+      return;
+    }
+    if (base != null) {
+      _connect(base);
+      return;
+    }
+    setState(() {
+      _looking = false;
+      _notFound = true;
+    });
   }
 
   void _save() {
@@ -37,6 +61,10 @@ class _ServerFormState extends State<_ServerForm> {
       setState(() => _problem = context.t('هذا ليس عنواناً صحيحاً', 'This is not a valid address'));
       return;
     }
+    _connect(base);
+  }
+
+  void _connect(String base) {
     final AppState app = context.app;
     Navigator.of(context).pop();
     unawaited(app.moveTo(base));
@@ -50,15 +78,41 @@ class _ServerFormState extends State<_ServerForm> {
       children: <Widget>[
         Text(
           context.t(
-            'على هاتف حقيقي اكتب عنوان جهاز الكمبيوتر الذي يعمل عليه الخادم. يجب أن يكون الاثنان على شبكة الواي فاي نفسها.',
-            'On a real phone, type the address of the computer that runs the server. Both must be on the same Wi-Fi.',
+            'التطبيق يحتاج الحاسوب الذي يعمل عليه start_server. يجب أن يكون الهاتف والحاسوب على شبكة الواي فاي نفسها.',
+            'The app needs the computer that runs start_server. The phone and the computer must be on the same Wi-Fi.',
           ),
           style: context.tMuted,
         ),
         const SizedBox(height: 16),
+        if (canFindServer) ...<Widget>[
+          UiButton(
+            label: _looking
+                ? context.t('أبحث في الشبكة…', 'Looking…')
+                : context.t('ابحث عنه في هذه الشبكة', 'Find it on this network'),
+            icon: Icons.search_rounded,
+            variant: UiButtonVariant.gradient,
+            size: UiButtonSize.lg,
+            expand: true,
+            loading: _looking,
+            onPressed: () => unawaited(_find()),
+          ),
+          if (_notFound) ...<Widget>[
+            const SizedBox(height: 12),
+            UiAlert(
+              variant: UiAlertVariant.warning,
+              icon: Icons.search_off_rounded,
+              title: context.t('لم أجده على هذه الشبكة', 'It is not on this network'),
+              description: context.t(
+                'تأكد أن نافذة start_server مفتوحة على الحاسوب، وأن الهاتف على الواي فاي لا على بيانات الجوال، وأن Windows سمح لبرنامج Python بالشبكة الخاصة.',
+                'Check that the start_server window is open on the computer, that the phone uses Wi-Fi and not mobile data, and that Windows allowed Python on private networks.',
+              ),
+            ),
+          ],
+          const SizedBox(height: 20),
+        ],
         UiTextField(
           controller: _address,
-          label: context.t('العنوان', 'Address'),
+          label: context.t('أو اكتب العنوان الظاهر في نافذته', 'Or type the address its window shows'),
           hint: '192.168.1.5:8000',
           errorText: _problem,
           textDirection: TextDirection.ltr,
@@ -70,10 +124,10 @@ class _ServerFormState extends State<_ServerForm> {
         const SizedBox(height: 16),
         UiButton(
           label: context.t('اتصال', 'Connect'),
-          variant: UiButtonVariant.gradient,
+          variant: canFindServer ? UiButtonVariant.outline : UiButtonVariant.gradient,
           size: UiButtonSize.lg,
           expand: true,
-          onPressed: _save,
+          onPressed: _looking ? null : _save,
         ),
       ],
     );

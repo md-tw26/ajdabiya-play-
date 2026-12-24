@@ -239,6 +239,54 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
+  /// A copy for trying asks where the server is; the released app knows, so
+  /// there it can only be the connection.
+  Widget _lostServer(BuildContext context) {
+    final AppState app = context.app;
+    final bool ask = app.address.guessed;
+    return UiAlert(
+      variant: ask ? UiAlertVariant.info : UiAlertVariant.warning,
+      icon: ask ? Icons.dns_outlined : Icons.wifi_off_rounded,
+      title: ask
+          ? context.t('أين الخادم؟', 'Where is the server?')
+          : context.t('لا يوجد اتصال بالخادم', 'Could not reach the server'),
+      description: ask
+          ? context.t(
+              'هذه نسخة للتجربة. شغّل start_server على حاسوبك، واجعل الهاتف على شبكة الواي فاي نفسها.',
+              'This is a copy for trying. Run start_server on your computer and put the phone on the same Wi-Fi.',
+            )
+          : context.t('تحقق من الإنترنت ثم أعد المحاولة.', 'Check your internet, then try again.'),
+      action: Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: <Widget>[
+          if (ask)
+            UiButton(
+              label: context.t('ابحث عن الخادم', 'Find the server'),
+              icon: Icons.search_rounded,
+              variant: UiButtonVariant.secondary,
+              size: UiButtonSize.sm,
+              onPressed: () => unawaited(showServerSheet(context)),
+            ),
+          UiButton(
+            label: context.t('أعد المحاولة', 'Try again'),
+            icon: Icons.refresh_rounded,
+            variant: ask ? UiButtonVariant.ghost : UiButtonVariant.secondary,
+            size: UiButtonSize.sm,
+            onPressed: () => unawaited(app.auth.loadSetup()),
+          ),
+          if (app.address.editable && !ask)
+            UiButton(
+              label: context.t('عنوان الخادم', 'Server address'),
+              variant: UiButtonVariant.ghost,
+              size: UiButtonSize.sm,
+              onPressed: () => unawaited(showServerSheet(context)),
+            ),
+        ],
+      ),
+    );
+  }
+
   /// The server cannot be reached, or it runs in test mode with sample data.
   Widget _serverNotice(BuildContext context, {required bool busy}) {
     final AppState app = context.app;
@@ -246,35 +294,7 @@ class _LoginScreenState extends State<LoginScreen> {
       on: <Listenable>[app.auth],
       builder: (BuildContext context) {
         if (app.auth.setupLoad.failure != null) {
-          return UiAlert(
-            variant: UiAlertVariant.warning,
-            icon: Icons.wifi_off_rounded,
-            title: context.t('لا يوجد اتصال بالخادم', 'Could not reach the server'),
-            description: context.t(
-              'تحقق من الإنترنت ثم أعد المحاولة.',
-              'Check your internet, then try again.',
-            ),
-            action: Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: <Widget>[
-                UiButton(
-                  label: context.t('أعد المحاولة', 'Try again'),
-                  icon: Icons.refresh_rounded,
-                  variant: UiButtonVariant.secondary,
-                  size: UiButtonSize.sm,
-                  onPressed: () => unawaited(app.auth.loadSetup()),
-                ),
-                if (app.address.editable)
-                  UiButton(
-                    label: context.t('عنوان الخادم', 'Server address'),
-                    variant: UiButtonVariant.ghost,
-                    size: UiButtonSize.sm,
-                    onPressed: () => unawaited(showServerSheet(context)),
-                  ),
-              ],
-            ),
-          );
+          return _lostServer(context);
         }
         final List<DemoAccount> demo = app.auth.rules.demo;
         if (demo.isEmpty) {
