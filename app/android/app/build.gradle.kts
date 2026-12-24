@@ -56,6 +56,13 @@ android {
         }
     }
 
+    // A copy for trying on phones (build_apk makes it): it may also talk to a
+    // server on the same Wi-Fi, which has no https, and it is packed small.
+    if (project.hasProperty("trial")) {
+        sourceSets.getByName("release").manifest.srcFile("src/profile/AndroidManifest.xml")
+        packaging.jniLibs.useLegacyPackaging = true
+    }
+
     buildTypes {
         release {
             // Without key.properties this is a trial copy: do not hand it out.

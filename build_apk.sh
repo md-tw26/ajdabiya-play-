@@ -12,8 +12,8 @@ if [ -n "$1" ]; then
   flutter build apk --release --target-platform android-arm,android-arm64 "--dart-define=API_URL=$1"
   cp build/app/outputs/flutter-apk/app-release.apk ../AjdabiyaPlay.apk
 else
-  flutter build apk --profile --target-platform android-arm,android-arm64
-  cp build/app/outputs/flutter-apk/app-profile.apk ../AjdabiyaPlay.apk
+  flutter build apk --release --android-project-arg=trial=true --target-platform android-arm,android-arm64
+  cp build/app/outputs/flutter-apk/app-release.apk ../AjdabiyaPlay.apk
 fi
 echo
 echo "Ready: AjdabiyaPlay.apk in the project folder. Send it to the phone and open it there."

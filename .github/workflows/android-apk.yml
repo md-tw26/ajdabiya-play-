@@ -63,18 +63,14 @@ jobs:
           SERVER: ${{ inputs.server }}
         run: |
           phones="android-arm,android-arm64"
-          if [ -n "$SERVER" ]; then
-            flutter build apk --release --target-platform "$phones" "--dart-define=API_URL=$SERVER"
-            mv build/app/outputs/flutter-apk/app-release.apk AjdabiyaPlay.apk
-          else
-            flutter build apk --profile --target-platform "$phones"
-            mv build/app/outputs/flutter-apk/app-profile.apk AjdabiyaPlay.apk
-          fi
+          if [ -n "$SERVER" ]; then kind="--dart-define=API_URL=$SERVER"; else kind="--android-project-arg=trial=true"; fi
+          flutter build apk --release --target-platform "$phones" "$kind"
+          mv build/app/outputs/flutter-apk/app-release.apk AjdabiyaPlay.apk
           ls -l AjdabiyaPlay.apk
       - name: Build for the emulator
         run: |
-          flutter build apk --profile --target-platform android-x64
-          mv build/app/outputs/flutter-apk/app-profile.apk emulator.apk
+          flutter build apk --release --target-platform android-x64 --android-project-arg=trial=true
+          mv build/app/outputs/flutter-apk/app-release.apk emulator.apk
       - uses: actions/upload-artifact@v7
         with:
           name: apk
@@ -104,13 +100,17 @@ jobs:
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-          PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"
+          # Without this the two tools look for the phone in different folders.
+          export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"
           image="system-images;android-34;default;x86_64"
-          yes | sdkmanager --licenses > /dev/null || true
+          yes 2>/dev/null | sdkmanager --licenses > /dev/null || true
           sdkmanager --install emulator platform-tools "$image" > /dev/null
           echo no | avdmanager create avd --force --name phone --package "$image" --device pixel_6
+          emulator -accel-check || true
           nohup emulator -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 > emulator.log 2>&1 &
-          timeout 300 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 1; done'
+          timeout 420 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 1; done' \
+            || { tail -40 emulator.log; exit 1; }
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
       - name: Walk through the app
         run: python .github/android_tour.py emulator.apk shots
@@ -118,6 +118,7 @@ jobs:
         if: always()
         with:
           name: shots
+          if-no-files-found: ignore
           path: |
             shots
             server.log
@@ -134,6 +135,11 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           name: apk
+      - uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          name: shots
+          path: walk
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
@@ -142,4 +148,5 @@ jobs:
         run: |
           note="Built from ${GITHUB_SHA::7}. Walk through the app on an Android emulator: $TRIED."
           gh release delete android --cleanup-tag --yes || true
-          gh release create android AjdabiyaPlay.apk --target "$GITHUB_SHA" --title "AjdabiyaPlay for Android" --notes "$note"
+          mkdir -p walk && (cd walk && zip -qr ../walk.zip .) || true
+          gh release create android AjdabiyaPlay.apk $(ls walk.zip 2>/dev/null) --target "$GITHUB_SHA" --title "AjdabiyaPlay for Android" --notes "$note"

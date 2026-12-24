@@ -20,9 +20,9 @@ if errorlevel 1 goto failed
 goto done
 
 :trial
-call flutter build apk --profile --target-platform android-arm,android-arm64
+call flutter build apk --release --android-project-arg=trial=true --target-platform android-arm,android-arm64
 if errorlevel 1 goto failed
-copy /y "build\app\outputs\flutter-apk\app-profile.apk" "..\AjdabiyaPlay.apk" >nul
+copy /y "build\app\outputs\flutter-apk\app-release.apk" "..\AjdabiyaPlay.apk" >nul
 if errorlevel 1 goto failed
 
 :done
