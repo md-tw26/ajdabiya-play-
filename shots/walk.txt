@@ -1,0 +1,4 @@
+No errors in the phone's log.
+adb shell am start -W -n ly.ajdabiyaplay.app/com.example.ajdabiya_play.MainActivity
+Starting: Intent { cmp=ly.ajdabiyaplay.app/com.example.ajdabiya_play.MainActivity }
+
