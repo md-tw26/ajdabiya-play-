@@ -43,7 +43,7 @@ def shell(*args, check=True):
 
 
 class Thing:
-    """Something on the screen that has words."""
+    """Something on the screen that has words, or a box to write in."""
 
     def __init__(self, node):
         self.words = "\n".join(filter(None, (node.get("text"), node.get("content-desc"), node.get("hint"))))
@@ -52,6 +52,8 @@ class Thing:
         left, top, right, bottom = map(int, re.findall(r"-?\d+", node.get("bounds")))
         self.x, self.y = (left + right) // 2, (top + bottom) // 2
         self.size = max(right - left, 0) * max(bottom - top, 0)
+        self.works = node.get("clickable") == "true" and node.get("enabled") == "true"
+        self.box = "EditText" in node.get("class", "")
 
 
 def look():
@@ -63,7 +65,7 @@ def look():
         except (ValueError, ET.ParseError):
             time.sleep(1.5)  # still moving
             continue
-        return [t for t in map(Thing, tree.iter("node")) if t.words and t.size]
+        return [t for t in map(Thing, tree.iter("node")) if (t.words or t.box) and t.size]
     return []
 
 
@@ -87,10 +89,13 @@ def find(words, wait=25, low=False):
         time.sleep(1)
 
 
-def tap(words, wait=25, low=False, rest=1.5):
-    thing = find(words, wait, low)
+def touch(thing, rest=1.5):
     shell("input", "tap", str(thing.x), str(thing.y))
     time.sleep(rest)
+
+
+def tap(words, wait=25, low=False, rest=1.5):
+    touch(find(words, wait, low), rest)
 
 
 def picture(name):
@@ -151,17 +156,15 @@ def sign_in():
 
 def book_a_pitch():
     tap("العب", low=True)
-    find("ملعب الواحة الخماسي")
+    find("أرينا أجدابيا المغطاة")
     picture("pitches")
-    tap("ملعب الواحة الخماسي", rest=2.5)
+    tap("أرينا أجدابيا المغطاة", rest=2.5)
     picture("pitch")
     tap("احجز الآن", rest=2.5)
-    days = [t for t in look() if re.search(r"^\S+ \d+ (ديسمبر|يناير|فبراير|\S+)( \d{4})?\n", t.words)]
-    shell("input", "tap", str(days[2].x), str(days[2].y))  # nobody has booked it yet
-    time.sleep(2)
-    hours = [t for t in look() if re.fullmatch(r"\d+:00 [صم](\n.*)?", t.words, re.S)]
-    shell("input", "tap", str(hours[-1].x), str(hours[-1].y))
-    time.sleep(1)
+    days = [t for t in look() if t.works and re.match(r"\S+ \d+ \S+( \d{4})?\n", t.words)]
+    touch(days[2], rest=2)  # the day after tomorrow has free hours
+    hours = [t for t in look() if t.works and re.match(r"\d+:00 [صم]", t.words)]
+    touch(hours[len(hours) // 2], rest=1)
     picture("time-chosen")
     tap("تابع", rest=3)
     find("ادفع وأكّد")
@@ -177,7 +180,8 @@ def write_a_message():
     tap("الرسائل", low=True, rest=2.5)
     picture("messages")
     tap("نسور أجدابيا", rest=2.5)
-    tap("اكتب رسالة…")
+    find("إرسال")
+    touch([t for t in look() if t.box][-1])
     shell("input", "text", "Salam%sfrom%sAndroid")
     time.sleep(1)
     picture("writing")
@@ -189,7 +193,7 @@ def write_a_message():
 
 
 def follow_a_link():
-    answer = urllib.request.urlopen("http://127.0.0.1:8000/api/v1/venues/")  # noqa: S310
+    answer = urllib.request.urlopen("http://127.0.0.1:8000/api/v1/venues/")
     venue = json.load(answer)["venues"][0]
     shell("am", "start", "-a", "android.intent.action.VIEW", "-d", f"ajdabiyaplay://open/v/{venue['id']}")
     find("ساعات العمل")
