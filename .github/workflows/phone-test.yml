@@ -1,0 +1,51 @@
+name: Phone test (temporary)
+on:
+  push:
+    branches: [phone-test]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  try:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: a34-swiftshader, api: 34, gpu: swiftshader_indirect}
+          - {name: a34-guest, api: 34, gpu: guest}
+          - {name: a30-swiftshader, api: 30, gpu: swiftshader_indirect}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.13"}
+      - uses: actions/download-artifact@v8
+        with: {name: apk, run-id: 51687321178, github-token: "${{ github.token }}"}
+      - name: Server
+        run: |
+          ./start_server.sh > server.log 2>&1 &
+          for i in $(seq 180); do curl -sf http://127.0.0.1:8000/api/v1/health/ && exit 0; sleep 1; done; cat server.log; exit 1
+      - name: Phone
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"
+          export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"
+          image="system-images;android-${{ matrix.api }};default;x86_64"
+          yes 2>/dev/null | sdkmanager --licenses > /dev/null || true
+          sdkmanager --install emulator platform-tools "$image" > /dev/null
+          echo no | avdmanager create avd --force --name phone --package "$image" --device pixel_6
+          nohup emulator -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -gpu ${{ matrix.gpu }} -memory 4096 > emulator.log 2>&1 &
+          timeout 420 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 1; done' || { tail -40 emulator.log; exit 1; }
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+      - name: Walk
+        run: python .github/android_tour.py emulator.apk shots 2>&1 | tee walk.txt; exit ${PIPESTATUS[0]}
+      - name: Keep the pictures
+        if: always()
+        run: |
+          mkdir -p shots; cp emulator.log server.log walk.txt shots/ 2>/dev/null || true
+          git config user.name ci; git config user.email ci@example.com
+          git checkout -q --orphan shots; git rm -rqf --cached . ; git add -f shots; git commit -qm shots
+          git push -qf origin HEAD:refs/heads/shots-${{ matrix.name }}

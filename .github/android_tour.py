@@ -28,8 +28,11 @@ shots = Path("shots")
 count = 0
 
 
-def adb(*args, check=True):
-    done = subprocess.run(["adb", *args], capture_output=True, timeout=180)
+def adb(*args, check=True, wait=60):
+    try:
+        done = subprocess.run(["adb", *args], capture_output=True, timeout=wait, check=False)
+    except subprocess.TimeoutExpired:
+        raise SystemExit(f"The phone stopped answering at: adb {' '.join(args)}") from None
     if check and done.returncode:
         raise SystemExit(f"adb {' '.join(args)}\n{done.stdout.decode()}{done.stderr.decode()}")
     return done.stdout
@@ -161,6 +164,7 @@ def book_a_pitch():
     tap("أرينا أجدابيا المغطاة", rest=2.5)
     picture("pitch")
     tap("احجز الآن", rest=2.5)
+    picture("times")
     days = [t for t in look() if t.works and re.match(r"\S+ \d+ \S+( \d{4})?\n", t.words)]
     touch(days[2], rest=2)  # the day after tomorrow has free hours
     hours = [t for t in look() if t.works and re.match(r"\d+:00 [صم]", t.words)]
@@ -180,7 +184,7 @@ def write_a_message():
     tap("الرسائل", low=True, rest=2.5)
     picture("messages")
     tap("نسور أجدابيا", rest=2.5)
-    find("إرسال")
+    find("أرسل كرة")
     touch([t for t in look() if t.box][-1])
     shell("input", "text", "Salam%sfrom%sAndroid")
     time.sleep(1)
@@ -211,21 +215,26 @@ def start_again():
     picture("still-signed-in")
 
 
-def trouble():
-    log = adb("logcat", "-d", "-v", "brief").decode(errors="replace").splitlines()
-    return [n for n in log if re.search(rf"E/flutter|FATAL EXCEPTION|ANR in {APP}", n)][:60]
+def trouble(log):
+    lines = log.read_text(errors="replace").splitlines()
+    return [n for n in lines if re.search(rf"E/flutter|FATAL EXCEPTION|ANR in {APP}", n)][:60]
 
 
 if __name__ == "__main__":
     shots = Path(sys.argv[2])
     shots.mkdir(parents=True, exist_ok=True)
-    adb("install", "-r", sys.argv[1])
+    adb("install", "-r", sys.argv[1], wait=180)
     shell("settings", "put", "global", "window_animation_scale", "0")
     adb("logcat", "-c")
-    try:
-        for step in (meet_the_server, sign_in, book_a_pitch, write_a_message, follow_a_link, start_again):
-            step()
-    finally:
-        problems = trouble()
-        print("\n".join(problems) or "No errors in the phone's log.")
+    log = shots / "phone.log"
+    with log.open("wb") as file:
+        listening = subprocess.Popen(["adb", "logcat", "-v", "brief"], stdout=file)
+        try:
+            for step in (meet_the_server, sign_in, book_a_pitch, write_a_message, follow_a_link, start_again):
+                step()
+        finally:
+            time.sleep(1)
+            listening.kill()
+            problems = trouble(log)
+            print("\n".join(problems) or "No errors in the phone's log.")
     sys.exit(bool(problems))
