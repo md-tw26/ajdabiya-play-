@@ -1,0 +1,9 @@
+# Your computer: the server, a built-in PostgreSQL, and the tests.
+-r requirements.txt
+pixeltable-pgserver==0.7.2
+pytest==9.2.0
+pytest-django==4.14.0
+pytest-asyncio==1.5.0
+PyJWT[crypto]==2.15.1
+requests==2.34.2
+ruff==0.16.9

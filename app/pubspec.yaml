@@ -1,0 +1,70 @@
+name: ajdabiya_play
+description: "AjdabiyaPlay: football social network and stadium booking."
+# The following line prevents the package from being accidentally published to
+# pub.dev using `flutter pub publish`. This is preferred for private packages.
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.0
+  # Material ships as the material_ui package from Flutter 3.47 on.
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  material_ui: ^1.1.0
+  cupertino_ui: ^1.0.0
+
+  # Talking to the server.
+  dio: ^5.7.0
+  web_socket_channel: ^3.0.0
+
+  # Kept on the phone: the session keys (protected) and small preferences.
+  flutter_secure_storage: ">=10.0.0 <12.0.0"
+  shared_preferences: ^2.3.0
+
+  # Photos and clips, and opening maps, calls and the payment page.
+  image_picker: ^1.1.0
+  video_player: ^2.9.0
+  url_launcher: ^6.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+
+  # Cairo (SIL Open Font License, see assets/fonts/OFL.txt), cut into static
+  # weights so every platform renders the same glyphs.
+  fonts:
+    - family: Cairo
+      fonts:
+        - asset: assets/fonts/Cairo-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Cairo-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Cairo-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Cairo-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Cairo-ExtraBold.ttf
+          weight: 800
+        - asset: assets/fonts/Cairo-Black.ttf
+          weight: 900
+
+    # The wordmark only: Inter Black Italic (SIL OFL, see assets/fonts/OFL-Inter.txt),
+    # the closest free match to the typeface of the AjdabiyaPlay logo.
+    - family: Wordmark
+      fonts:
+        - asset: assets/fonts/Wordmark-BlackItalic.ttf
+          weight: 900
+          style: italic

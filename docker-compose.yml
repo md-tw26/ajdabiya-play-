@@ -1,0 +1,75 @@
+# A complete live server on one machine: PostgreSQL, Redis, the server, its
+# timed jobs, and Caddy, which gets the https certificate by itself.
+#
+#   1. Point your domain at the machine (an A record).
+#   2. Copy backend/.env.example to backend/.env.live and fill in the live part.
+#   3. DOMAIN=api.example.ly DB_PASSWORD=... docker compose up -d --build
+
+x-server: &server
+  build: ./backend
+  restart: unless-stopped
+  env_file: ./backend/.env.live
+  environment: &settings
+    DEBUG: "0"
+    DATABASE_URL: postgres://play:${DB_PASSWORD:?choose a database password}@db:5432/ajdabiyaplay
+    REDIS_URL: redis://redis:6379/0
+    ALLOWED_HOSTS: ${DOMAIN:?your domain}
+    CSRF_TRUSTED_ORIGINS: https://${DOMAIN}
+    NUM_PROXIES: "1"
+    JOBS_IN_SERVER: "0"
+  volumes:
+    - media:/srv/.data/media
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: play
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ajdabiyaplay
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U play -d ajdabiyaplay"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+
+  # Checks the settings and brings the database up to date, then stops.
+  prepare:
+    <<: *server
+    restart: "no"
+    command: sh -c "python manage.py check --deploy --fail-level ERROR && python manage.py migrate --noinput"
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_started}
+
+  api:
+    <<: *server
+    depends_on:
+      prepare: {condition: service_completed_successfully}
+
+  jobs:
+    <<: *server
+    command: python manage.py run_jobs
+    depends_on:
+      prepare: {condition: service_completed_successfully}
+
+  web:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443", "443:443/udp"]
+    command: caddy reverse-proxy --from ${DOMAIN} --to api:8000
+    volumes:
+      - caddy:/data
+    depends_on: [api]
+
+volumes:
+  database:
+  media:
+  caddy:

@@ -1,0 +1,7 @@
+# A live server: Redis, file storage (S3, R2, MinIO) and Firebase alerts.
+-r requirements.txt
+channels_redis==4.3.0
+redis==8.2.1
+django-storages[s3]==1.14.6
+PyJWT[crypto]==2.15.1
+requests==2.34.2

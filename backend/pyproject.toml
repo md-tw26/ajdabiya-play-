@@ -1,0 +1,18 @@
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+extend-exclude = ["migrations", ".data"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "DJ", "SIM", "RUF", "PLE", "PLW", "PERF", "S"]
+ignore = [
+  "RUF001", "RUF002", "RUF003", # Arabic letters and "×" are meant
+  "RUF012",                     # Django's Meta lists
+  "DJ008",                      # small link tables need no text form
+  "DJ001",                      # null=True on unique text fields is deliberate
+  "S308", "PLW2901", "PLW0603",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "B905", "PLW0108"]
+"core/demo/*" = ["S"]

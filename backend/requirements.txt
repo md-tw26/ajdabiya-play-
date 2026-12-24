@@ -1,0 +1,14 @@
+# The server itself.
+Django==5.2.20
+djangorestframework==3.18.3
+channels==4.3.2
+uvicorn==0.58.0
+websockets==17.4
+psycopg[binary]==3.3.11
+drf-spectacular==0.30.0
+django-cors-headers==4.9.0
+django-environ==0.14.0
+whitenoise==6.12.0
+argon2-cffi==25.1.0
+Pillow==13.0.0
+tzdata==2026.6

@@ -1,0 +1,23 @@
+{
+  "editor.formatOnSave": true,
+  "[dart]": {
+    "editor.rulers": [
+      110
+    ]
+  },
+  "python.testing.pytestEnabled": true,
+  "python.testing.cwd": "${workspaceFolder}/backend",
+  "files.exclude": {
+    "**/__pycache__": true,
+    "backend/.data": true
+  },
+  "search.exclude": {
+    "**/.venv": true,
+    "**/.data": true,
+    "**/build": true
+  },
+  "files.watcherExclude": {
+    "**/.venv/**": true,
+    "**/.data/**": true
+  }
+}

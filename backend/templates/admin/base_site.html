@@ -1,0 +1,24 @@
+{% extends "admin/base.html" %}
+{% comment %}The brand's colours on Django's own admin site.{% endcomment %}
+{% block extrastyle %}{{ block.super }}
+<style>
+  html[data-theme="light"], :root {
+    --primary: #833AB4; --secondary: #4A1D6B; --accent: #FFFFFF; --primary-fg: #FFFFFF;
+    --header-color: #F3E8FA; --header-branding-color: #FFFFFF; --header-bg: #4A1D6B; --header-link-color: #FFFFFF;
+    --breadcrumbs-bg: #833AB4; --breadcrumbs-fg: #F3E8FA; --breadcrumbs-link-fg: #FFFFFF;
+    --link-fg: #7A2FAE; --link-hover-color: #4A1D6B; --link-selected-fg: #4A1D6B;
+    --button-bg: #833AB4; --button-hover-bg: #6A2C94; --default-button-bg: #C1286B; --default-button-hover-bg: #A21F58;
+  }
+  html[data-theme="dark"] {
+    --primary: #833AB4; --secondary: #1C1C1C; --header-bg: #121212; --breadcrumbs-bg: #2A1038;
+    --link-fg: #C77DFF; --link-hover-color: #E3BFFF; --link-selected-fg: #C77DFF;
+  }
+  @media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) {
+      --primary: #833AB4; --secondary: #1C1C1C; --header-bg: #121212; --breadcrumbs-bg: #2A1038;
+      --link-fg: #C77DFF; --link-hover-color: #E3BFFF; --link-selected-fg: #C77DFF;
+    }
+  }
+</style>
+{% endblock %}
+{% block branding %}<div id="site-name"><a href="{% url 'admin:index' %}">{{ site_header|default:"إدارة أجدابيا بلاي" }}</a></div>{% if user.is_anonymous %}{% include "admin/color_theme_toggle.html" %}{% endif %}{% endblock %}

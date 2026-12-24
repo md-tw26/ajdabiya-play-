@@ -1,0 +1,19 @@
+{% extends "admin/base_site.html" %}
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">الرئيسية</a> &rsaquo;
+  <a href="{% url 'admin:wallet_wallet_changelist' %}">{{ opts.verbose_name_plural }}</a> &rsaquo; النقد
+</div>
+{% endblock %}
+{% block content %}
+<p>الرصيد الآن: <strong>{{ wallet.balance }} د.ل</strong></p>
+<form method="post">{% csrf_token %}
+  <fieldset class="module aligned">
+    {% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}
+    {% for field in form.visible_fields %}
+    <div class="form-row">{{ field.errors }}<label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}</div>
+    {% endfor %}
+  </fieldset>
+  <div class="submit-row"><input type="submit" class="default" value="نفّذ"></div>
+</form>
+{% endblock %}

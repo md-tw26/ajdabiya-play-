@@ -1,0 +1,62 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Server",
+      "detail": "Starts the server and its database on this computer",
+      "type": "shell",
+      "command": "./start_server.sh",
+      "windows": {
+        "command": ".\\start_server.bat"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "isBackground": true,
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "showReuseMessage": false
+      },
+      "problemMatcher": {
+        "owner": "server",
+        "pattern": [
+          {
+            "regexp": "^(Traceback|CommandError.*)$",
+            "file": 1,
+            "location": 1,
+            "message": 1
+          }
+        ],
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "Starting the server",
+          "endsPattern": "server is ready"
+        }
+      }
+    },
+    {
+      "label": "Server tests",
+      "type": "shell",
+      "command": ".venv/bin/python -m pytest",
+      "windows": {
+        "command": ".venv\\Scripts\\python.exe -m pytest"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/backend"
+      },
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "App tests",
+      "type": "shell",
+      "command": "flutter test",
+      "options": {
+        "cwd": "${workspaceFolder}/app"
+      },
+      "group": "test",
+      "problemMatcher": []
+    }
+  ]
+}
