@@ -130,11 +130,21 @@ def wall(up):
     subprocess.run(["sudo", "iptables", "-I" if up else "-D", "INPUT", *WALL], check=True)
 
 
+def wait_for_wifi():
+    for _ in range(60):
+        if "inet " in shell("ip -4 addr show wlan0", check=False):
+            time.sleep(3)
+            return
+        time.sleep(1)
+    raise SystemExit("The phone did not join its Wi-Fi")
+
+
 def open_app():
     shell("am", "start", "-W", "-n", SCREEN)
 
 
 def meet_the_server():
+    wait_for_wifi()
     wall(up=True)
     try:
         open_app()
