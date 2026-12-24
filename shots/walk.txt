@@ -1,0 +1,7 @@
+ 1 no-server-yet
+ 2 server-sheet
+ 3 not-found
+E/flutter ( 2130): [ERROR:flutter/impeller/toolkit/egl/egl.cc(56)] EGL Error: Success (12288) in ../../../flutter/impeller/toolkit/egl/display.cc:161
+E/flutter ( 2130): [ERROR:flutter/impeller/toolkit/egl/egl.cc(56)] EGL Error: Success (12288) in ../../../flutter/impeller/toolkit/egl/display.cc:161
+Not on the screen: اختر حساباً تجريبياً
+There is: ['عنوان الخادم', 'التطبيق يحتاج الحاسوب الذي يعمل عليه start_server.', 'ابحث عنه في هذه الشبكة\nابحث عنه في هذه الشبكة', 'لم أجده على هذه الشبكة', 'تأكد أن نافذة start_server مفتوحة على الحاسوب، وأن', '', 'اتصال\nاتصال', 'تمويه']
