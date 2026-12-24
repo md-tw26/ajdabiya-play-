@@ -14,9 +14,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {name: a30, api: 30, gpu: swiftshader_indirect}
-          - {name: a31, api: 31, gpu: swiftshader_indirect}
-          - {name: a33, api: 33, gpu: swiftshader_indirect}
+          - {name: a33-swiftshader, api: 33, gpu: swiftshader_indirect, more: ""}
+          - {name: a33-swangle, api: 33, gpu: swangle_indirect, more: ""}
+          - {name: a33-novulkan, api: 33, gpu: swiftshader_indirect, more: "-feature -Vulkan,-GLDirectMem"}
+          - {name: a29-swiftshader, api: 29, gpu: swiftshader_indirect, more: ""}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -37,7 +38,7 @@ jobs:
           yes 2>/dev/null | sdkmanager --licenses > /dev/null || true
           sdkmanager --install emulator platform-tools "$image" > /dev/null
           echo no | avdmanager create avd --force --name phone --package "$image" --device pixel_6
-          nohup emulator -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -gpu ${{ matrix.gpu }} -memory 4096 -cores 4 > emulator.log 2>&1 &
+          nohup emulator -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -gpu ${{ matrix.gpu }} -memory 4096 -cores 4 ${{ matrix.more }} > emulator.log 2>&1 &
           timeout 420 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 1; done' || { tail -40 emulator.log; exit 1; }
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
       - name: Walk
@@ -45,7 +46,8 @@ jobs:
       - name: Keep the pictures
         if: always()
         run: |
-          mkdir -p shots; cp emulator.log server.log walk.txt shots/ 2>/dev/null || true
+          mkdir -p shots; { echo "alive:"; pgrep -af "qemu|emulator" | cut -c1-150; echo "memory:"; free -m; echo "kernel:"; sudo dmesg -T | tail -25; } > shots/why.txt 2>&1 || true
+          cp emulator.log server.log walk.txt shots/ 2>/dev/null || true
           git config user.name ci; git config user.email ci@example.com
           git checkout -q --orphan shots; git rm -rqf --cached . ; git add -f shots; git commit -qm shots
           git push -qf origin HEAD:refs/heads/shots-${{ matrix.name }}
