@@ -3,24 +3,37 @@
 import re
 from urllib.parse import quote, unquote
 
-_PARTS = re.compile(r"(?P<kind>postgres(?:ql)?)://(?P<user>[^:@/]+):(?P<password>.*)@(?P<rest>[^@]+)", re.S)
+from django.core.exceptions import ImproperlyConfigured
+
+_PARTS = re.compile(
+    r"(?P<kind>postgres(?:ql)?)://(?P<user>[^:@/]+)(?::(?P<password>.*))?@(?P<rest>[^@]+)", re.S
+)
+# What stands in the password's place in the line that Supabase shows.
+_PLACE = re.compile(r"\[(?:your[-_ ]?)?password\]|your[-_ ]?password", re.I)
 _PROJECT = re.compile(r"postgres\.([a-z0-9]{8,40}):|@db\.([a-z0-9]{8,40})\.supabase\.co")
 
 
-def tidy(url: str) -> str:
+def tidy(url: str, password: str = "") -> str:
     """Without the blanks and quotes around it, and with the signs in the
-    password written so that they cannot be mistaken for parts of an address."""
+    password written so that they cannot be mistaken for parts of an address.
+
+    With `password` the line can be pasted just as Supabase shows it, with
+    [YOUR-PASSWORD] still in it."""
     url = url.strip().strip("\"'").strip()
     found = _PARTS.fullmatch(url)
     if not found:
         return url
-    password = found["password"]
-    if "YOUR-PASSWORD" in password.upper():
-        raise ValueError(
-            "DATABASE_URL still says [YOUR-PASSWORD]. Put the password of your database there, "
-            "without the brackets."
+    typed = password.strip() or unquote(found["password"] or "")
+    if _PLACE.fullmatch(typed):
+        raise ImproperlyConfigured(
+            "DATABASE_URL still has [YOUR-PASSWORD] in it. Type the password of your database in "
+            "DATABASE_PASSWORD, or put it there without the brackets."
         )
-    return f"{found['kind']}://{found['user']}:{quote(unquote(password), safe='')}@{found['rest']}"
+    if not password.strip() and typed.startswith("[") and typed.endswith("]"):
+        typed = typed[1:-1]  # Only the words were replaced; the brackets stayed.
+    if not typed:
+        return url
+    return f"{found['kind']}://{found['user']}:{quote(typed, safe='')}@{found['rest']}"
 
 
 def supabase_project(url: str) -> str:
@@ -29,13 +42,29 @@ def supabase_project(url: str) -> str:
     return f"https://{found[1] or found[2]}.supabase.co" if found and "supabase.co" in url else ""
 
 
-def hint(host: str) -> str:
-    """What to try when the database does not answer."""
+def hint(host: str, problem: str = "") -> str:
+    """What to try when the database at `host` answers with `problem`, or not at all."""
+    supabase = host.endswith((".supabase.co", ".supabase.com"))
+    problem = problem.lower()
     if re.fullmatch(r"db\.[a-z0-9]+\.supabase\.co", host):
         return (
             "This is Supabase's direct address, which many hosts cannot reach. In Supabase press "
-            'Connect, choose "Session pooler", and use that address in DATABASE_URL.'
+            'Connect, choose "Session pooler", and use that line in DATABASE_URL.'
         )
-    if host.endswith(".pooler.supabase.com"):
-        return "Check the password in DATABASE_URL, and that the Supabase project is not paused."
+    if supabase and "tenant" in problem:
+        return (
+            "Supabase does not know this address. The password is not the reason: copy the whole "
+            'line again from Connect -> "Session pooler" into DATABASE_URL.'
+        )
+    if supabase and "circuit breaker" in problem:
+        return "Supabase had too many wrong passwords and waits two minutes. Correct it, then start again."
+    if "password" in problem:
+        return "The password is not right." + (
+            " Supabase gives a new one under Database -> Settings -> Reset database password."
+            " Write it in DATABASE_PASSWORD."
+            if supabase
+            else ""
+        )
+    if supabase:
+        return "Is the project paused? Open it in Supabase's dashboard to wake it."
     return "Check DATABASE_URL."

@@ -10,6 +10,14 @@ void main() {
     expect(readAddress('https://example.ly/play'), 'https://example.ly/play');
   });
 
+  test('a name on the internet needs no https:// before it', () {
+    expect(readAddress('ajdabiyaplay.onrender.com'), 'https://ajdabiyaplay.onrender.com');
+    expect(readAddress(' http://Play.Example.ly/ '), 'https://play.example.ly');
+    expect(readAddress('play.example.ly:8080'), 'http://play.example.ly:8080');
+    expect(readAddress('localhost'), 'http://localhost:8000');
+    expect(readAddress('laptop.local'), 'http://laptop.local:8000');
+  });
+
   test('what cannot be one does not', () {
     for (final String bad in <String>['', '   ', 'ftp://x', 'http://', '://', 'ajdabiyaplay://open']) {
       expect(readAddress(bad), isNull, reason: '"$bad"');

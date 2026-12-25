@@ -6,10 +6,12 @@ import re
 import subprocess
 import sys
 import threading
+import time
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from io import BytesIO, StringIO
 
 import pytest
+from django.core.exceptions import ImproperlyConfigured
 from django.core.files.base import ContentFile
 from django.core.management import CommandError, call_command
 from django.db import DatabaseError, connection, transaction
@@ -17,7 +19,8 @@ from django.test import RequestFactory
 from PIL import Image
 
 from accounts.models import User
-from config.database_url import hint, supabase_project, tidy
+from config.database_url import supabase_project, tidy
+from core.management.commands import live
 from core.middleware import AtTheDoor
 from core.supabase import close_the_side_door
 from uploads.service import save_image
@@ -57,7 +60,8 @@ def _settings(**env) -> dict:
     code = (
         "import json; from django.conf import settings as s; d = s.DATABASES['default'];"
         "print(json.dumps([d['OPTIONS'], d.get('DISABLE_SERVER_SIDE_CURSORS', False), s.ALLOWED_HOSTS,"
-        "s.CSRF_TRUSTED_ORIGINS, s.OTP_FIXED_CODE, s.PAYMENT_PROVIDER]))"
+        "s.CSRF_TRUSTED_ORIGINS, s.OTP_FIXED_CODE, s.PAYMENT_PROVIDER,"
+        "[d['HOST'], d['USER'], d['PASSWORD']]]))"
     )
     plain = {"PATH": os.environ["PATH"], "DJANGO_SETTINGS_MODULE": "config.settings", "SECRET_KEY": "x" * 60}
     done = subprocess.run(
@@ -67,7 +71,7 @@ def _settings(**env) -> dict:
         text=True,
         check=True,
     )
-    names = ("options", "no_cursors", "hosts", "origins", "code", "cards")
+    names = ("options", "no_cursors", "hosts", "origins", "code", "cards", "database")
     return dict(zip(names, json.loads(done.stdout), strict=True))
 
 
@@ -100,14 +104,88 @@ def test_any_password_can_be_pasted(typed, password):
     assert supabase_project(tidy(pasted)) == "https://abcdefghij.supabase.co"
 
 
+@pytest.mark.parametrize("place", ["[YOUR-PASSWORD]", "[PASSWORD]", "%5BYOUR-PASSWORD%5D", "older"])
+@pytest.mark.parametrize("typed", ["Simple2026", " $a@b#c/d?e:f% ", "a%40b", "[odd]"])
+def test_the_line_can_be_pasted_as_supabase_shows_it(place, typed):
+    line = f"postgresql://postgres.abcdefghij:{place}@aws-0-x.pooler.supabase.com:5432/postgres"
+    host, user, password = _settings(DATABASE_URL=line, DATABASE_PASSWORD=typed)["database"]
+    assert (host, user, password) == ("aws-0-x.pooler.supabase.com", "postgres.abcdefghij", typed.strip())
+
+
 def test_the_usual_mistakes_are_explained():
-    with pytest.raises(ValueError, match="without the brackets"):
-        tidy("postgresql://postgres.abc:[YOUR-PASSWORD]@aws-0-x.pooler.supabase.com:5432/postgres")
-    assert "Session pooler" in hint("db.abcdefghij.supabase.co")
-    assert "password" in hint("aws-0-eu-central-1.pooler.supabase.com")
+    line = "postgresql://postgres.abc:{}@aws-0-x.pooler.supabase.com:5432/postgres"
+    for place in ("[YOUR-PASSWORD]", "[your password]", "[PASSWORD]", "YOUR-PASSWORD"):
+        with pytest.raises(ImproperlyConfigured, match="DATABASE_PASSWORD"):
+            tidy(line.format(place))
+    assert tidy(line.format("[Simple2026]")) == line.format("Simple2026")  # the brackets stayed
+    assert tidy(line.format("password")) == line.format("password")  # somebody's real one
+    for whole in ("postgres://a@db/c", "sqlite:///x", ""):
+        assert tidy(whole) == whole
     direct = "postgresql://postgres:x@db.abcdefghij.supabase.co:5432/postgres"
     assert supabase_project(direct) == "https://abcdefghij.supabase.co"
     assert supabase_project("postgres://play:p@db:5432/play") == ""
+
+
+@pytest.mark.parametrize(
+    ("host", "problem", "advice"),
+    [
+        ("db.abcdefghij.supabase.co", "Network is unreachable", "Session pooler"),
+        ("aws-1-x.pooler.supabase.com", "FATAL:  Tenant or user not found", "The password is not the reason"),
+        ("aws-1-x.pooler.supabase.com", "FATAL:  password authentication failed", "Reset database password"),
+        ("aws-1-x.pooler.supabase.com", "FATAL: Circuit breaker open", "two minutes"),
+        ("aws-1-x.pooler.supabase.com", "timeout expired", "paused"),
+        ("db", 'password authentication failed for user "play"', "The password is not right."),
+        ("db", "Connection refused", "Check DATABASE_URL."),
+    ],
+)
+def test_the_first_start_says_what_to_correct(settings, monkeypatch, host, problem, advice):
+    asked = []
+
+    def refuse(**params):
+        asked.append(params)
+        raise connection.Database.OperationalError(problem)
+
+    settings.DEBUG, settings.TRIAL = False, True
+    monkeypatch.setattr(connection.Database, "connect", refuse)
+    monkeypatch.setitem(connection.settings_dict, "HOST", host)
+    with pytest.raises(CommandError) as told:
+        call_command("live", only_prepare=True, stdout=StringIO())
+    assert advice in str(told.value) and problem in str(told.value)
+    assert len(asked) == 1 and "pool" not in asked[0]  # one try, or Supabase shuts the door
+
+
+@pytest.mark.parametrize(("trip", "warned"), [(0.04, True), (0, False)])
+def test_a_database_in_another_continent_is_noticed(monkeypatch, trip, warned):
+    class Line:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_):
+            pass
+
+        def execute(self, _):
+            time.sleep(trip)
+
+    out = StringIO()
+    monkeypatch.setattr(connection.Database, "connect", lambda **_: Line())
+    live.Command(stdout=out)._reach_the_database()
+    assert ("same region" in out.getvalue()) is warned
+
+
+def test_a_wrong_setting_is_told_in_one_line():
+    line = "postgresql://postgres.abc:[YOUR-PASSWORD]@aws-0-x.pooler.supabase.com:5432/postgres"
+    env = {
+        "PATH": os.environ["PATH"],
+        "SECRET_KEY": "x" * 60,
+        "DEBUG": "0",
+        "TRIAL": "1",
+        "DATABASE_URL": line,
+    }
+    done = subprocess.run(
+        [sys.executable, "manage.py", "live"], env=env, capture_output=True, text=True, check=False
+    )
+    assert done.returncode == 1 and "Traceback" not in done.stderr
+    assert done.stderr.startswith("The settings are not complete. DATABASE_URL still has [YOUR-PASSWORD]")
 
 
 def test_render_gives_the_server_its_name():
@@ -219,6 +297,20 @@ def test_a_wrong_key_is_reported_without_showing_it(storage_service):
     with pytest.raises(OSError, match="401") as problem:
         storage_service.save("images/x.jpg", ContentFile(b"x"))
     assert "a-wrong-secret" not in str(problem.value)
+
+
+@pytest.mark.django_db
+def test_the_first_start_insists_on_the_right_key(storage_service, trial, monkeypatch, person):
+    monkeypatch.setattr("core.management.commands.live.default_storage", storage_service)
+    storage_service.key = "a-wrong-secret"
+    with pytest.raises(CommandError, match="SUPABASE_SECRET_KEY") as told:
+        call_command("live", only_prepare=True, stdout=StringIO())
+    assert "a-wrong-secret" not in str(told.value) and not User.objects.exists()
+
+    person()  # Later on the server starts all the same, and says what is wrong.
+    err = StringIO()
+    call_command("live", only_prepare=True, stdout=StringIO(), stderr=err)
+    assert "SUPABASE_SECRET_KEY" in err.getvalue() and "a-wrong-secret" not in err.getvalue()
 
 
 def test_a_photo_someone_sends_ends_up_there(storage_service, person, monkeypatch):

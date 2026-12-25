@@ -253,8 +253,8 @@ class _LoginScreenState extends State<LoginScreen> {
           : context.t('لا يوجد اتصال بالخادم', 'Could not reach the server'),
       description: ask
           ? context.t(
-              'هذه نسخة للتجربة. شغّل start_server على حاسوبك، واجعل الهاتف على شبكة الواي فاي نفسها.',
-              'This is a copy for trying. Run start_server on your computer and put the phone on the same Wi-Fi.',
+              'هذه نسخة للتجربة. شغّل start_server على حاسوبك والهاتف على الواي فاي نفسه، أو اكتب عنوان خادمك على الإنترنت.',
+              'This is a copy for trying. Run start_server on your computer with the phone on the same Wi-Fi, or type the address of your server on the internet.',
             )
           : context.t('تحقق من الإنترنت ثم أعد المحاولة.', 'Check your internet, then try again.'),
       action: Wrap(
@@ -322,14 +322,27 @@ class _LoginScreenState extends State<LoginScreen> {
             'ادخل بحساب جاهز لترى التطبيق من جهة كل نوع من الحسابات.',
             'Sign in with a ready-made account to see the app from each side.',
           ),
-          action: Builder(
-            builder: (BuildContext anchor) => UiButton(
-              label: context.t('اختر حساباً تجريبياً', 'Choose a sample account'),
-              icon: Icons.bolt_rounded,
-              variant: UiButtonVariant.secondary,
-              size: UiButtonSize.sm,
-              onPressed: busy ? null : () => unawaited(_useDemo(anchor, demo)),
-            ),
+          action: Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: <Widget>[
+              Builder(
+                builder: (BuildContext anchor) => UiButton(
+                  label: context.t('اختر حساباً تجريبياً', 'Choose a sample account'),
+                  icon: Icons.bolt_rounded,
+                  variant: UiButtonVariant.secondary,
+                  size: UiButtonSize.sm,
+                  onPressed: busy ? null : () => unawaited(_useDemo(anchor, demo)),
+                ),
+              ),
+              if (app.address.editable)
+                UiButton(
+                  label: context.t('عنوان الخادم', 'Server address'),
+                  variant: UiButtonVariant.ghost,
+                  size: UiButtonSize.sm,
+                  onPressed: busy ? null : () => unawaited(showServerSheet(context)),
+                ),
+            ],
           ),
         );
       },

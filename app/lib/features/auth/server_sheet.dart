@@ -7,8 +7,8 @@ import 'package:ajdabiya_play/core/net/find_server.dart';
 import 'package:ajdabiya_play/core/theme/material.dart';
 import 'package:ajdabiya_play/core/ui/ui.dart';
 
-/// Where the server is, for people who run it on their own computer.
-/// Apps built with an address (`--dart-define=API_URL=…`) never show this.
+/// Where the server is: on a computer nearby, or on the internet.
+/// Apps built with an address (`app/live_server.txt`) never show this.
 Future<void> showServerSheet(BuildContext context) => showUiSheet<void>(
   context,
   title: context.t('عنوان الخادم', 'Server address'),
@@ -78,8 +78,8 @@ class _ServerFormState extends State<_ServerForm> {
       children: <Widget>[
         Text(
           context.t(
-            'التطبيق يحتاج الحاسوب الذي يعمل عليه start_server. يجب أن يكون الهاتف والحاسوب على شبكة الواي فاي نفسها.',
-            'The app needs the computer that runs start_server. The phone and the computer must be on the same Wi-Fi.',
+            'إن كان الخادم على حاسوبك، فشغّل start_server واجعل الهاتف على شبكة الواي فاي نفسها.',
+            'If the server is on your computer, run start_server and keep the phone on the same Wi-Fi.',
           ),
           style: context.tMuted,
         ),
@@ -112,7 +112,11 @@ class _ServerFormState extends State<_ServerForm> {
         ],
         UiTextField(
           controller: _address,
-          label: context.t('أو اكتب العنوان الظاهر في نافذته', 'Or type the address its window shows'),
+          label: context.t('أو اكتب عنوانه', 'Or type its address'),
+          description: context.t(
+            'كما يظهر في نافذة start_server، أو عنوانه على الإنترنت.',
+            'As the start_server window shows it, or its address on the internet.',
+          ),
           hint: '192.168.1.5:8000',
           errorText: _problem,
           textDirection: TextDirection.ltr,

@@ -1,8 +1,9 @@
 /// Without spaces around it or slashes at its end.
 String tidyAddress(String address) => address.trim().replaceAll(RegExp(r'/+$'), '');
 
-/// Reads what a person typed as the server's address: "192.168.1.5" means port
-/// 8000 over http. Null when it cannot be an address.
+/// Reads what a person typed as the server's address. "192.168.1.5" is a
+/// computer nearby: port 8000 over http. "play.example.ly" is on the internet:
+/// https. Null when it cannot be an address.
 String? readAddress(String typed) {
   String text = tidyAddress(typed);
   if (text.isEmpty || text.endsWith(':')) {
@@ -15,8 +16,18 @@ String? readAddress(String typed) {
   if (uri == null || uri.host.isEmpty || !<String>['http', 'https'].contains(uri.scheme)) {
     return null;
   }
-  final bool bare = uri.scheme == 'http' && !uri.hasPort;
-  return tidyAddress((bare ? uri.replace(port: 8000) : uri).toString());
+  final Uri full = uri.scheme == 'https' || uri.hasPort
+      ? uri
+      : _onInternet(uri.host)
+      ? uri.replace(scheme: 'https')
+      : uri.replace(port: 8000);
+  return tidyAddress(full.toString());
+}
+
+/// "play.example.ly", but not "192.168.1.5", "localhost" or "laptop.local".
+bool _onInternet(String host) {
+  final String last = host.split('.').last;
+  return last.length < host.length && last != 'local' && int.tryParse(last) == null;
 }
 
 /// The other addresses of the home network that [own] is on, the nearest

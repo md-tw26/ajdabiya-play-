@@ -41,9 +41,12 @@ jobs:
         run: docker build -q -t ajdabiyaplay .
       - name: Start it from an empty database
         run: |
+          # The line as Supabase shows it, and the password by itself.
           docker run -d --name live --network host --memory 512m --cpus 1 \
             -e TRIAL=1 -e SECRET_KEY=$(openssl rand -hex 32) -e ADMIN_PASSWORD=$(openssl rand -hex 12) \
-            -e DATABASE_URL -e RENDER_EXTERNAL_HOSTNAME=play.onrender.com -e PORT=10000 \
+            -e DATABASE_URL='postgresql://postgres:[YOUR-PASSWORD]@127.0.0.1:5432/postgres' \
+            -e DATABASE_PASSWORD=only-for-this-test \
+            -e RENDER_EXTERNAL_HOSTNAME=play.onrender.com -e PORT=10000 \
             ajdabiyaplay python manage.py live
           for i in $(seq 90); do curl -sf http://127.0.0.1:10000/healthz && break; sleep 1; done
           docker logs live 2>&1 | tail -30
@@ -51,6 +54,15 @@ jobs:
           ask /api/v1/setup/ | python -c "import json, sys; d = json.load(sys.stdin); assert d['test_mode'] and len(d['demo']) == 5; print('sample accounts:', len(d['demo']))"
           ask /static/admin/css/base.css > /dev/null && echo "the admin site has its looks"
           docker stats --no-stream --format "memory: {{.MemUsage}}" live
+      - name: Wake it up on a machine as small as the free one
+        run: |
+          docker stop live > /dev/null && docker update --cpus 0.1 live > /dev/null
+          began=$(date +%s); docker start live > /dev/null
+          until curl -sf -m 60 -o /dev/null -H "Host: play.onrender.com" -H "X-Forwarded-Proto: https" http://127.0.0.1:10000/api/v1/setup/; do
+            [ $(($(date +%s) - began)) -lt 90 ] || { echo "The app would have given up."; docker logs --tail 20 live; exit 1; }
+            sleep 1
+          done
+          echo "awake after $(($(date +%s) - began)) s with a tenth of a processor"
       - name: A live server without an SMS company must refuse
         run: |
           if docker run --rm --network host -e SECRET_KEY=$(openssl rand -hex 32) -e DATABASE_URL \

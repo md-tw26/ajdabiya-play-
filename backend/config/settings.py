@@ -4,6 +4,7 @@ Everything that changes between your computer and the live server comes from
 environment variables (see `.env.example`). Nothing secret is written here.
 """
 
+import os
 import warnings
 from datetime import timedelta
 from pathlib import Path
@@ -93,7 +94,8 @@ TEMPLATES = [
 # --------------------------------------------------------------- database ----
 
 # In small letters, so that it is not a setting: it has the password in it.
-database_url = tidy(env("DATABASE_URL", default=""))
+# The password can also come by itself; `env` would read a "$" in it as a name.
+database_url = tidy(env("DATABASE_URL", default=""), os.environ.get("DATABASE_PASSWORD", ""))
 if database_url:
     DATABASES = {"default": env.db_url_config(database_url)}
 elif DEBUG:

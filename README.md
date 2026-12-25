@@ -46,20 +46,46 @@ flutter run -d chrome
 
 ## على هاتف حقيقي
 
-ضع الهاتف والحاسوب على شبكة Wi-Fi نفسها. يكتب الخادم عند تشغيله سطراً مثل `On a phone (same Wi-Fi) http://192.168.1.5:8000`. من شاشة الدخول اضغط «عنوان الخادم» واكتب هذا العنوان. إن سألك Windows عن جدار الحماية فاسمح لـ Python بالشبكة الخاصة.
+ضع الهاتف والحاسوب على شبكة Wi-Fi نفسها. يكتب الخادم عند تشغيله سطراً مثل `On a phone (same Wi-Fi) http://192.168.1.5:8000`. في التطبيق اضغط «ابحث عن الخادم»، أو اكتب هذا العنوان بنفسك. إن سألك Windows عن جدار الحماية فاسمح لـ Python بالشبكة الخاصة.
 
 محاكي Android يجد الخادم وحده.
+
+## على الإنترنت، بلا حاسوب (مجاناً)
+
+القاعدة والصور على **Supabase**، والخادم على **Render**. بعدها يعمل التطبيق على أي هاتف ومن أي مكان.
+
+1. في [Supabase](https://supabase.com/dashboard) افتح مشروعك، واضغط **Connect** ثم **Session pooler**، وانسخ السطر كما هو.
+2. من **Settings** ثم **API Keys** أنشئ مفتاحاً سرياً (Secret key). يستعمله الخادم لحفظ الصور.
+3. افتح [رابط النشر على Render](https://render.com/deploy?repo=https://github.com/md-tw26/ajdabiya-play-) واملأ ثلاث خانات:
+   - `DATABASE_URL`: السطر الذي نسخته.
+   - `DATABASE_PASSWORD`: كلمة مرور القاعدة التي اخترتها عند إنشاء المشروع.
+   - `SUPABASE_SECRET_KEY`: المفتاح السري.
+4. يعطيك Render عنواناً مثل `https://ajdabiyaplay.onrender.com`. اكتبه في التطبيق تحت «عنوان الخادم» لتجرّبه فوراً، ثم اكتبه في الملف `app/live_server.txt` ليبني GitHub نسخة APK مربوطة به.
+
+المفتاح وكلمة المرور يُكتبان في Render فقط: لا في الكود، ولا في GitHub، ولا في محادثة. إن نسيت كلمة مرور القاعدة فأنشئ غيرها من **Database** ثم **Settings** ثم **Reset database password**.
+
+إن لم يبدأ الخادم، فسجل Render (Logs) يقول ما الذي يجب تصحيحه.
+
+| ما يجب أن تعرفه | |
+|---|---|
+| المنطقة | تراها في السطر الذي نسخته، مثل `eu-central-1`. الملف `render.yaml` يضع الخادم في `frankfurt` القريبة منها. إن كان مشروعك في قارة أخرى فغيّر `region` في الملف قبل النشر، وإلا صار التطبيق بطيئاً |
+| النوم | الخادم المجاني ينام بعد 15 دقيقة بلا استعمال، ويستيقظ في نحو دقيقة. التطبيق ينتظره ويخبرك |
+| لوحة الإدارة | على عنوان الخادم نفسه: ‎`/admin/`‎ بالاسم `admin`. كلمة المرور يولّدها Render في `ADMIN_PASSWORD` |
+| وضع التجربة | `TRIAL=1` يضيف بيانات تجريبية ورمز التحقق `123456` ليجرّب أي شخص. احذفه قبل أن يدخل ناس حقيقيون، واربط شركة SMS |
 
 ## ملف APK لهاتف Android
 
 | أين تبنيه | ما تفعله |
 |---|---|
 | على حاسوبك | ثبّت [Android Studio](https://developer.android.com/studio) وافتحه مرة واحدة، ثم شغّل `build_apk.bat` بنقرتين. يظهر `AjdabiyaPlay.apk` في مجلد المشروع |
-| على GitHub | ارفع المشروع إلى مستودع خاص، فيبني GitHub الملف وحده مع كل تعديل ويجرّبه على هاتف افتراضي. تجده في صفحة المستودع تحت **Releases** |
+| على GitHub | يبني GitHub الملف وحده مع كل تعديل ويجرّبه على هاتف افتراضي. تجده في صفحة المستودع تحت **Releases** |
 
-أرسل الملف إلى الهاتف وافتحه، واسمح بالتثبيت من هذا المصدر عندما يسألك Android. عند أول تشغيل اضغط «عنوان الخادم» واكتب العنوان كما في الفقرة السابقة.
+أرسل الملف إلى الهاتف وافتحه، واسمح بالتثبيت من هذا المصدر عندما يسألك Android.
 
-هذه نسخة للتجربة. عندما يصبح لك خادم على الإنترنت، ابنِ نسخة مربوطة به: `build_apk.bat https://api.example.ly`
+- إن كان في `app/live_server.txt` عنوان خادم، فالنسخة مربوطة به وتعمل من أي مكان.
+- إن كان فارغاً، فهي للتجربة: شغّل `start_server.bat` على حاسوبك، واجعل الهاتف على شبكة Wi-Fi نفسها، ثم اضغط «ابحث عن الخادم» في التطبيق.
+
+النسختان موقّعتان بمفتاح تجربة يعرفه الجميع. قبل أن توزّع التطبيق على الناس وقّعه بمفتاحك: أنشئ `app/android/key.properties` كما في [شرح Flutter](https://docs.flutter.dev/deployment/android#sign-the-app).
 
 ## مشاكل معروفة وحلولها
 
@@ -83,7 +109,8 @@ docs/                GUIDE.md: the plan and the code explained · API.md: every 
 start_server.*       starts the server and its database on this computer
 build_apk.*          makes AjdabiyaPlay.apk for Android phones
 .github/             lets GitHub build and try the APK by itself
-docker-compose.yml   a complete live server
+docker-compose.yml   a complete live server on a machine of your own
+render.yaml          the server on Render, with the database on Supabase
 ```
 
 ---

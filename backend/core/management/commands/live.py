@@ -1,13 +1,16 @@
 import os
+from time import perf_counter
 
 from django.conf import settings
 from django.core.files.storage import default_storage
 from django.core.management import call_command
 from django.core.management.base import BaseCommand, CommandError
-from django.db import OperationalError, connection, connections
+from django.db import connection, connections
 
 from accounts.models import Role, User
 from config.database_url import hint
+
+FAR = 0.03  # seconds there and back; a screen asks the database about ten times
 
 
 class Command(BaseCommand):
@@ -29,18 +32,15 @@ class Command(BaseCommand):
         else:
             call_command("check", deploy=True, fail_level="ERROR")
 
-        try:
-            connection.ensure_connection()
-        except OperationalError as problem:
-            where = connection.settings_dict["HOST"]
-            raise CommandError(f"The database at {where} does not answer. {hint(where)}\n{problem}") from None
+        self._reach_the_database()
         call_command("migrate", interactive=False)
         with connection.cursor() as cursor:
             # See DB_OPTIONS in the settings: a pooler takes no start-up options.
             cursor.execute("ALTER ROLE CURRENT_USER SET jit = off")
+        first = not User.objects.exists()
         if hasattr(default_storage, "prepare"):
-            default_storage.prepare()
-        if settings.TRIAL and not User.objects.exists():
+            self._prepare_the_storage(strict=first)
+        if settings.TRIAL and first:
             self.stdout.write("Adding the sample data (once)…")
             call_command("seed_demo")
         self._admin()
@@ -61,6 +61,48 @@ class Command(BaseCommand):
             forwarded_allow_ips="*",
             ws_ping_interval=30,
         )
+
+    def _reach_the_database(self):
+        """One plain connection before the pool opens its own. The pool would keep
+        trying a wrong password, for which Supabase shuts the door for a while,
+        and would then only say that it waited in vain."""
+        params = {**connection.get_connection_params(), "connect_timeout": 15}
+        trips = []
+        try:
+            with connection.Database.connect(**params) as line:
+                for _ in range(3):
+                    start = perf_counter()
+                    line.execute("SELECT 1")
+                    trips.append(perf_counter() - start)
+        except connection.Database.OperationalError as problem:
+            where = params.get("host", "")
+            raise CommandError(
+                f"The database at {where} cannot be used. {hint(where, str(problem))}\n{problem}"
+            ) from None
+        if min(trips) > FAR:
+            self.stdout.write(
+                self.style.WARNING(
+                    f"The database is far from this server: {min(trips) * 1000:.0f} ms for every question. "
+                    "Put both in the same region, or the app will be slow."
+                )
+            )
+
+    def _prepare_the_storage(self, strict):
+        """The first start has to get it right. Later on, a photo service that is
+        out of order must not keep the whole server from starting."""
+        try:
+            default_storage.prepare()
+        except OSError as problem:
+            refused = any(code in str(problem) for code in (": 401 ", ": 403 "))
+            advice = (
+                "Supabase refuses the key. Copy one from Settings -> API Keys -> Secret keys into "
+                "SUPABASE_SECRET_KEY."
+                if refused
+                else "Supabase Storage does not answer."
+            )
+            if strict:
+                raise CommandError(f"{advice}\n{problem}") from None
+            self.stderr.write(f"Photos cannot be saved now. {advice}\n{problem}")
 
     def _admin(self):
         """The first account of the admin site, from ADMIN_PASSWORD."""
