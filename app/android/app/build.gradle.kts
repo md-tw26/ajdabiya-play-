@@ -56,6 +56,14 @@ android {
         }
     }
 
+    // Some plugins bring a file for x86 processors even when Flutter builds for
+    // phones only. Android would then take the app for an x86 one, and it would
+    // not start in an emulator that can run phone apps.
+    val platforms = project.findProperty("target-platform") as String?
+    if (platforms != null && "x64" !in platforms) {
+        packaging.jniLibs.excludes.add("lib/x86*/**")
+    }
+
     // A copy for trying on phones (build_apk makes it): it may also talk to a
     // server on the same Wi-Fi, which has no https, and it is packed small.
     if (project.hasProperty("trial")) {

@@ -1,0 +1,59 @@
+# Checks the server: every test on PostgreSQL 17 (what Supabase runs), then the
+# container that Render builds, started from an empty database.
+name: Server
+
+on:
+  push:
+    branches: [main]
+    paths: ["backend/**", "render.yaml", ".github/workflows/server.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: only-for-this-test
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 3s --health-retries 20
+    env:
+      DATABASE_URL: postgres://postgres:only-for-this-test@127.0.0.1:5432/postgres
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+      - run: pip install -q -r requirements-dev.txt
+      - run: ruff check . && ruff format --check .
+      - run: DEBUG=1 pytest -q
+      - name: Build the container
+        run: docker build -q -t ajdabiyaplay .
+      - name: Start it from an empty database
+        run: |
+          docker run -d --name live --network host --memory 512m --cpus 1 \
+            -e TRIAL=1 -e SECRET_KEY=$(openssl rand -hex 32) -e ADMIN_PASSWORD=$(openssl rand -hex 12) \
+            -e DATABASE_URL -e RENDER_EXTERNAL_HOSTNAME=play.onrender.com -e PORT=10000 \
+            ajdabiyaplay python manage.py live
+          for i in $(seq 90); do curl -sf http://127.0.0.1:10000/healthz && break; sleep 1; done
+          docker logs live 2>&1 | tail -30
+          ask() { curl -sf -H "Host: play.onrender.com" -H "X-Forwarded-Proto: https" "http://127.0.0.1:10000$1"; }
+          ask /api/v1/setup/ | python -c "import json, sys; d = json.load(sys.stdin); assert d['test_mode'] and len(d['demo']) == 5; print('sample accounts:', len(d['demo']))"
+          ask /static/admin/css/base.css > /dev/null && echo "the admin site has its looks"
+          docker stats --no-stream --format "memory: {{.MemUsage}}" live
+      - name: A live server without an SMS company must refuse
+        run: |
+          if docker run --rm --network host -e SECRET_KEY=$(openssl rand -hex 32) -e DATABASE_URL \
+            -e RENDER_EXTERNAL_HOSTNAME=play.onrender.com ajdabiyaplay python manage.py live --only-prepare > refuse.txt 2>&1
+          then echo "It started, and it should not have."; exit 1; fi
+          grep "play.E002" refuse.txt

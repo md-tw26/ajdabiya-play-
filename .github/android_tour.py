@@ -203,8 +203,9 @@ def write_a_message():
     find("أرسل كرة")
     for _ in range(3):
         box = [t for t in look() if t.box][-1]
-        print(f"   the box is at {box.x},{box.y}")
-        touch(box, rest=2.5)
+        # Android 13 reports places on the screen a little too high.
+        shell("input", "tap", str(box.x), str(box.y + 30))
+        time.sleep(2.5)
         if keyboard_is_open():
             break
     else:
