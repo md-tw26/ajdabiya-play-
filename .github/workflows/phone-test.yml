@@ -6,24 +6,7 @@ permissions:
   contents: write
   actions: read
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-java@v6
-        with: {distribution: temurin, java-version: 21}
-      - run: |
-          git clone --quiet --depth 1 --branch 3.50.4 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
-          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
-      - working-directory: app
-        run: |
-          flutter build apk --profile --target-platform android-x64
-          mv build/app/outputs/flutter-apk/app-profile.apk ../emulator.apk
-      - uses: actions/upload-artifact@v7
-        with: {name: apk, path: emulator.apk}
   try:
-    needs: build
     name: ${{ matrix.name }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -32,14 +15,14 @@ jobs:
       matrix:
         include:
           - {name: a33-skia, api: 33, gpu: swiftshader_indirect, more: "", flags: "--ez enable-impeller false"}
-          - {name: a30-skia, api: 30, gpu: swiftshader_indirect, more: "", flags: "--ez enable-impeller false"}
-          - {name: a33-soft, api: 33, gpu: swiftshader_indirect, more: "", flags: "--ez enable-impeller false --ez enable-software-rendering true"}
+          - {name: a34-skia, api: 34, gpu: swiftshader_indirect, more: "", flags: "--ez enable-impeller false"}
+          - {name: a29-skia, api: 29, gpu: swiftshader_indirect, more: "", flags: "--ez enable-impeller false"}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with: {python-version: "3.13"}
       - uses: actions/download-artifact@v8
-        with: {name: apk}
+        with: {name: apk, run-id: 51690803637, github-token: "${{ github.token }}"}
       - name: Server
         run: |
           ./start_server.sh > server.log 2>&1 &

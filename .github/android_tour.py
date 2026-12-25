@@ -192,19 +192,32 @@ def book_a_pitch():
     to_the_bar()
 
 
+def keyboard_is_open():
+    return "mInputShown=true" in shell("dumpsys", "input_method", check=False)
+
+
 def write_a_message():
     tap("الرسائل", low=True, rest=2.5)
     picture("messages")
     tap("نسور أجدابيا", rest=2.5)
     find("أرسل كرة")
-    touch([t for t in look() if t.box][-1])
+    for _ in range(3):
+        box = [t for t in look() if t.box][-1]
+        print(f"   the box is at {box.x},{box.y}")
+        touch(box, rest=2.5)
+        if keyboard_is_open():
+            break
+    else:
+        picture("no-keyboard")
+        raise SystemExit("The keyboard does not open in a chat")
     shell("input", "text", "Salam%sfrom%sAndroid")
     time.sleep(1)
     picture("writing")
     tap("إرسال", rest=2)
     find("Salam from Android")
     picture("sent")
-    back()  # the keyboard
+    if keyboard_is_open():
+        back()
     to_the_bar()
 
 
