@@ -249,6 +249,13 @@ def test_render_gives_the_server_its_name():
 @pytest.mark.django_db
 def test_visitors_of_supabase_find_every_table_closed():
     with connection.cursor() as cursor:
+        # The database tidies its tables whenever it likes, and would get in the
+        # way of one long transaction like this test. (A real start has none.)
+        cursor.execute(
+            "SELECT string_agg(quote_ident(relname), ', ') FROM pg_class"
+            " WHERE relnamespace = 'public'::regnamespace AND relkind = 'r'"
+        )
+        cursor.execute(f"LOCK TABLE {cursor.fetchone()[0]}")
         for role in ("anon", "authenticated", "service_role"):
             cursor.execute("SELECT 1 FROM pg_roles WHERE rolname = %s", [role])
             if not cursor.fetchone():
