@@ -1,0 +1,18 @@
+Preparing the server for the first time. This takes a few minutes...
+Installing the packages...
+Starting the server...
+Adding the sample data (once)…
+Sample data added. Sign in with:
+  demo@ajdabiyaplay.ly     Play@2026   Captain of نسور أجدابيا, organiser of a cup
+  anas.kilani              Play@2026   Captain of فرسان الخليج (the other side)
+  waha.owner               Play@2026   Owner of three pitches
+  mounir.org               Play@2026   Tournament organiser
+  admin                    Play@2026   Admin site
+
+AjdabiyaPlay server is ready
+  On this computer        http://127.0.0.1:8000
+  In the Android emulator http://10.0.2.2:8000
+  On a phone (same Wi-Fi) http://10.1.0.201:8000
+  Admin site              http://127.0.0.1:8000/admin/
+  API page                http://127.0.0.1:8000/api/docs/
+  Stop with Ctrl+C
