@@ -12,6 +12,7 @@ error in the phone's log.
 """
 
 import json
+import os
 import re
 import subprocess
 import sys
@@ -140,7 +141,8 @@ def wait_for_wifi():
 
 
 def open_app():
-    shell("am", "start", "-W", "-n", SCREEN)
+    # FLUTTER_FLAGS works in debug and profile builds only.
+    shell("am", "start", "-W", "-n", SCREEN, *os.environ.get("FLUTTER_FLAGS", "").split())
 
 
 def meet_the_server():
@@ -227,7 +229,9 @@ def start_again():
 
 def trouble(log):
     lines = log.read_text(errors="replace").splitlines()
-    return [n for n in lines if re.search(rf"E/flutter|FATAL EXCEPTION|ANR in {APP}", n)][:60]
+    bad = re.compile(rf"E/flutter|FATAL EXCEPTION|ANR in {APP}")
+    # The emulator's graphics report "Success" as an error.
+    return [n for n in lines if bad.search(n) and "EGL Error: Success" not in n][:60]
 
 
 if __name__ == "__main__":
