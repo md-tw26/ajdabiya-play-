@@ -1,0 +1,949 @@
+--------- beginning of main
+I/system_server( 1956): Background concurrent copying GC freed 67750(4676KB) AllocSpace objects, 19(1300KB) LOS objects, 42% free, 8419KB/14MB, paused 2.236ms total 301.526ms
+I/InputReader( 1956): Reconfiguring input devices.  changes=0x00000010
+D/CarrierSvcBindHelper( 2363): No carrier app for: 0
+I/InputReader( 1956): Reconfiguring input devices.  changes=0x00000010
+D/CarrierSvcBindHelper( 2363): No carrier app for: 0
+I/InputReader( 1956): Reconfiguring input devices.  changes=0x00000010
+D/CarrierSvcBindHelper( 2363): No carrier app for: 0
+W/system_server( 1956): Long monitor contention with owner ActivityManager (1986) at void com.android.server.am.BroadcastQueue.processNextBroadcast(boolean)(BroadcastQueue.java:948) waiters=2 in boolean com.android.server.am.ActivityManagerService.isAppBad(android.content.pm.ApplicationInfo) for 387ms
+W/system_server( 1956): Long monitor contention with owner ActivityManager (1986) at void com.android.server.am.BroadcastQueue.processNextBroadcast(boolean)(BroadcastQueue.java:948) waiters=3 in void com.android.server.am.ActivityManagerService.publishContentProviders(android.app.IApplicationThread, java.util.List) for 312ms
+W/system_server( 1956): Long monitor contention with owner ActivityManager (1986) at void com.android.server.am.BroadcastQueue.processNextBroadcast(boolean)(BroadcastQueue.java:948) waiters=1 in int com.android.server.am.ActivityManagerService.broadcastIntent(android.app.IApplicationThread, android.content.Intent, java.lang.String, android.content.IIntentReceiver, int, java.lang.String, android.os.Bundle, java.lang.String[], int, android.os.Bundle, boolean, boolean, int) for 410ms
+--------- beginning of system
+W/VoiceInteractionManagerService( 1956): no available voice interaction services found for user 0
+W/Looper  ( 1956): Slow dispatch took 417ms main h=android.app.ActivityThread$H c=android.app.-$$Lambda$LoadedApk$ReceiverDispatcher$Args$_BumDX2UKsnxLVrE6UJsJZkotuA@12c6419 m=0
+W/Looper  ( 1956): Slow delivery took 478ms main h=android.os.Handler c=android.app.-$$Lambda$LoadedApk$ReceiverDispatcher$Args$_BumDX2UKsnxLVrE6UJsJZkotuA@abc6cde m=0
+D/PackageManager( 1956): Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+D/PackageManager( 1956): Clear ephemeral installer activity
+I/Telecom ( 1956): DefaultDialerCache: Refreshing default dialer for user 0: now com.android.dialer: CM.CCCR->CM.UECNT@AEQ
+I/ActivityManager( 1956): Killing 2877:com.android.provision/u0a93 (adj 985): empty #17
+I/ActivityManager( 1956): Killing 3446:com.android.nfc/1027 (adj 905): change com.android.nfc
+I/RoleManagerService( 1956): Granting default permissions...
+D/CarrierSvcBindHelper( 2363): No carrier app for: 0
+I/InputReader( 1956): Reconfiguring input devices.  changes=0x00000010
+D/Zygote  ( 1707): Forked child process 3482
+I/Zygote  ( 1707): Process 2877 exited due to signal 9 (Killed)
+W/ActivityManager( 1956): Slow operation: 79ms so far, now at startProcess: returned from zygote!
+W/ActivityManager( 1956): Slow operation: 83ms so far, now at startProcess: done updating battery stats
+W/ActivityManager( 1956): Slow operation: 83ms so far, now at startProcess: building log message
+I/ActivityManager( 1956): Start proc 3482:com.android.onetimeinitializer/u0a92 for broadcast {com.android.onetimeinitializer/com.android.onetimeinitializer.OneTimeInitializerReceiver}
+W/ActivityManager( 1956): Slow operation: 83ms so far, now at startProcess: starting to update pids map
+W/ActivityManager( 1956): Slow operation: 83ms so far, now at startProcess: done updating pids map
+I/Telecom ( 1956): DefaultDialerCache: Refreshing default dialer for user 0: now com.android.dialer: CM.CCCR->CM.UECNT@AEQ
+V/SettingsProvider( 1956): Notifying for 0: content://settings/global/window_animation_scale
+I/RoleManagerService( 1956): Granting default permissions...
+W/VoiceInteractionManagerService( 1956): no available voice interaction services found for user 0
+I/libprocessgroup( 1956): Successfully killed process cgroup uid 10093 pid 2877 in 99ms
+W/timeinitialize( 3482): Unexpected CPU variant for X86 using defaults: x86_64
+I/Zygote  ( 1707): Process 3446 exited due to signal 9 (Killed)
+I/libprocessgroup( 1956): Successfully killed process cgroup uid 1027 pid 3446 in 60ms
+W/VoiceInteractionManagerService( 1956): no available voice interaction services found for user 0
+I/Telecom ( 1956): DefaultDialerCache: Refreshing default dialer for user 0: now com.android.dialer: CM.CCCR->CM.UECNT@AEQ
+D/CarrierSvcBindHelper( 2363): No carrier app for: 0
+I/RoleManagerService( 1956): Granting default permissions...
+I/timeinitialize( 3482): The ClassLoaderContext is a special shared library.
+I/Telecom ( 1956): DefaultDialerCache: Refreshing default dialer for user 0: now com.android.dialer: CM.CCCR->CM.UECNT@AEQ
+I/RoleManagerService( 1956): Granting default permissions...
+I/Telecom ( 1956): DefaultDialerCache: Refreshing default dialer for user 0: now com.android.dialer: CM.CCCR->CM.UECNT@AEQ
+I/RoleManagerService( 1956): Granting default permissions...
+I/Telecom ( 1956): DefaultDialerCache: Refreshing default dialer for user 0: now com.android.dialer: CM.CCCR->CM.UECNT@AEQ
+I/RoleManagerService( 1956): Granting default permissions...
+V/OneTimeInitializerReceiver( 3482): OneTimeInitializerReceiver.onReceive
+I/Telecom ( 1956): DefaultDialerCache: Refreshing default dialer for user 0: now com.android.dialer: CM.CCCR->CM.UECNT@AEQ
+I/RoleManagerService( 1956): Granting default permissions...
+I/Telecom ( 1956): DefaultDialerCache: Refreshing default dialer for user 0: now com.android.dialer: CM.CCCR->CM.UECNT@AEQ
+D/CarrierSvcBindHelper( 2363): No carrier app for: 0
+I/OneTimeInitializer( 3482): Updating to version 1.
+I/RoleManagerService( 1956): Granting default permissions...
+E/ActivityThread( 3482): Failed to find provider info for com.android.launcher2.settings
+I/Telecom ( 1956): DefaultDialerCache: Refreshing default dialer for user 0: now com.android.dialer: CM.CCCR->CM.UECNT@AEQ
+I/RoleManagerService( 1956): Granting default permissions...
+W/VoiceInteractionManagerService( 1956): no available voice interaction services found for user 0
+I/system_server( 1956): Background young concurrent copying GC freed 23733(2737KB) AllocSpace objects, 51(4488KB) LOS objects, 12% free, 12MB/14MB, paused 690us total 131.380ms
+D/CarrierSvcBindHelper( 2363): No carrier app for: 0
+E/SQLiteLog( 2834): (1) no such table: audio_genres
+E/system_server( 1956): No package ID 7f found for ID 0x7f080247.
+E/system_server( 1956): No package ID 7f found for ID 0x7f121165.
+E/system_server( 1956): No package ID 7f found for ID 0x7f080246.
+E/system_server( 1956): No package ID 7f found for ID 0x7f1204d9.
+E/system_server( 1956): No package ID 7f found for ID 0x7f080245.
+E/system_server( 1956): No package ID 7f found for ID 0x7f120ad2.
+I/InputAttributes( 2460): InputType.TYPE_NULL is specified
+D/CarrierSvcBindHelper( 2363): No carrier app for: 0
+I/chatty  ( 1956): uid=1000(system) android.bg identical 2 lines
+W/VoiceInteractionManagerService( 1956): no available voice interaction services found for user 0
+W/Looper  ( 1956): Slow dispatch took 182ms main h=android.app.ActivityThread$H c=android.app.-$$Lambda$LoadedApk$ReceiverDispatcher$Args$_BumDX2UKsnxLVrE6UJsJZkotuA@e2e4fa1 m=0
+I/Telecom ( 1956): DefaultDialerCache: Refreshing default dialer for user 0: now com.android.dialer: CM.CCCR->CM.UECNT@AEQ
+I/RoleManagerService( 1956): Granting default permissions...
+I/Telecom ( 1956): DefaultDialerCache: Refreshing default dialer for user 0: now com.android.dialer: CM.CCCR->CM.UECNT@AEQ
+W/VoiceInteractionManagerService( 1956): no available voice interaction services found for user 0
+V/SettingsProvider( 1956): Notifying for 0: content://settings/secure/input_methods_subtype_history
+W/VoiceInteractionManagerService( 1956): no available voice interaction services found for user 0
+I/chatty  ( 2363): uid=1001(radio) com.android.phone identical 2 lines
+D/CarrierSvcBindHelper( 2363): No carrier app for: 0
+I/m.android.phon( 2363): The ClassLoaderContext is a special shared library.
+W/VoiceInteractionManagerService( 1956): no available voice interaction services found for user 0
+W/VoiceInteractionManagerService( 1956): no available voice recognition services found for user 0
+D/CarrierConfigLoader( 2363): mHandler: 9 phoneId: 0
+I/system_server( 1956): Background concurrent copying GC freed 40308(3802KB) AllocSpace objects, 44(4948KB) LOS objects, 42% free, 7261KB/12MB, paused 2.141ms total 244.989ms
+W/Looper  ( 1956): Drained
+W/VoiceInteractionManagerService( 1956): no available voice interaction services found for user 0
+D/Zygote  ( 1707): Forked child process 3509
+W/ackageinstalle( 3509): Unexpected CPU variant for X86 using defaults: x86_64
+I/ActivityManager( 1956): Start proc 3509:com.android.packageinstaller/u0a60 for broadcast {com.android.packageinstaller/com.android.packageinstaller.TemporaryFileManager}
+I/ackageinstalle( 3509): The ClassLoaderContext is a special shared library.
+I/ActivityManager( 1956): Killing 3077:com.android.localtransport/1000 (adj 985): empty #17
+I/VvmSimStateTracker( 2363): android.intent.action.BOOT_COMPLETED
+I/m.android.phon( 2363): The ClassLoaderContext is a special shared library.
+D/Zygote  ( 1707): Forked child process 3531
+W/android.traceu( 3531): Unexpected CPU variant for X86 using defaults: x86_64
+I/ActivityManager( 1956): Start proc 3531:com.android.traceur/u0a78 for broadcast {com.android.traceur/com.android.traceur.Receiver}
+I/Zygote  ( 1707): Process 3077 exited due to signal 9 (Killed)
+I/android.traceu( 3531): The ClassLoaderContext is a special shared library.
+D/PackageManager( 1956): Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+D/PackageManager( 1956): Clear ephemeral installer activity
+D/PackageManager( 1956): Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+D/PackageManager( 1956): Clear ephemeral installer activity
+I/ActivityManager( 1956): Finished processing BOOT_COMPLETED for u0
+I/libprocessgroup( 1956): Successfully killed process cgroup uid 1000 pid 3077 in 79ms
+I/ActivityManager( 1956): Killing 3101:com.android.quicksearchbox/u0a112 (adj 985): empty #17
+E/SQLiteDatabase( 2834): Error inserting title_key=RLN*B:DFL instance_id=null duration=12956 is_ringtone=1 album_artist=null orientation=null format=47362 height=null is_drm=0 bucket_display_name=ringtones is_audiobook=0 parent=140 volume_name=internal title_resource_uri=null date_modified=1629523148 composer=null _display_name=URSAMINOR.ogg datetaken=null mime_type=audio/ogg is_notification=0 year=null _data=/system/product/media/audio/ringtones/URSAMINOR.ogg _size=144112 is_alarm=0 title=Ursa Minor track=0 width=null is_music=0 group_id=1957744874 document_id=null artist_id=2 date_added=1798157135 is_podcast=0 album_id=6 original_document_id=null bucket_id=-2044634724 media_type=2 relative_path=null
+E/SQLiteDatabase( 2834): android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067 SQLITE_CONSTRAINT_UNIQUE)
+E/SQLiteDatabase( 2834): 	at android.database.sqlite.SQLiteConnection.nativeExecuteForLastInsertedRowId(Native Method)
+E/SQLiteDatabase( 2834): 	at android.database.sqlite.SQLiteConnection.executeForLastInsertedRowId(SQLiteConnection.java:879)
+E/SQLiteDatabase( 2834): 	at android.database.sqlite.SQLiteSession.executeForLastInsertedRowId(SQLiteSession.java:790)
+E/SQLiteDatabase( 2834): 	at android.database.sqlite.SQLiteStatement.executeInsert(SQLiteStatement.java:88)
+E/SQLiteDatabase( 2834): 	at android.database.sqlite.SQLiteDatabase.insertWithOnConflict(SQLiteDatabase.java:1599)
+E/SQLiteDatabase( 2834): 	at android.database.sqlite.SQLiteDatabase.insert(SQLiteDatabase.java:1468)
+E/SQLiteDatabase( 2834): 	at com.android.providers.media.MediaProvider.insertFile(MediaProvider.java:2713)
+E/SQLiteDatabase( 2834): 	at com.android.providers.media.MediaProvider.insertInternal(MediaProvider.java:3076)
+E/SQLiteDatabase( 2834): 	at com.android.providers.media.MediaProvider.insert(MediaProvider.java:2903)
+E/SQLiteDatabase( 2834): 	at android.content.ContentProviderOperation.applyInternal(ContentProviderOperation.java:321)
+E/SQLiteDatabase( 2834): 	at android.content.ContentProviderOperation.apply(ContentProviderOperation.java:304)
+E/SQLiteDatabase( 2834): 	at android.content.ContentProvider.applyBatch(ContentProvider.java:2126)
+E/SQLiteDatabase( 2834): 	at com.android.providers.media.MediaProvider.applyBatch(MediaProvider.java:3302)
+E/SQLiteDatabase( 2834): 	at android.content.ContentProvider.applyBatch(ContentProvider.java:2117)
+E/SQLiteDatabase( 2834): 	at android.content.ContentResolver.applyBatch(ContentResolver.java:1865)
+E/SQLiteDatabase( 2834): 	at com.android.providers.media.scan.ModernMediaScanner$Scan.applyPending(ModernMediaScanner.java:439)
+E/SQLiteDatabase( 2834): 	at com.android.providers.media.scan.ModernMediaScanner$Scan.walkFileTree(ModernMediaScanner.java:274)
+E/SQLiteDatabase( 2834): 	at com.android.providers.media.scan.ModernMediaScanner$Scan.run(ModernMediaScanner.java:245)
+E/SQLiteDatabase( 2834): 	at com.android.providers.media.scan.ModernMediaScanner.scanDirectory(ModernMediaScanner.java:166)
+E/SQLiteDatabase( 2834): 	at com.android.providers.media.MediaService.onScanVolume(MediaService.java:150)
+E/SQLiteDatabase( 2834): 	at com.android.providers.media.MediaService.onScanVolume(MediaService.java:131)
+E/SQLiteDatabase( 2834): 	at com.android.providers.media.MediaService.onHandleIntent(MediaService.java:86)
+E/SQLiteDatabase( 2834): 	at android.app.IntentService$ServiceHandler.handleMessage(IntentService.java:78)
+E/SQLiteDatabase( 2834): 	at android.os.Handler.dispatchMessage(Handler.java:107)
+E/SQLiteDatabase( 2834): 	at android.os.Looper.loop(Looper.java:214)
+E/SQLiteDatabase( 2834): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+D/CellBroadcastReceiver( 3127): onReceive Intent { act=android.telephony.action.DEFAULT_SMS_SUBSCRIPTION_CHANGED flg=0x21000010 cmp=com.android.cellbroadcastreceiver/.CellBroadcastReceiver (has extras) }
+D/CellBroadcastReceiver( 3127): Start Cell Broadcast configuration.
+V/SettingsProvider( 1956): Notifying for 0: content://settings/secure/sysui_qs_tiles
+D/CellBroadcastConfigService( 3127): Enable CellBroadcast on sub 1
+W/BroadcastQueue( 1956): Background execution not allowed: receiving Intent { act=com.android.Bugle.intent.action.ACTION_NOTIFY_CONVERSATIONS_CHANGED flg=0x10 } to com.android.messaging/.widget.BugleWidgetProvider
+I/Dialer  ( 3229): VvmTaskReceiver - task received
+I/Dialer  ( 3229): VvmTaskReceiver - scheduling new job
+I/Dialer  ( 3229): TaskSchedulerJobService - scheduling job with 1 tasks
+I/Dialer  ( 3229): TaskSchedulerJobService - running job instantly.
+I/Dialer  ( 3229): TaskSchedulerJobService - job 0 scheduled
+D/IccSmsInterfaceManager( 2363): [IccSmsInterfaceManager] Calling setGsmBroadcastConfig with 1 configurations
+I/Dialer  ( 3229): TaskSchedulerJobService - starting 0
+I/Dialer  ( 3229): VvmTaskExecutor - onStartJob
+I/RoleUserState( 1956): Wrote roles.xml successfully
+I/Dialer  ( 3229): Task.createTask - create task:com.android.voicemail.impl.ActivationTask
+I/Dialer  ( 3229): VvmTaskExecutor - executing task com.android.voicemail.impl.ActivationTask@41215db
+I/Dialer  ( 3229): PreOMigrationHandler - migrating ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0}
+I/Dialer  ( 3229): PreOMigrationHandler.migrateSettings - migrating settings
+D/IccSmsInterfaceManager( 2363): [IccSmsInterfaceManager] Failed to add GSM cell broadcast channels range 4370 to 4370
+D/PackageManager( 1956): Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+D/PackageManager( 1956): Clear ephemeral installer activity
+I/Zygote  ( 1707): Process 3101 exited due to signal 9 (Killed)
+D/IccSmsInterfaceManager( 2363): [IccSmsInterfaceManager] Calling setCdmaBroadcastConfig with 1 configurations
+D/IccSmsInterfaceManager( 2363): [IccSmsInterfaceManager] Failed to add cdma broadcast channels range 4096 to 4096
+D/IccSmsInterfaceManager( 2363): [IccSmsInterfaceManager] Calling setGsmBroadcastConfig with 1 configurations
+D/IccSmsInterfaceManager( 2363): [IccSmsInterfaceManager] Failed to add GSM cell broadcast channels range 4383 to 4383
+W/BroadcastQueue( 1956): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:ly.ajdabiyaplay.app flg=0x4000010 (has extras) } to com.android.packageinstaller/.PackageInstalledReceiver
+W/BroadcastQueue( 1956): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:ly.ajdabiyaplay.app flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
+W/BroadcastQueue( 1956): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:ly.ajdabiyaplay.app flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
+V/SettingsProvider( 1956): Notifying for 0: content://settings/secure/sync_parent_sounds
+D/IccSmsInterfaceManager( 2363): [IccSmsInterfaceManager] Calling setGsmBroadcastConfig with 1 configurations
+V/SettingsProvider( 1956): Notifying for 0: content://settings/system/ringtone
+I/VoicemailNotifier( 2800): receivers for android.intent.action.PROVIDER_CHANGED :[]
+D/IccSmsInterfaceManager( 2363): [IccSmsInterfaceManager] Failed to add GSM cell broadcast channels range 4371 to 4372
+D/IccSmsInterfaceManager( 2363): [IccSmsInterfaceManager] Calling setCdmaBroadcastConfig with 1 configurations
+D/IccSmsInterfaceManager( 2363): [IccSmsInterfaceManager] Failed to add cdma broadcast channels range 4097 to 4097
+D/IccSmsInterfaceManager( 2363): [IccSmsInterfaceManager] Calling setGsmBroadcastConfig with 1 configurations
+I/VoicemailNotifier( 2800): receivers for android.intent.action.PROVIDER_CHANGED :[]
+I/Dialer  ( 3229): VvmActivationTask - VVM content provider configured - vvm_type_cvvm
+I/Dialer  ( 3229): OmtpVvmCarrierCfgHlpr - OmtpEvent:CONFIG_ACTIVATING
+D/IccSmsInterfaceManager( 2363): [IccSmsInterfaceManager] Failed to add GSM cell broadcast channels range 4384 to 4385
+V/SettingsProvider( 1956): Notifying for 0: content://settings/system/ringtone_set
+I/libprocessgroup( 1956): Successfully killed process cgroup uid 10112 pid 3101 in 86ms
+V/SettingsProvider( 1956): Notifying for 0: content://settings/system/notification_sound
+D/IccSmsInterfaceManager( 2363): [IccSmsInterfaceManager] Calling setGsmBroadcastConfig with 1 configurations
+I/VoicemailNotifier( 2800): receivers for android.intent.action.PROVIDER_CHANGED :[]
+D/IccSmsInterfaceManager( 2363): [IccSmsInterfaceManager] Failed to add GSM cell broadcast channels range 4373 to 4378
+D/IccSmsInterfaceManager( 2363): [IccSmsInterfaceManager] Calling setCdmaBroadcastConfig with 1 configurations
+I/LocationAccessPolicy( 2363): Allowing com.android.dialer fine because it doesn't target API 29 yet. Please fix this app. Called from getServiceStateForSubscriber
+V/SettingsProvider( 1956): Notifying for 0: content://settings/system/notification_sound_set
+I/LocationAccessPolicy( 2363): Allowing com.android.dialer coarse because it doesn't target API 29 yet. Please fix this app. Called from getServiceStateForSubscriber
+D/IccSmsInterfaceManager( 2363): [IccSmsInterfaceManager] Failed to add cdma broadcast channels range 4098 to 4098
+D/IccSmsInterfaceManager( 2363): [IccSmsInterfaceManager] Calling setGsmBroadcastConfig with 1 configurations
+D/IccSmsInterfaceManager( 2363): [IccSmsInterfaceManager] Failed to add GSM cell broadcast channels range 4386 to 4391
+D/IccSmsInterfaceManager( 2363): [IccSmsInterfaceManager] Calling setGsmBroadcastConfig with 1 configurations
+D/IccSmsInterfaceManager( 2363): [IccSmsInterfaceManager] Failed to add GSM cell broadcast channels range 4379 to 4379
+V/SettingsProvider( 1956): Notifying for 0: content://settings/system/alarm_alert
+D/IccSmsInterfaceManager( 2363): [IccSmsInterfaceManager] Calling setCdmaBroadcastConfig with 1 configurations
+D/IccSmsInterfaceManager( 2363): [IccSmsInterfaceManager] Failed to add cdma broadcast channels range 4099 to 4099
+D/IccSmsInterfaceManager( 2363): [IccSmsInterfaceManager] Calling setGsmBroadcastConfig with 1 configurations
+D/IccSmsInterfaceManager( 2363): [IccSmsInterfaceManager] Failed to add GSM cell broadcast channels range 4392 to 4392
+V/SettingsProvider( 1956): Notifying for 0: content://settings/system/alarm_alert_set
+D/IccSmsInterfaceManager( 2363): [IccSmsInterfaceManager] Failed to remove GSM cell broadcast channels range 4380 to 4380
+D/IccSmsInterfaceManager( 2363): [IccSmsInterfaceManager] Failed to remove cdma broadcast channels range 4100 to 4100
+D/IccSmsInterfaceManager( 2363): [IccSmsInterfaceManager] Failed to remove GSM cell broadcast channels range 4393 to 4393
+D/IccSmsInterfaceManager( 2363): [IccSmsInterfaceManager] Failed to remove GSM cell broadcast channels range 4381 to 4381
+D/IccSmsInterfaceManager( 2363): [IccSmsInterfaceManager] Failed to remove GSM cell broadcast channels range 4394 to 4394
+D/IccSmsInterfaceManager( 2363): [IccSmsInterfaceManager] Failed to remove GSM cell broadcast channels range 4382 to 4382
+D/IccSmsInterfaceManager( 2363): [IccSmsInterfaceManager] Failed to remove GSM cell broadcast channels range 4395 to 4395
+D/IccSmsInterfaceManager( 2363): [IccSmsInterfaceManager] Calling setGsmBroadcastConfig with 1 configurations
+D/IccSmsInterfaceManager( 2363): [IccSmsInterfaceManager] Failed to add GSM cell broadcast channels range 4352 to 4354
+D/IccSmsInterfaceManager( 2363): [IccSmsInterfaceManager] Calling setGsmBroadcastConfig with 1 configurations
+I/MediaProvider( 2834): End Intent { act=android.intent.action.MEDIA_MOUNTED dat=file:///storage/emulated/0 flg=0x5000010 cmp=com.android.providers.media/.MediaService (has extras) }
+D/IccSmsInterfaceManager( 2363): [IccSmsInterfaceManager] Failed to add GSM cell broadcast channels range 4356 to 4356
+D/IccSmsInterfaceManager( 2363): [IccSmsInterfaceManager] Failed to remove GSM cell broadcast channels range 4355 to 4355
+D/IccSmsInterfaceManager( 2363): [IccSmsInterfaceManager] Calling setGsmBroadcastConfig with 1 configurations
+D/IccSmsInterfaceManager( 2363): [IccSmsInterfaceManager] Failed to add GSM cell broadcast channels range 4396 to 4396
+D/IccSmsInterfaceManager( 2363): [IccSmsInterfaceManager] Calling setGsmBroadcastConfig with 1 configurations
+D/IccSmsInterfaceManager( 2363): [IccSmsInterfaceManager] Failed to add GSM cell broadcast channels range 4397 to 4397
+D/IccSmsInterfaceManager( 2363): [IccSmsInterfaceManager] Failed to remove GSM cell broadcast channels range 4398 to 4398
+D/IccSmsInterfaceManager( 2363): [IccSmsInterfaceManager] Failed to remove GSM cell broadcast channels range 4399 to 4399
+I/RoleUserState( 1956): Wrote roles.xml successfully
+I/LatinIME( 2460): Timeout waiting for dictionary load
+I/m.android.emai( 3383): Waiting for a blocking GC ProfileSaver
+I/ackageinstalle( 3509): Waiting for a blocking GC ProfileSaver
+E/memtrack( 1956): Couldn't load memtrack module
+W/android.os.Debug( 1956): failed to get memory consumption info: -1
+I/ackageinstalle( 3509): WaitForGcToComplete blocked ProfileSaver on ClassLinker for 38.836ms
+I/netd    ( 1706): trafficSwapActiveStatsMap() <39.08ms>
+I/netd    ( 1706): tetherGetStats() <0.60ms>
+I/netd    ( 1706): bandwidthSetGlobalAlert(2097152) <0.10ms>
+E/memtrack( 1956): Couldn't load memtrack module
+W/android.os.Debug( 1956): failed to get memory consumption info: -1
+I/RoleManagerService( 1956): Granting default permissions...
+I/InputReader( 1956): Reconfiguring input devices.  changes=0x00000010
+I/Telecom ( 1956): DefaultDialerCache: Refreshing default dialer for user 0: now com.android.dialer: CM.CCCR->CM.UECNT@AEQ
+I/RoleManagerService( 1956): Granting default permissions...
+I/Telecom ( 1956): DefaultDialerCache: Refreshing default dialer for user 0: now com.android.dialer: CM.CCCR->CM.UECNT@AEQ
+W/VoiceInteractionManagerService( 1956): no available voice interaction services found for user 0
+I/InputReader( 1956): Reconfiguring input devices.  changes=0x00000010
+D/CarrierSvcBindHelper( 2363): No carrier app for: 0
+W/VoiceInteractionManagerService( 1956): no available voice interaction services found for user 0
+I/RoleUserState( 1956): Wrote roles.xml successfully
+D/CarrierSvcBindHelper( 2363): No carrier app for: 0
+D/WificondControl( 1956): Scan result ready event
+D/WifiClientModeImpl( 1956): CMD_START_CONNECT sup state UninitializedState my state DisconnectedState nid=0 roam=false
+I/WifiClientModeImpl( 1956): Connecting with 02:15:b2:00:00:00 as the mac address
+W/wificond( 1806): Scan is not started. Ignore abort request
+D/SupplicantStaIfaceHal( 1956): connectToNetwork "AndroidWifi"NONE
+I/SupplicantStaIfaceHal( 1956): addSupplicantStaNetwork via HIDL
+I/wpa_supplicant( 2211): wlan0: SME: Trying to authenticate with 02:15:b2:00:01:00 (SSID='AndroidWifi' freq=2447 MHz)
+W/system_server( 1956): Long monitor contention with owner ClientModeImpl (2064) at boolean com.android.server.wifi.SupplicantStaIfaceHal.connectToNetwork(java.lang.String, android.net.wifi.WifiConfiguration)(SupplicantStaIfaceHal.java:827) waiters=0 in void com.android.server.wifi.SupplicantStaIfaceHal$SupplicantStaIfaceHalCallback.onNetworkAdded(int) for 109ms
+I/hostapd ( 1885): wlan1: STA 02:15:b2:00:00:00 IEEE 802.11: authenticated
+I/hostapd ( 1885): wlan1: STA 02:15:b2:00:00:00 IEEE 802.11: authenticated
+I/wpa_supplicant( 2211): wlan0: Trying to associate with 02:15:b2:00:01:00 (SSID='AndroidWifi' freq=2447 MHz)
+I/hostapd ( 1885): wlan1: STA 02:15:b2:00:00:00 IEEE 802.11: associated (aid 1)
+I/hostapd ( 1885): wlan1: STA 02:15:b2:00:00:00 IEEE 802.11: associated (aid 1)
+I/hostapd ( 1885): wlan1: AP-STA-CONNECTED 02:15:b2:00:00:00
+I/wpa_supplicant( 2211): wlan0: Associated with 02:15:b2:00:01:00
+I/netd    ( 1706): interfaceGetCfg("wlan0") <0.14ms>
+I/wpa_supplicant( 2211): wlan0: CTRL-EVENT-CONNECTED - Connection to 02:15:b2:00:01:00 completed [id=0 id_str=%7B%22configKey%22%3A%22%5C%22AndroidWifi%5C%22NONE%22%2C%22creatorUid%22%3A%221000%22%7D]
+I/wpa_supplicant( 2211): wlan0: CTRL-EVENT-SUBNET-STATUS-UPDATE status=0
+D/ConnectivityService( 1956): registerNetworkAgent NetworkAgentInfo{ ni{[type: WIFI[], state: CONNECTING/CONNECTING, reason: (unspecified), extra: (none), failover: false, available: true, roaming: false]}  network{101}  nethandle{437197393933}  lp{{LinkAddresses: [ ] DnsAddresses: [ ] Domains: null MTU: 0 Routes: [ ]}}  nc{[ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&NOT_VPN&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED LinkUpBandwidth>=1048576Kbps LinkDnBandwidth>=1048576Kbps Specifier: <WifiNetworkAgentSpecifier [WifiConfiguration=, SSID="AndroidWifi", BSSID=02:15:b2:00:01:00, mOriginalRequestorUid=-1, mOriginalRequestorPackageName=]> SSID: "AndroidWifi"]}  Score{20}  everValidated{false}  lastValidated{false}  created{false} lingering{false} explicitlySelected{false} acceptUnvalidated{false} everCaptivePortalDetected{false} lastCaptivePortalDetected{false} captivePortalValidationPending{false} partialConnectivity{false} acceptPartialConnectivity{false} clat{mBaseIface: null, mIface: null, mState: IDLE} }
+E/SupplicantStaIfaceHal( 1956): ISupplicantStaIface.setPowerSave failed: {.code = FAILURE_UNKNOWN, .debugMessage = }
+D/ConnectivityService( 1956): NetworkAgentInfo [WIFI () - 101] EVENT_NETWORK_INFO_CHANGED, going from null to CONNECTING
+I/netd    ( 1706): interfaceGetCfg("wlan0") <0.09ms>
+W/ServiceManager( 1706): Permission failure: android.permission.NETWORK_STACK from uid=1073 pid=2309
+I/netd    ( 1706): interfaceSetIPv6PrivacyExtensions("wlan0", "true") <0.19ms>
+W/ServiceManager( 1706): Permission failure: android.permission.NETWORK_STACK from uid=1073 pid=2309
+I/netd    ( 1706): setIPv6AddrGenMode("wlan0", 0) <0.37ms>
+W/ServiceManager( 1706): Permission failure: android.permission.NETWORK_STACK from uid=1073 pid=2309
+I/netd    ( 1706): interfaceSetEnableIPv6("wlan0", "true") <0.43ms>
+W/ServiceManager( 1706): Permission failure: android.permission.NETWORK_STACK from uid=1073 pid=2309
+I/netd    ( 1706): setProcSysNet(4, 2, "wlan0", "retrans_time_ms", "750") <0.38ms>
+W/ServiceManager( 1706): Permission failure: android.permission.NETWORK_STACK from uid=1073 pid=2309
+I/netd    ( 1706): setProcSysNet(4, 2, "wlan0", "ucast_solicit", "5") <0.38ms>
+W/ServiceManager( 1706): Permission failure: android.permission.NETWORK_STACK from uid=1073 pid=2309
+I/netd    ( 1706): setProcSysNet(6, 2, "wlan0", "retrans_time_ms", "750") <0.33ms>
+W/ServiceManager( 1706): Permission failure: android.permission.NETWORK_STACK from uid=1073 pid=2309
+I/netd    ( 1706): setProcSysNet(6, 2, "wlan0", "ucast_solicit", "5") <0.47ms>
+D/ConnectivityService( 1956): NetworkAgentInfo [WIFI () - 101] EVENT_NETWORK_INFO_CHANGED, going from CONNECTING to CONNECTING
+D/ConnectivityService( 1956): Adding iface wlan0 to network 101
+E/Netd    ( 1706): no such netId 101
+I/netd    ( 1706): networkAddInterface(101, "wlan0") -> ServiceSpecificException(64, "Machine is not on the network") <0.07ms>
+E/ConnectivityService( 1956): Exception adding interface: java.lang.IllegalStateException: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+E/Netd    ( 1706): no such netId 101
+I/netd    ( 1706): networkAddRoute(101, "wlan0", "fe80::/64", "") -> ServiceSpecificException(64, "Machine is not on the network") <0.12ms>
+I/netd    ( 1706): trafficSwapActiveStatsMap() <79.40ms>
+D/DhcpClient( 2309): Receive thread started
+I/netd    ( 1706): tetherGetStats() <0.74ms>
+D/DhcpClient( 2309): Broadcasting DHCPDISCOVER
+D/DhcpClient( 2309): Received packet: 02:15:b2:00:00:00 OFFER, ip /10.0.2.16, mask /255.255.255.0, DNS servers: /10.0.2.3 , gateways [/10.0.2.2] lease time 86400, domain null
+D/DhcpClient( 2309): Got pending lease: android.net.networkstack.DhcpResults@2e24b89 DHCP server /10.0.2.2 Vendor info null lease 86400 seconds Servername 
+D/DhcpClient( 2309): Broadcasting DHCPREQUEST ciaddr=0.0.0.0 request=10.0.2.16 serverid=10.0.2.2
+D/DhcpClient( 2309): Received packet: 02:15:b2:00:00:00 ACK: your new IP /10.0.2.16, netmask /255.255.255.0, gateways [/10.0.2.2] DNS servers: /10.0.2.3 , lease time 86400
+D/DhcpClient( 2309): Confirmed lease: android.net.networkstack.DhcpResults@2cf7baf DHCP server /10.0.2.2 Vendor info null lease 86400 seconds Servername 
+E/SupplicantStaIfaceHal( 1956): ISupplicantStaIface.setPowerSave failed: {.code = FAILURE_UNKNOWN, .debugMessage = }
+W/ServiceManager( 1706): Permission failure: android.permission.NETWORK_STACK from uid=1073 pid=2309
+I/netd    ( 1706): interfaceSetCfg() <0.90ms>
+D/DhcpClient( 2309): Scheduling renewal in 43199s
+D/DhcpClient( 2309): Scheduling rebind in 75599s
+D/DhcpClient( 2309): Scheduling expiry in 86399s
+W/View    ( 2107): requestLayout() improperly called by com.android.keyguard.AlphaOptimizedLinearLayout{6798a9e V.E...... ......ID 7,0-53,58 #7f0a03ef app:id/wifi_group} during layout: running second layout pass
+W/View    ( 2107): requestLayout() improperly called by com.android.keyguard.AlphaOptimizedLinearLayout{e30597f V.E...... ......ID 7,0-53,58 #7f0a03ef app:id/wifi_group} during layout: running second layout pass
+W/View    ( 2107): requestLayout() improperly called by com.android.keyguard.AlphaOptimizedLinearLayout{d14fd4c V.E...... ......ID 7,0-53,58 #7f0a03ef app:id/wifi_group} during layout: running second layout pass
+I/netd    ( 1706): trafficSwapActiveStatsMap() <61.10ms>
+I/netd    ( 1706): tetherGetStats() <9.14ms>
+E/Netd    ( 1706): no such netId 101
+I/netd    ( 1706): networkAddRoute(101, "wlan0", "10.0.2.0/24", "") -> ServiceSpecificException(64, "Machine is not on the network") <0.05ms>
+E/ConnectivityService( 1956): Exception in addRoute for non-gateway: java.lang.IllegalStateException: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+E/Netd    ( 1706): no such netId 101
+I/netd    ( 1706): networkAddRoute(101, "wlan0", "0.0.0.0/0", "10.0.2.2") -> ServiceSpecificException(64, "Machine is not on the network") <0.21ms>
+E/ConnectivityService( 1956): Exception in addRoute for gateway: java.lang.IllegalStateException: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+D/AlarmManagerService( 1956): Kernel timezone updated to 0 minutes west of GMT
+I/netd    ( 1706): trafficSwapActiveStatsMap() <79.98ms>
+I/netd    ( 1706): tetherGetStats() <5.39ms>
+W/system_server( 1956): Long monitor contention with owner ConnectivityServiceThread (2067) at void com.android.server.net.NetworkStatsService.updateIfaces(android.net.Network[], com.android.internal.net.VpnInfo[], android.net.NetworkState[], java.lang.String)(NetworkStatsService.java:1144) waiters=0 in android.net.NetworkStatsHistory com.android.server.net.NetworkStatsService.internalGetHistoryForNetwork(android.net.NetworkTemplate, int, int, int, int) for 161ms
+D/ConnectivityService( 1956): Setting DNS servers for network 101 to [/10.0.2.3]
+D/DnsManager( 1956): setDnsConfigurationForNetwork(101, [10.0.2.3], [], 1800, 25, 8, 64, 0, 0, , [])
+I/netd    ( 1706): DnsResolverService::setResolverConfiguration(101, [10.0.2.3], [], 1800, 25, 8, 64, 0, 0, [], []) -> (-64) (0.03ms)
+I/netd    ( 1706): setResolverConfiguration() -> ServiceSpecificException(64, "Machine is not on the network") <0.14ms>
+E/DnsManager( 1956): Error setting DNS configuration: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+I/netd    ( 1706): trafficSwapActiveStatsMap() <54.61ms>
+I/netd    ( 1706): tetherGetStats() <1.16ms>
+D/ConnectivityService( 1956): NetworkAgentInfo [WIFI () - 101] EVENT_NETWORK_INFO_CHANGED, going from CONNECTING to CONNECTED
+D/TcpSocketMonitor( 1706): resuming tcpinfo polling (interval=30000ms)
+I/netd    ( 1706): networkCreatePhysical(101, 0) <0.05ms>
+I/netd    ( 1706): createNetworkCache(101) <0.03ms>
+W/DnsManager( 1956): updatePrivateDns(101, PrivateDnsConfig{true:/[]})
+D/ConnectivityService( 1956): Setting DNS servers for network 101 to [/10.0.2.3]
+D/DnsManager( 1956): setDnsConfigurationForNetwork(101, [10.0.2.3], [], 1800, 25, 8, 64, 0, 0, , [10.0.2.3])
+I/netd    ( 1706): DnsResolverService::setResolverConfiguration(101, [10.0.2.3], [], 1800, 25, 8, 64, 0, 0, [10.0.2.3], []) -> (0) (0.1ms)
+I/netd    ( 1706): setResolverConfiguration() <0.48ms>
+D/ConnectivityService( 1956): Adding iface wlan0 to network 101
+I/netd    ( 1706): networkAddInterface(101, "wlan0") <7.12ms>
+I/netd    ( 1706): networkAddRoute(101, "wlan0", "fe80::/64", "") <0.10ms>
+I/netd    ( 1706): networkAddRoute(101, "wlan0", "10.0.2.0/24", "") <0.07ms>
+W/ip      ( 3595): type=1400 audit(0.0:19): avc: denied { search } for name="net" dev="vdc" ino=8203 scontext=u:r:shell:s0 tcontext=u:object_r:net_data_file:s0 tclass=dir permissive=0
+I/netd    ( 1706): networkAddRoute(101, "wlan0", "0.0.0.0/0", "10.0.2.2") <0.05ms>
+D/ConnectivityService( 1956): Setting DNS servers for network 101 to [/10.0.2.3]
+D/DnsManager( 1956): setDnsConfigurationForNetwork(101, [10.0.2.3], [], 1800, 25, 8, 64, 0, 0, , [10.0.2.3])
+I/netd    ( 1706): DnsResolverService::setResolverConfiguration(101, [10.0.2.3], [], 1800, 25, 8, 64, 0, 0, [10.0.2.3], []) -> (0) (1ms)
+I/netd    ( 1706): setResolverConfiguration() <1.52ms>
+W/DnsTlsSocket( 1706): SSL_connect error 5, errno=111
+I/netd    ( 1706): trafficSwapActiveStatsMap() <64.25ms>
+I/netd    ( 1706): tetherGetStats() <0.86ms>
+D/WifiNetworkAgent( 1956): NetworkAgent: Received signal strength thresholds: []
+E/WifiVendorHal( 1956): stopRssiMonitoring(l.2042) failed {.code = ERROR_NOT_AVAILABLE, .description = }
+I/netd    ( 1706): bandwidthRemoveInterfaceQuota("radio0") <1.04ms>
+I/netd    ( 1706): bandwidthSetInterfaceQuota("radio0", 9223372036854775807) <0.59ms>
+I/netd    ( 1706): bandwidthSetGlobalAlert(2097152) <0.09ms>
+I/DropBoxManagerService( 1956): add tag=system_app_strictmode isTagEnabled=true flags=0x2
+D/NetworkMonitor/101( 2309): PROBE_DNS www.google.com 13ms OK 142.251.154.119,142.251.152.119,142.251.151.119,142.251.153.119,142.251.156.119,142.251.150.119,142.251.157.119,142.251.155.119
+D/NetworkMonitor/101( 2309): PROBE_DNS connectivitycheck.gstatic.com 13ms OK 142.251.150.120
+E/ResolverController( 1706): No valid NAT64 prefix (101, <unspecified>/0)
+E/ResolverController( 1706): No valid NAT64 prefix (101, <unspecified>/0)
+D/NetworkMonitor/101( 2309): PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 time=15ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Fri, 25 Dec 2026 00:05:49 GMT], X-Android-Received-Millis=[1798157148872], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1798157148869]}
+D/NetworkMonitor/101( 2309): PROBE_HTTPS https://www.google.com/generate_204 time=19ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Alt-Svc=[h3=":443"; ma=2592000,h3-29=":443"; ma=2592000], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Fri, 25 Dec 2026 00:05:49 GMT], X-Android-Received-Millis=[1798157148876], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1798157148873]}
+D/NetworkMonitor/101( 2309): isCaptivePortal: isSuccessful()=true isPortal()=false RedirectUrl=null isPartialConnectivity()=false Time=34ms
+I/chatty  ( 1956): uid=1000(system) android.io identical 7 lines
+I/DropBoxManagerService( 1956): add tag=system_app_strictmode isTagEnabled=true flags=0x2
+D/ConnectivityService( 1956): NetworkAgentInfo [WIFI () - 101] validation passed
+I/netd    ( 1706): idletimerAddInterface("wlan0", 15, "1") <0.80ms>
+I/netd    ( 1706): idletimerRemoveInterface("radio0", 10, "0") <0.65ms>
+D/ConnectivityService( 1956): Switching to new default network: NetworkAgentInfo{ ni{[type: WIFI[], state: CONNECTED/CONNECTED, reason: (unspecified), extra: (none), failover: false, available: true, roaming: false]}  network{101}  nethandle{437197393933}  lp{{InterfaceName: wlan0 LinkAddresses: [ fe80::15:b2ff:fe00:0/64,10.0.2.16/24 ] DnsAddresses: [ /10.0.2.3 ] Domains: null MTU: 0 TcpBufferSizes: 524288,1048576,2097152,262144,524288,1048576 Routes: [ fe80::/64 -> :: wlan0,10.0.2.0/24 -> 0.0.0.0 wlan0,0.0.0.0/0 -> 10.0.2.2 wlan0 ]}}  nc{[ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED LinkUpBandwidth>=1048576Kbps LinkDnBandwidth>=1048576Kbps Specifier: <WifiNetworkAgentSpecifier [WifiConfiguration=, SSID="AndroidWifi", BSSID=02:15:b2:00:01:00, mOriginalRequestorUid=-1, mOriginalRequestorPackageName=]> SignalStrength: -30 SSID: "AndroidWifi"]}  Score{60}  everValidated{true}  lastValidated{true}  created{true} lingering{false} explicitlySelected{false} acceptUnvalidated{false} everCaptivePortalDetected{false} lastCaptivePortalDetected{false} captivePortalValidationPending{false} partialConnectivity{false} acceptPartialConnectivity{false} clat{mBaseIface: null, mIface: null, mState: IDLE} }
+I/netd    ( 1706): networkSetDefault(101) <0.10ms>
+I/netd    ( 1706): trafficSwapActiveStatsMap() <58.44ms>
+I/netd    ( 1706): tetherGetStats() <0.70ms>
+D/NetworkTimeUpdateService( 1956): New default network 101; checking time.
+D/ConnectivityService( 1956): Lingering NetworkAgentInfo [MOBILE (LTE) - 100] for 30000ms
+I/GnssNetworkConnectivityHandler( 1956): updateNetworkState, state=CLOSED, connected=true, network=101, capabilities=[ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED LinkUpBandwidth>=1048576Kbps LinkDnBandwidth>=1048576Kbps SignalStrength: -30 SSID: "AndroidWifi"], apn: null, availableNetworkCount: 2
+D/ConnectivityService( 1956): Sending DISCONNECTED broadcast for type 0 NetworkAgentInfo [MOBILE (LTE) - 100] isDefaultNetwork=true
+D/ConnectivityService( 1956): Sending CONNECTED broadcast for type 1 NetworkAgentInfo [WIFI () - 101] isDefaultNetwork=true
+I/netd    ( 1706): bandwidthRemoveInterfaceQuota("radio0") <0.70ms>
+I/netd    ( 1706): bandwidthSetInterfaceQuota("radio0", 9223372036854775807) <0.66ms>
+I/netd    ( 1706): bandwidthSetGlobalAlert(2097152) <0.07ms>
+I/netd    ( 1706): bandwidthRemoveInterfaceQuota("radio0") <0.55ms>
+I/netd    ( 1706): bandwidthSetInterfaceQuota("radio0", 9223372036854775807) <4.54ms>
+I/netd    ( 1706): bandwidthSetGlobalAlert(2097152) <0.09ms>
+I/netd    ( 1706): trafficSwapActiveStatsMap() <61.13ms>
+I/netd    ( 1706): tetherGetStats() <0.52ms>
+D/ConnectivityService( 1956): Setting DNS servers for network 101 to [/10.0.2.3]
+D/DnsManager( 1956): setDnsConfigurationForNetwork(101, [10.0.2.3], [], 1800, 25, 8, 64, 0, 0, , [10.0.2.3])
+I/netd    ( 1706): DnsResolverService::setResolverConfiguration(101, [10.0.2.3], [], 1800, 25, 8, 64, 0, 0, [10.0.2.3], []) -> (0) (0.2ms)
+I/netd    ( 1706): setResolverConfiguration() <0.34ms>
+W/DnsTlsSocket( 1706): SSL_connect error 5, errno=111
+I/netd    ( 1706): networkAddRoute(101, "wlan0", "fec0::/64", "") <0.15ms>
+E/Netd    ( 1706): Error adding route ::/0 -> fe80::2 wlan0 to table 1003: File exists
+I/netd    ( 1706): networkAddRoute(101, "wlan0", "::/0", "fe80::2") <0.14ms>
+I/netd    ( 1706): trafficSwapActiveStatsMap() <46.44ms>
+I/netd    ( 1706): tetherGetStats() <0.85ms>
+E/memtrack( 1956): Couldn't load memtrack module
+W/android.os.Debug( 1956): failed to get memory consumption info: -1
+E/memtrack( 1956): Couldn't load memtrack module
+W/android.os.Debug( 1956): failed to get memory consumption info: -1
+E/memtrack( 1956): Couldn't load memtrack module
+W/android.os.Debug( 1956): failed to get memory consumption info: -1
+E/memtrack( 1956): Couldn't load memtrack module
+W/android.os.Debug( 1956): failed to get memory consumption info: -1
+E/memtrack( 1956): Couldn't load memtrack module
+W/android.os.Debug( 1956): failed to get memory consumption info: -1
+E/memtrack( 1956): Couldn't load memtrack module
+W/android.os.Debug( 1956): failed to get memory consumption info: -1
+E/memtrack( 1956): Couldn't load memtrack module
+W/android.os.Debug( 1956): failed to get memory consumption info: -1
+E/memtrack( 1956): Couldn't load memtrack module
+W/android.os.Debug( 1956): failed to get memory consumption info: -1
+I/ActivityTaskManager( 1956): START u0 {flg=0x10000000 cmp=ly.ajdabiyaplay.app/com.example.ajdabiya_play.MainActivity} from uid 2000
+E/system_server( 1956): Invalid ID 0x00000000.
+W/InputReader( 1956): Device has associated, but no associated display id.
+I/chatty  ( 1956): uid=1000(system) Binder:1956_D identical 8 lines
+W/InputReader( 1956): Device has associated, but no associated display id.
+D/gralloc_ranchu( 1726): gralloc_alloc: Creating ashmem region of size 10371072
+D/Zygote  ( 1707): Forked child process 3615
+W/ActivityManager( 1956): Slow operation: 53ms so far, now at startProcess: returned from zygote!
+W/ActivityManager( 1956): Slow operation: 53ms so far, now at startProcess: done updating battery stats
+W/ActivityManager( 1956): Slow operation: 54ms so far, now at startProcess: building log message
+I/ActivityManager( 1956): Start proc 3615:ly.ajdabiyaplay.app/u0a116 for activity {ly.ajdabiyaplay.app/com.example.ajdabiya_play.MainActivity}
+W/ActivityManager( 1956): Slow operation: 54ms so far, now at startProcess: starting to update pids map
+W/ActivityManager( 1956): Slow operation: 54ms so far, now at startProcess: done updating pids map
+W/jdabiyaplay.ap( 3615): Unexpected CPU variant for X86 using defaults: x86_64
+W/InputReader( 1956): Device has associated, but no associated display id.
+I/chatty  ( 1956): uid=1000(system) Binder:1956_D identical 28 lines
+W/InputReader( 1956): Device has associated, but no associated display id.
+W/InputReader( 1956): Device has associated, but no associated display id.
+I/chatty  ( 1956): uid=1000(system) android.anim identical 8 lines
+W/InputReader( 1956): Device has associated, but no associated display id.
+D/gralloc_ranchu( 1726): gralloc_alloc: Creating ashmem region of size 10371072
+E/SurfaceFlinger( 1755): ro.sf.lcd_density must be defined as a build property
+E/SurfaceFlinger( 1755): ro.sf.lcd_density must be defined as a build property
+D/libEGL  ( 3615): Emulator has host GPU support, qemu.gles is set to 1.
+W/libc    ( 3615): Unable to set property "qemu.gles" to "1": connection failed; errno=13 (Permission denied)
+W/RenderThread( 3615): type=1400 audit(0.0:20): avc: denied { write } for name="property_service" dev="tmpfs" ino=7831 scontext=u:r:untrusted_app:s0:c116,c256,c512,c768 tcontext=u:object_r:property_socket:s0 tclass=sock_file permissive=0 app=ly.ajdabiyaplay.app
+D/libEGL  ( 3615): loaded /vendor/lib64/egl/libEGL_emulation.so
+D/libEGL  ( 3615): loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+D/libEGL  ( 3615): loaded /vendor/lib64/egl/libGLESv2_emulation.so
+D/EGL_emulation( 2714): eglMakeCurrent: 0x767724a34f40: ver 3 0 (tinfo 0x767724915500)
+D/skia    ( 3615): [SkFontMgr Android Parser] '/product/etc/fonts_customization.xml' could not be opened
+D/HostConnection( 3615): HostConnection::get() New Host Connection established 0x767724e69a00, tid 3641
+D/HostConnection( 3615): HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+W/jdabiyaplay.app( 3615): type=1400 audit(0.0:21): avc: denied { read } for name="max_map_count" dev="proc" ino=28685 scontext=u:r:untrusted_app:s0:c116,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=ly.ajdabiyaplay.app
+E/flutter ( 3615): [ERROR:flutter/impeller/toolkit/egl/egl.cc(56)] EGL Error: Success (12288) in ../../../flutter/impeller/toolkit/egl/display.cc:161
+E/flutter ( 3615): [ERROR:flutter/impeller/toolkit/egl/egl.cc(56)] EGL Error: Success (12288) in ../../../flutter/impeller/toolkit/egl/display.cc:161
+D/EGL_emulation( 3615): eglCreateContext: 0x767724e69c80: maj 3 min 0 rcv 3
+D/EGL_emulation( 3615): eglCreateContext: 0x767724e69d20: maj 3 min 0 rcv 3
+D/EGL_emulation( 3615): eglMakeCurrent: 0x767724e69d20: ver 3 0 (tinfo 0x767724e18a60)
+I/flutter ( 3615): [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(105)] Using the Impeller rendering backend (OpenGLES).
+D/HostConnection( 3615): HostConnection::get() New Host Connection established 0x767724a33fa0, tid 3642
+D/HostConnection( 3615): HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+D/EGL_emulation( 3615): eglMakeCurrent: 0x767724e69d20: ver 3 0 (tinfo 0x7676d9d13c60)
+I/Choreographer( 3615): Skipped 32 frames!  The application may be doing too much work on its main thread.
+D/HostConnection( 3615): HostConnection::get() New Host Connection established 0x767724923ac0, tid 3636
+D/HostConnection( 3615): HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+D/EGL_emulation( 3615): eglCreateContext: 0x767724923b60: maj 3 min 0 rcv 3
+D/EGL_emulation( 3615): eglMakeCurrent: 0x767724923b60: ver 3 0 (tinfo 0x7677249a4660)
+W/ServiceManager( 1755): Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10116 pid=3615
+D/PermissionCache( 1755): checking android.permission.ACCESS_SURFACE_FLINGER for uid=10116 => denied (293 us)
+D/gralloc_ranchu( 1726): gralloc_alloc: Creating ashmem region of size 9826304
+I/hwservicemanager( 1608): getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device manifest.
+W/Gralloc3( 3615): mapper 3.x is not supported
+D/gralloc_ranchu( 1726): gralloc_alloc: Creating ashmem region of size 10371072
+D/HostConnection( 3615): createUnique: call
+D/HostConnection( 3615): createUnique: call
+D/HostConnection( 3615): HostConnection::get() New Host Connection established 0x767724e69f00, tid 3641
+D/HostConnection( 3615): HostConnection::get() New Host Connection established 0x767724a35620, tid 3636
+D/HostConnection( 3615): HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+D/HostConnection( 3615): HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+D/eglCodecCommon( 3615): allocate: Ask for block of size 0x1000
+D/eglCodecCommon( 3615): allocate: ioctl allocate returned offset 0x3ff60d000 size 0x2000
+D/EGL_emulation( 3615): eglMakeCurrent: 0x767724e69c80: ver 3 0 (tinfo 0x767724e18a60)
+E/libc    ( 3615): Access denied finding property "ro.vendor.mediatek.platform"
+D/gralloc_ranchu( 1726): gralloc_alloc: Creating ashmem region of size 9826304
+D/EGL_emulation( 3615): eglMakeCurrent: 0x767724e69c80: ver 3 0 (tinfo 0x767724e18a60)
+W/1.raster( 3615): type=1400 audit(0.0:22): avc: denied { read } for name="u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=7818 scontext=u:r:untrusted_app:s0:c116,c256,c512,c768 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=0 app=ly.ajdabiyaplay.app
+D/Zygote  ( 1707): Forked child process 3656
+W/ActivityManager( 1956): Slow operation: 188ms so far, now at startProcess: returned from zygote!
+W/ActivityManager( 1956): Slow operation: 189ms so far, now at startProcess: done updating battery stats
+W/ActivityManager( 1956): Slow operation: 189ms so far, now at startProcess: building log message
+I/ActivityManager( 1956): Start proc 3656:com.android.keychain/1000 for service {com.android.keychain/com.android.keychain.KeyChainService}
+W/ActivityManager( 1956): Slow operation: 189ms so far, now at startProcess: starting to update pids map
+W/ActivityManager( 1956): Slow operation: 189ms so far, now at startProcess: done updating pids map
+W/ndroid.keychai( 3656): Unexpected CPU variant for X86 using defaults: x86_64
+W/KeyStore( 3615): KeyStore exception
+W/KeyStore( 3615): android.os.ServiceSpecificException:  (code 7)
+W/KeyStore( 3615): 	at android.os.Parcel.createException(Parcel.java:2085)
+W/KeyStore( 3615): 	at android.os.Parcel.readException(Parcel.java:2039)
+W/KeyStore( 3615): 	at android.os.Parcel.readException(Parcel.java:1987)
+W/KeyStore( 3615): 	at android.security.keystore.IKeystoreService$Stub$Proxy.get(IKeystoreService.java:978)
+W/KeyStore( 3615): 	at android.security.KeyStore.get(KeyStore.java:236)
+W/KeyStore( 3615): 	at android.security.KeyStore.get(KeyStore.java:225)
+W/KeyStore( 3615): 	at android.security.keystore.AndroidKeyStoreSpi.engineGetCertificate(AndroidKeyStoreSpi.java:160)
+W/KeyStore( 3615): 	at java.security.KeyStore.getCertificate(KeyStore.java:1120)
+W/KeyStore( 3615): 	at k2.<init>(r8-map-id-a0b7b313a7c49ca5a7b35e24cc0f80c3f01b2400ccf8c37224d1dedda3f1e7d9:54)
+W/KeyStore( 3615): 	at yh.g(r8-map-id-a0b7b313a7c49ca5a7b35e24cc0f80c3f01b2400ccf8c37224d1dedda3f1e7d9:14)
+W/KeyStore( 3615): 	at yr0.c(r8-map-id-a0b7b313a7c49ca5a7b35e24cc0f80c3f01b2400ccf8c37224d1dedda3f1e7d9:7)
+W/KeyStore( 3615): 	at ns.l(r8-map-id-a0b7b313a7c49ca5a7b35e24cc0f80c3f01b2400ccf8c37224d1dedda3f1e7d9:66)
+W/KeyStore( 3615): 	at g3.g(r8-map-id-a0b7b313a7c49ca5a7b35e24cc0f80c3f01b2400ccf8c37224d1dedda3f1e7d9:838)
+W/KeyStore( 3615): 	at ns.k(r8-map-id-a0b7b313a7c49ca5a7b35e24cc0f80c3f01b2400ccf8c37224d1dedda3f1e7d9:196)
+W/KeyStore( 3615): 	at rs.run(r8-map-id-a0b7b313a7c49ca5a7b35e24cc0f80c3f01b2400ccf8c37224d1dedda3f1e7d9:132)
+W/KeyStore( 3615): 	at android.os.Handler.handleCallback(Handler.java:883)
+W/KeyStore( 3615): 	at android.os.Handler.dispatchMessage(Handler.java:100)
+W/KeyStore( 3615): 	at android.os.Looper.loop(Looper.java:214)
+W/KeyStore( 3615): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+W/KeyStore( 3615): KeyStore exception
+W/KeyStore( 3615): android.os.ServiceSpecificException:  (code 7)
+W/KeyStore( 3615): 	at android.os.Parcel.createException(Parcel.java:2085)
+W/KeyStore( 3615): 	at android.os.Parcel.readException(Parcel.java:2039)
+W/KeyStore( 3615): 	at android.os.Parcel.readException(Parcel.java:1987)
+W/KeyStore( 3615): 	at android.security.keystore.IKeystoreService$Stub$Proxy.get(IKeystoreService.java:978)
+W/KeyStore( 3615): 	at android.security.KeyStore.get(KeyStore.java:236)
+W/KeyStore( 3615): 	at android.security.KeyStore.get(KeyStore.java:225)
+W/KeyStore( 3615): 	at android.security.keystore.AndroidKeyStoreSpi.engineGetCertificate(AndroidKeyStoreSpi.java:165)
+W/KeyStore( 3615): 	at java.security.KeyStore.getCertificate(KeyStore.java:1120)
+W/KeyStore( 3615): 	at k2.<init>(r8-map-id-a0b7b313a7c49ca5a7b35e24cc0f80c3f01b2400ccf8c37224d1dedda3f1e7d9:54)
+W/KeyStore( 3615): 	at yh.g(r8-map-id-a0b7b313a7c49ca5a7b35e24cc0f80c3f01b2400ccf8c37224d1dedda3f1e7d9:14)
+W/KeyStore( 3615): 	at yr0.c(r8-map-id-a0b7b313a7c49ca5a7b35e24cc0f80c3f01b2400ccf8c37224d1dedda3f1e7d9:7)
+W/KeyStore( 3615): 	at ns.l(r8-map-id-a0b7b313a7c49ca5a7b35e24cc0f80c3f01b2400ccf8c37224d1dedda3f1e7d9:66)
+W/KeyStore( 3615): 	at g3.g(r8-map-id-a0b7b313a7c49ca5a7b35e24cc0f80c3f01b2400ccf8c37224d1dedda3f1e7d9:838)
+W/KeyStore( 3615): 	at ns.k(r8-map-id-a0b7b313a7c49ca5a7b35e24cc0f80c3f01b2400ccf8c37224d1dedda3f1e7d9:196)
+W/KeyStore( 3615): 	at rs.run(r8-map-id-a0b7b313a7c49ca5a7b35e24cc0f80c3f01b2400ccf8c37224d1dedda3f1e7d9:132)
+W/KeyStore( 3615): 	at android.os.Handler.handleCallback(Handler.java:883)
+W/KeyStore( 3615): 	at android.os.Handler.dispatchMessage(Handler.java:100)
+W/KeyStore( 3615): 	at android.os.Looper.loop(Looper.java:214)
+W/KeyStore( 3615): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+E/memtrack( 1956): Couldn't load memtrack module
+W/android.os.Debug( 1956): failed to get memory consumption info: -1
+I/ndroid.keychai( 3656): The ClassLoaderContext is a special shared library.
+E/memtrack( 1956): Couldn't load memtrack module
+W/android.os.Debug( 1956): failed to get memory consumption info: -1
+E/memtrack( 1956): Couldn't load memtrack module
+W/android.os.Debug( 1956): failed to get memory consumption info: -1
+I/ActivityManager( 1956): Killing 3235:com.android.carrierconfig/u0a98 (adj 985): empty #17
+I/keystore( 1797): del USRPKEY_ly.ajdabiyaplay.app.FlutterSecureStoragePluginKeyOAEP 10116
+I/keystore( 1797): del USRSKEY_ly.ajdabiyaplay.app.FlutterSecureStoragePluginKeyOAEP 10116
+I/keystore( 1797): del USRCERT_ly.ajdabiyaplay.app.FlutterSecureStoragePluginKeyOAEP 10116
+I/keystore( 1797): del CACERT_ly.ajdabiyaplay.app.FlutterSecureStoragePluginKeyOAEP 10116
+I/Zygote  ( 1707): Process 3235 exited due to signal 9 (Killed)
+I/libprocessgroup( 1956): Successfully killed process cgroup uid 10098 pid 3235 in 75ms
+D/DropBoxManager( 1797): About to call service->add()
+I/DropBoxManagerService( 1956): add tag=keymaster isTagEnabled=true flags=0x0
+D/DropBoxManager( 1797): service->add returned No error
+D/gralloc_ranchu( 1726): gralloc_alloc: Creating ashmem region of size 9826304
+I/ActivityTaskManager( 1956): Fully drawn ly.ajdabiyaplay.app/com.example.ajdabiya_play.MainActivity: +1s471ms
+D/EGL_emulation( 3615): eglMakeCurrent: 0x767724923b60: ver 3 0 (tinfo 0x7677249a4660)
+D/gralloc_ranchu( 1726): gralloc_alloc: Creating ashmem region of size 10371072
+I/ActivityTaskManager( 1956): Displayed ly.ajdabiyaplay.app/com.example.ajdabiya_play.MainActivity: +1s723ms
+I/ActivityManager( 1956): Killing 3047:com.android.calendar/u0a105 (adj 985): empty #17
+E/memtrack( 1956): Couldn't load memtrack module
+W/android.os.Debug( 1956): failed to get memory consumption info: -1
+D/AndroidRuntime( 3684): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+E/libc    ( 3684): Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+I/AndroidRuntime( 3684): Using default boot image
+E/libc    ( 3684): Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+I/AndroidRuntime( 3684): Leaving lock profiling enabled
+E/libc    ( 3684): Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+I/app_process( 3684): Core platform API reporting enabled, enforcing=false
+W/system_server( 1956): Long monitor contention with owner android.anim (1981) at void com.android.server.wm.WindowSurfacePlacer.lambda$new$0$WindowSurfacePlacer()(WindowSurfacePlacer.java:61) waiters=0 in void com.android.server.wm.WindowManagerService$H.handleMessage(android.os.Message) for 107ms
+E/memtrack( 1956): Couldn't load memtrack module
+W/android.os.Debug( 1956): failed to get memory consumption info: -1
+I/Zygote  ( 1707): Process 3047 exited due to signal 9 (Killed)
+D/ICU     ( 3684): Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+I/libprocessgroup( 1956): Successfully killed process cgroup uid 10105 pid 3047 in 188ms
+W/app_process( 3684): Unexpected CPU variant for X86 using defaults: x86_64
+W/app_process( 3684): type=1400 audit(0.0:23): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7737 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+I/chatty  ( 3684): uid=2000(shell) main identical 1 line
+W/app_process( 3684): type=1400 audit(0.0:25): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7737 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+I/app_process( 3684): The ClassLoaderContext is a special shared library.
+I/app_process( 3684): The ClassLoaderContext is a special shared library.
+W/app_process( 3684): JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+D/AndroidRuntime( 3684): Calling main entry com.android.commands.uiautomator.Launcher
+V/SettingsProvider( 1956): Notifying for 0: content://settings/secure/accessibility_enabled
+D/gralloc_ranchu( 1726): gralloc_alloc: Creating ashmem region of size 10371072
+W/Looper  ( 1956): Slow dispatch took 150ms main h=android.database.sqlite.SQLiteConnectionPool$IdleConnectionHandler c=null m=0
+I/jdabiyaplay.ap( 3615): Background young concurrent copying GC freed 15694(3903KB) AllocSpace objects, 4(208KB) LOS objects, 80% free, 1444KB/7588KB, paused 13.984ms total 252.134ms
+D/gralloc_ranchu( 1726): gralloc_alloc: Creating ashmem region of size 9826304
+E/TaskPersister( 1956): File error accessing recents directory (directory doesn't exist?).
+W/AccessibilityNodeInfoDumper( 3684): Fetch time: 5ms
+W/WindowManager( 1956): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@45742de
+V/SettingsProvider( 1956): Notifying for 0: content://settings/secure/accessibility_enabled
+V/SettingsProvider( 1956): Notifying for 0: content://settings/system/accelerometer_rotation
+D/AndroidRuntime( 3684): Shutting down VM
+D/gralloc_ranchu( 1726): gralloc_alloc: Creating ashmem region of size 10371072
+D/ProfileInstaller( 3615): Installing profile for ly.ajdabiyaplay.app
+I/hwservicemanager( 1608): getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device manifest.
+W/Gralloc3( 3715): mapper 3.x is not supported
+D/HostConnection( 3715): createUnique: call
+D/HostConnection( 3715): HostConnection::get() New Host Connection established 0x76d14861a5a0, tid 3715
+D/HostConnection( 3715): HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+D/eglCodecCommon( 3715): allocate: Ask for block of size 0x1000
+D/eglCodecCommon( 3715): allocate: ioctl allocate returned offset 0x3ff60b000 size 0x2000
+D/eglCodecCommon( 3715): allocate: Ask for block of size 0x9e4000
+D/eglCodecCommon( 3715): allocate: ioctl allocate returned offset 0x3fec28000 size 0x9e5000
+D/AndroidRuntime( 3718): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+W/app_process( 3718): type=1400 audit(0.0:26): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7737 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+W/app_process( 3718): type=1400 audit(0.0:27): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7737 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+E/libc    ( 3718): Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+I/AndroidRuntime( 3718): Using default boot image
+E/libc    ( 3718): Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+I/AndroidRuntime( 3718): Leaving lock profiling enabled
+W/app_process( 3718): type=1400 audit(0.0:28): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7737 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+E/libc    ( 3718): Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+I/app_process( 3718): Core platform API reporting enabled, enforcing=false
+D/ICU     ( 3718): Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+W/app_process( 3718): Unexpected CPU variant for X86 using defaults: x86_64
+I/app_process( 3718): The ClassLoaderContext is a special shared library.
+I/app_process( 3718): The ClassLoaderContext is a special shared library.
+W/app_process( 3718): JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+D/AndroidRuntime( 3718): Calling main entry com.android.commands.uiautomator.Launcher
+V/SettingsProvider( 1956): Notifying for 0: content://settings/secure/accessibility_enabled
+W/AccessibilityNodeInfoDumper( 3718): Fetch time: 5ms
+W/WindowManager( 1956): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@9a8ab8d
+V/SettingsProvider( 1956): Notifying for 0: content://settings/secure/accessibility_enabled
+D/AndroidRuntime( 3718): Shutting down VM
+D/AndroidRuntime( 3737): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+W/app_process( 3737): type=1400 audit(0.0:29): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7737 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+E/libc    ( 3737): Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+I/AndroidRuntime( 3737): Using default boot image
+W/app_process( 3737): type=1400 audit(0.0:30): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7737 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+E/libc    ( 3737): Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+I/app_process( 3737): Core platform API reporting enabled, enforcing=false
+D/ICU     ( 3737): Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+W/app_process( 3737): Unexpected CPU variant for X86 using defaults: x86_64
+I/app_process( 3737): The ClassLoaderContext is a special shared library.
+W/app_process( 3737): JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+D/AndroidRuntime( 3737): Calling main entry com.android.commands.input.Input
+D/AndroidRuntime( 3737): Shutting down VM
+D/KeyguardClockSwitch( 2107): Updating clock: 1206
+I/ActivityManager( 1956): Killing 3292:com.android.camera2/u0a111 (adj 985): empty #17
+E/memtrack( 1956): Couldn't load memtrack module
+W/android.os.Debug( 1956): failed to get memory consumption info: -1
+I/ActivityManager( 1956): Killing 3326:com.android.contacts/u0a99 (adj 985): empty #17
+E/memtrack( 1956): Couldn't load memtrack module
+W/android.os.Debug( 1956): failed to get memory consumption info: -1
+E/memtrack( 1956): Couldn't load memtrack module
+W/android.os.Debug( 1956): failed to get memory consumption info: -1
+E/memtrack( 1956): Couldn't load memtrack module
+W/android.os.Debug( 1956): failed to get memory consumption info: -1
+E/memtrack( 1956): Couldn't load memtrack module
+W/android.os.Debug( 1956): failed to get memory consumption info: -1
+E/memtrack( 1956): Couldn't load memtrack module
+W/android.os.Debug( 1956): failed to get memory consumption info: -1
+E/memtrack( 1956): Couldn't load memtrack module
+W/android.os.Debug( 1956): failed to get memory consumption info: -1
+E/memtrack( 1956): Couldn't load memtrack module
+W/android.os.Debug( 1956): failed to get memory consumption info: -1
+E/memtrack( 1956): Couldn't load memtrack module
+W/android.os.Debug( 1956): failed to get memory consumption info: -1
+E/memtrack( 1956): Couldn't load memtrack module
+W/android.os.Debug( 1956): failed to get memory consumption info: -1
+E/memtrack( 1956): Couldn't load memtrack module
+W/android.os.Debug( 1956): failed to get memory consumption info: -1
+E/memtrack( 1956): Couldn't load memtrack module
+W/android.os.Debug( 1956): failed to get memory consumption info: -1
+E/memtrack( 1956): Couldn't load memtrack module
+W/android.os.Debug( 1956): failed to get memory consumption info: -1
+E/memtrack( 1956): Couldn't load memtrack module
+W/android.os.Debug( 1956): failed to get memory consumption info: -1
+I/Zygote  ( 1707): Process 3326 exited due to signal 9 (Killed)
+I/Zygote  ( 1707): Process 3292 exited due to signal 9 (Killed)
+I/libprocessgroup( 1956): Successfully killed process cgroup uid 10111 pid 3292 in 76ms
+I/libprocessgroup( 1956): Successfully killed process cgroup uid 10099 pid 3326 in 0ms
+D/gralloc_ranchu( 1726): gralloc_alloc: Creating ashmem region of size 10371072
+I/hwservicemanager( 1608): getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device manifest.
+W/Gralloc3( 3753): mapper 3.x is not supported
+D/HostConnection( 3753): createUnique: call
+D/HostConnection( 3753): HostConnection::get() New Host Connection established 0x7cfd2187a5a0, tid 3753
+D/HostConnection( 3753): HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+D/eglCodecCommon( 3753): allocate: Ask for block of size 0x1000
+D/eglCodecCommon( 3753): allocate: ioctl allocate returned offset 0x3ff60b000 size 0x2000
+D/eglCodecCommon( 3753): allocate: Ask for block of size 0x9e4000
+D/eglCodecCommon( 3753): allocate: ioctl allocate returned offset 0x3fec28000 size 0x9e5000
+W/app_process( 3755): type=1400 audit(0.0:32): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7737 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+D/AndroidRuntime( 3755): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+W/app_process( 3755): type=1400 audit(0.0:33): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7737 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+E/libc    ( 3755): Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+I/AndroidRuntime( 3755): Using default boot image
+W/app_process( 3755): type=1400 audit(0.0:34): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7737 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+E/libc    ( 3755): Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+I/AndroidRuntime( 3755): Leaving lock profiling enabled
+E/libc    ( 3755): Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+I/app_process( 3755): Core platform API reporting enabled, enforcing=false
+D/ICU     ( 3755): Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+W/app_process( 3755): Unexpected CPU variant for X86 using defaults: x86_64
+I/app_process( 3755): The ClassLoaderContext is a special shared library.
+I/app_process( 3755): The ClassLoaderContext is a special shared library.
+W/app_process( 3755): JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+D/AndroidRuntime( 3755): Calling main entry com.android.commands.uiautomator.Launcher
+V/SettingsProvider( 1956): Notifying for 0: content://settings/secure/accessibility_enabled
+W/AccessibilityNodeInfoDumper( 3755): Fetch time: 1ms
+W/WindowManager( 1956): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@504bf45
+V/SettingsProvider( 1956): Notifying for 0: content://settings/secure/accessibility_enabled
+D/AndroidRuntime( 3755): Shutting down VM
+D/AndroidRuntime( 3774): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+W/app_process( 3774): type=1400 audit(0.0:35): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7737 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+E/libc    ( 3774): Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+I/AndroidRuntime( 3774): Leaving lock profiling enabled
+W/app_process( 3774): type=1400 audit(0.0:37): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7737 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+E/libc    ( 3774): Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+I/app_process( 3774): Core platform API reporting enabled, enforcing=false
+D/ICU     ( 3774): Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+W/app_process( 3774): Unexpected CPU variant for X86 using defaults: x86_64
+I/app_process( 3774): The ClassLoaderContext is a special shared library.
+W/app_process( 3774): JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+D/AndroidRuntime( 3774): Calling main entry com.android.commands.input.Input
+D/AndroidRuntime( 3774): Shutting down VM
+D/AndroidRuntime( 3789): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+W/app_process( 3789): type=1400 audit(0.0:38): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7737 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+E/libc    ( 3789): Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+I/AndroidRuntime( 3789): Using default boot image
+E/libc    ( 3789): Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+I/AndroidRuntime( 3789): Leaving lock profiling enabled
+E/libc    ( 3789): Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+I/app_process( 3789): Core platform API reporting enabled, enforcing=false
+D/ICU     ( 3789): Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+W/app_process( 3789): Unexpected CPU variant for X86 using defaults: x86_64
+I/app_process( 3789): The ClassLoaderContext is a special shared library.
+I/app_process( 3789): The ClassLoaderContext is a special shared library.
+W/app_process( 3789): JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+D/AndroidRuntime( 3789): Calling main entry com.android.commands.uiautomator.Launcher
+W/AlarmManager( 1956): Unrecognized alarm listener com.android.server.wifi.WifiConfigStore$2@371223c
+D/WifiConfigStore( 1956): Writing to stores completed in 14 ms.
+W/AccessibilityNodeInfoDumper( 3789): Fetch time: 3ms
+V/SettingsProvider( 1956): Notifying for 0: content://settings/secure/accessibility_enabled
+W/WindowManager( 1956): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@ee891fd
+V/SettingsProvider( 1956): Notifying for 0: content://settings/secure/accessibility_enabled
+D/AndroidRuntime( 3789): Shutting down VM
+I/DropBoxManagerService( 1956): add tag=system_app_strictmode isTagEnabled=true flags=0x2
+D/gralloc_ranchu( 1726): gralloc_alloc: Creating ashmem region of size 10371072
+I/hwservicemanager( 1608): getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device manifest.
+W/Gralloc3( 3822): mapper 3.x is not supported
+D/HostConnection( 3822): createUnique: call
+D/HostConnection( 3822): HostConnection::get() New Host Connection established 0x76cd933db5a0, tid 3822
+D/HostConnection( 3822): HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+D/eglCodecCommon( 3822): allocate: Ask for block of size 0x1000
+D/eglCodecCommon( 3822): allocate: ioctl allocate returned offset 0x3ff60b000 size 0x2000
+D/eglCodecCommon( 3822): allocate: Ask for block of size 0x9e4000
+D/eglCodecCommon( 3822): allocate: ioctl allocate returned offset 0x3fec28000 size 0x9e5000
+D/AndroidRuntime( 3824): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+W/app_process( 3824): type=1400 audit(0.0:41): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7737 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+E/libc    ( 3824): Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+I/AndroidRuntime( 3824): Leaving lock profiling enabled
+E/libc    ( 3824): Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+I/app_process( 3824): Core platform API reporting enabled, enforcing=false
+D/ICU     ( 3824): Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+W/app_process( 3824): Unexpected CPU variant for X86 using defaults: x86_64
+I/app_process( 3824): The ClassLoaderContext is a special shared library.
+I/app_process( 3824): The ClassLoaderContext is a special shared library.
+W/app_process( 3824): JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+D/AndroidRuntime( 3824): Calling main entry com.android.commands.uiautomator.Launcher
+I/DropBoxManagerService( 1956): add tag=system_app_strictmode isTagEnabled=true flags=0x2
+V/SettingsProvider( 1956): Notifying for 0: content://settings/secure/accessibility_enabled
+W/AccessibilityNodeInfoDumper( 3824): Fetch time: 3ms
+W/WindowManager( 1956): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@d3ad2dd
+V/SettingsProvider( 1956): Notifying for 0: content://settings/secure/accessibility_enabled
+D/AndroidRuntime( 3824): Shutting down VM
+D/AndroidRuntime( 3842): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+W/app_process( 3842): type=1400 audit(0.0:44): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7737 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+E/libc    ( 3842): Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+I/AndroidRuntime( 3842): Leaving lock profiling enabled
+W/app_process( 3842): type=1400 audit(0.0:46): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7737 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+E/libc    ( 3842): Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+I/app_process( 3842): Core platform API reporting enabled, enforcing=false
+D/ICU     ( 3842): Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+W/app_process( 3842): Unexpected CPU variant for X86 using defaults: x86_64
+I/app_process( 3842): The ClassLoaderContext is a special shared library.
+W/app_process( 3842): JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+D/AndroidRuntime( 3842): Calling main entry com.android.commands.input.Input
+D/AndroidRuntime( 3842): Shutting down VM
+D/AndroidRuntime( 3856): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+W/app_process( 3856): type=1400 audit(0.0:47): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7737 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+E/libc    ( 3856): Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+I/AndroidRuntime( 3856): Using default boot image
+W/app_process( 3856): type=1400 audit(0.0:48): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7737 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+E/libc    ( 3856): Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+I/AndroidRuntime( 3856): Leaving lock profiling enabled
+W/app_process( 3856): type=1400 audit(0.0:49): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7737 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+E/libc    ( 3856): Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+I/app_process( 3856): Core platform API reporting enabled, enforcing=false
+D/ICU     ( 3856): Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+W/app_process( 3856): Unexpected CPU variant for X86 using defaults: x86_64
+I/app_process( 3856): The ClassLoaderContext is a special shared library.
+I/app_process( 3856): The ClassLoaderContext is a special shared library.
+W/app_process( 3856): JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+D/AndroidRuntime( 3856): Calling main entry com.android.commands.uiautomator.Launcher
+D/WificondControl( 1956): Scan result ready event
+W/AccessibilityNodeInfoDumper( 3856): Fetch time: 1ms
+V/SettingsProvider( 1956): Notifying for 0: content://settings/secure/accessibility_enabled
+W/WindowManager( 1956): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@9f2284c
+V/SettingsProvider( 1956): Notifying for 0: content://settings/secure/accessibility_enabled
+D/AndroidRuntime( 3856): Shutting down VM
+W/app_process( 3875): type=1400 audit(0.0:50): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7737 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+D/AndroidRuntime( 3875): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+W/app_process( 3875): type=1400 audit(0.0:51): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7737 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+W/app_process( 3875): type=1400 audit(0.0:52): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7737 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+E/libc    ( 3875): Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+I/AndroidRuntime( 3875): Using default boot image
+E/libc    ( 3875): Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+I/AndroidRuntime( 3875): Leaving lock profiling enabled
+E/libc    ( 3875): Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+I/app_process( 3875): Core platform API reporting enabled, enforcing=false
+D/ICU     ( 3875): Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+W/app_process( 3875): Unexpected CPU variant for X86 using defaults: x86_64
+I/app_process( 3875): The ClassLoaderContext is a special shared library.
+W/app_process( 3875): JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+D/AndroidRuntime( 3875): Calling main entry com.android.commands.input.Input
+D/AndroidRuntime( 3875): Shutting down VM
+D/AF::TrackHandle( 1741): OpPlayAudio: track:55 usage:13 not muted
+W/AudioTrack( 1956): createTrack_l(6750305): AUDIO_OUTPUT_FLAG_FAST denied by server; frameCount 0 -> 4512
+W/audio_hw_generic( 1714): Not supplying enough data to HAL, expected position 23863 , only wrote 23796
+W/audio_hw_generic( 1714): Not supplying enough data to HAL, expected position 28429 , only wrote 28423
+W/audio_hw_generic( 1714): Not supplying enough data to HAL, expected position 62277 , only wrote 62134
+D/AndroidRuntime( 3891): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+W/app_process( 3891): type=1400 audit(0.0:53): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7737 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+E/libc    ( 3891): Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+I/AndroidRuntime( 3891): Using default boot image
+W/app_process( 3891): type=1400 audit(0.0:54): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7737 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+E/libc    ( 3891): Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+I/AndroidRuntime( 3891): Leaving lock profiling enabled
+W/app_process( 3891): type=1400 audit(0.0:55): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7737 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+E/libc    ( 3891): Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+I/app_process( 3891): Core platform API reporting enabled, enforcing=false
+D/ICU     ( 3891): Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+W/app_process( 3891): Unexpected CPU variant for X86 using defaults: x86_64
+I/app_process( 3891): The ClassLoaderContext is a special shared library.
+I/app_process( 3891): The ClassLoaderContext is a special shared library.
+W/app_process( 3891): JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+D/AndroidRuntime( 3891): Calling main entry com.android.commands.uiautomator.Launcher
+I/system_server( 1956): Background young concurrent copying GC freed 56826(3669KB) AllocSpace objects, 34(1288KB) LOS objects, 39% free, 7625KB/12MB, paused 5.648ms total 48.180ms
+W/AccessibilityNodeInfoDumper( 3891): Fetch time: 17ms
+V/SettingsProvider( 1956): Notifying for 0: content://settings/secure/accessibility_enabled
+W/WindowManager( 1956): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@179f14
+V/SettingsProvider( 1956): Notifying for 0: content://settings/secure/accessibility_enabled
+D/AndroidRuntime( 3891): Shutting down VM
+W/audio_hw_generic( 1714): Hardware backing HAL too slow, could only write 0 of 661 frames
+W/audio_hw_generic( 1714): Not supplying enough data to HAL, expected position 209565 , only wrote 136166
+W/Telecom ( 1956): Logging: Stale Sessions Cleaned:
+W/Telecom ( 1956): CM.CCCR@AEQ
+W/Telecom ( 1956): 	CM.CCCR->CM.UECNT@AEQ
+D/gralloc_ranchu( 1726): gralloc_alloc: Creating ashmem region of size 10371072
+I/hwservicemanager( 1608): getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device manifest.
+W/Gralloc3( 3917): mapper 3.x is not supported
+D/HostConnection( 3917): createUnique: call
+D/HostConnection( 3917): HostConnection::get() New Host Connection established 0x7bcc0fa325a0, tid 3917
+D/HostConnection( 3917): HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+D/eglCodecCommon( 3917): allocate: Ask for block of size 0x1000
+D/eglCodecCommon( 3917): allocate: ioctl allocate returned offset 0x3ff60b000 size 0x2000
+D/eglCodecCommon( 3917): allocate: Ask for block of size 0x9e4000
+D/eglCodecCommon( 3917): allocate: ioctl allocate returned offset 0x3fec28000 size 0x9e5000
+D/AndroidRuntime( 3919): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+W/app_process( 3919): type=1400 audit(0.0:56): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7737 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+E/libc    ( 3919): Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+I/AndroidRuntime( 3919): Using default boot image
+E/libc    ( 3919): Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+I/AndroidRuntime( 3919): Leaving lock profiling enabled
+E/libc    ( 3919): Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+W/app_process( 3919): type=1400 audit(0.0:58): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7737 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+I/app_process( 3919): Core platform API reporting enabled, enforcing=false
+D/ICU     ( 3919): Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+W/app_process( 3919): Unexpected CPU variant for X86 using defaults: x86_64
+I/app_process( 3919): The ClassLoaderContext is a special shared library.
+I/app_process( 3919): The ClassLoaderContext is a special shared library.
+W/app_process( 3919): JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+D/AndroidRuntime( 3919): Calling main entry com.android.commands.uiautomator.Launcher
+V/SettingsProvider( 1956): Notifying for 0: content://settings/secure/accessibility_enabled
+W/AccessibilityNodeInfoDumper( 3919): Fetch time: 24ms
+W/WindowManager( 1956): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@2dafa5f
+V/SettingsProvider( 1956): Notifying for 0: content://settings/secure/accessibility_enabled
+D/AndroidRuntime( 3919): Shutting down VM
+D/AndroidRuntime( 3938): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+W/app_process( 3938): type=1400 audit(0.0:59): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7737 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+E/libc    ( 3938): Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+I/AndroidRuntime( 3938): Using default boot image
+W/app_process( 3938): type=1400 audit(0.0:60): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7737 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+E/libc    ( 3938): Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+I/AndroidRuntime( 3938): Leaving lock profiling enabled
+W/app_process( 3938): type=1400 audit(0.0:61): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7737 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+E/libc    ( 3938): Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+I/app_process( 3938): Core platform API reporting enabled, enforcing=false
+D/ICU     ( 3938): Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+W/app_process( 3938): Unexpected CPU variant for X86 using defaults: x86_64
+I/app_process( 3938): The ClassLoaderContext is a special shared library.
+W/app_process( 3938): JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+D/AndroidRuntime( 3938): Calling main entry com.android.commands.input.Input
+D/AndroidRuntime( 3938): Shutting down VM
+W/app_process( 3938): Thread attaching while runtime is shutting down: Binder:3938_1
+I/AndroidRuntime( 3938): NOTE: attach of thread 'Binder:3938_1' failed
+E/wifi_forwarder( 1874): RemoteConnection failed to initialize: RemoteConnection failed to open pipe
+E/netmgr  ( 1869): Failed to open QEMU pipe 'qemud:network': Invalid argument
+D/ConnectivityService( 1956): handleLingerComplete for NetworkAgentInfo [MOBILE (LTE) - 100]
+I/netd    ( 1706): networkSetPermissionForNetwork(100, 1) <4.77ms>
+I/netd    ( 1706): trafficSwapActiveStatsMap() <50.09ms>
+I/netd    ( 1706): tetherGetStats() <0.36ms>
+D/AndroidRuntime( 3951): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+W/app_process( 3951): type=1400 audit(0.0:62): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7737 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+E/libc    ( 3951): Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+I/app_process( 3951): Core platform API reporting enabled, enforcing=false
+D/ICU     ( 3951): Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+W/app_process( 3951): Unexpected CPU variant for X86 using defaults: x86_64
+I/app_process( 3951): The ClassLoaderContext is a special shared library.
+I/app_process( 3951): The ClassLoaderContext is a special shared library.
+W/app_process( 3951): JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+D/AndroidRuntime( 3951): Calling main entry com.android.commands.uiautomator.Launcher
+V/SettingsProvider( 1956): Notifying for 0: content://settings/secure/accessibility_enabled
+W/AccessibilityNodeInfoDumper( 3951): Fetch time: 2ms
+W/WindowManager( 1956): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@6cc13d6
+V/SettingsProvider( 1956): Notifying for 0: content://settings/secure/accessibility_enabled
+D/AndroidRuntime( 3951): Shutting down VM
+D/gralloc_ranchu( 1726): gralloc_alloc: Creating ashmem region of size 10371072
+I/hwservicemanager( 1608): getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device manifest.
+W/Gralloc3( 3972): mapper 3.x is not supported
+D/HostConnection( 3972): createUnique: call
+D/HostConnection( 3972): HostConnection::get() New Host Connection established 0x7f14522b45a0, tid 3972
+D/HostConnection( 3972): HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+D/eglCodecCommon( 3972): allocate: Ask for block of size 0x1000
+D/eglCodecCommon( 3972): allocate: ioctl allocate returned offset 0x3ff60b000 size 0x2000
+D/eglCodecCommon( 3972): allocate: Ask for block of size 0x9e4000
+D/eglCodecCommon( 3972): allocate: ioctl allocate returned offset 0x3fec28000 size 0x9e5000
+D/AndroidRuntime( 3974): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+W/app_process( 3974): type=1400 audit(0.0:65): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7737 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+E/libc    ( 3974): Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+I/AndroidRuntime( 3974): Using default boot image
+E/libc    ( 3974): Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+I/AndroidRuntime( 3974): Leaving lock profiling enabled
+E/libc    ( 3974): Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+I/app_process( 3974): Core platform API reporting enabled, enforcing=false
+D/ICU     ( 3974): Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+W/app_process( 3974): Unexpected CPU variant for X86 using defaults: x86_64
+I/app_process( 3974): The ClassLoaderContext is a special shared library.
+I/app_process( 3974): The ClassLoaderContext is a special shared library.
+W/app_process( 3974): JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+D/AndroidRuntime( 3974): Calling main entry com.android.commands.uiautomator.Launcher
+W/AccessibilityNodeInfoDumper( 3974): Fetch time: 12ms
+V/SettingsProvider( 1956): Notifying for 0: content://settings/secure/accessibility_enabled
+W/WindowManager( 1956): removeWindowToken: Attempted to remove non-existing token: android.os.Binder@8662829
+V/SettingsProvider( 1956): Notifying for 0: content://settings/secure/accessibility_enabled
+D/AndroidRuntime( 3974): Shutting down VM
+D/AndroidRuntime( 3992): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+W/app_process( 3992): type=1400 audit(0.0:68): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7737 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+W/app_process( 3992): type=1400 audit(0.0:69): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7737 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+E/libc    ( 3992): Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+I/AndroidRuntime( 3992): Using default boot image
+W/app_process( 3992): type=1400 audit(0.0:70): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7737 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+E/libc    ( 3992): Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+I/AndroidRuntime( 3992): Leaving lock profiling enabled
+E/libc    ( 3992): Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+I/app_process( 3992): Core platform API reporting enabled, enforcing=false
+D/ICU     ( 3992): Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+W/app_process( 3992): Unexpected CPU variant for X86 using defaults: x86_64
+I/app_process( 3992): The ClassLoaderContext is a special shared library.
+W/app_process( 3992): JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+D/AndroidRuntime( 3992): Calling main entry com.android.commands.input.Input
+D/AndroidRuntime( 3992): Shutting down VM

@@ -1,0 +1,10 @@
+ 1 no-server-yet
+ 2 server-sheet
+ 3 found-it
+ 4 home
+ 5 pitches
+E/flutter ( 3615): [ERROR:flutter/impeller/toolkit/egl/egl.cc(56)] EGL Error: Success (12288) in ../../../flutter/impeller/toolkit/egl/display.cc:161
+E/flutter ( 3615): [ERROR:flutter/impeller/toolkit/egl/egl.cc(56)] EGL Error: Success (12288) in ../../../flutter/impeller/toolkit/egl/display.cc:161
+adb exec-out screencap -p
+error: closed
+
