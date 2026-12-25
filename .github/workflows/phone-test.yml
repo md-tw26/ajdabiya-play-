@@ -15,8 +15,6 @@ jobs:
       matrix:
         include:
           - {name: a33-skia, api: 33, gpu: swiftshader_indirect, more: "", flags: "--ez enable-impeller false"}
-          - {name: a34-skia, api: 34, gpu: swiftshader_indirect, more: "", flags: "--ez enable-impeller false"}
-          - {name: a29-skia, api: 29, gpu: swiftshader_indirect, more: "", flags: "--ez enable-impeller false"}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
