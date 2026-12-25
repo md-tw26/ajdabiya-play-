@@ -105,7 +105,9 @@ def test_any_password_can_be_pasted(typed, password):
     assert supabase_project(tidy(pasted)) == "https://abcdefghij.supabase.co"
 
 
-@pytest.mark.parametrize("place", ["[YOUR-PASSWORD]", "[PASSWORD]", "%5BYOUR-PASSWORD%5D", "older"])
+@pytest.mark.parametrize(
+    "place", ["[YOUR-PASSWORD]", "[YOUR-DATABASE-PASSWORD]", "[PASSWORD]", "%5BYOUR-PASSWORD%5D", "older"]
+)
 @pytest.mark.parametrize("typed", ["Simple2026", " $a@b#c/d?e:f% ", "a%40b", "[odd]"])
 def test_the_line_can_be_pasted_as_supabase_shows_it(place, typed):
     line = f"postgresql://postgres.abcdefghij:{place}@aws-0-x.pooler.supabase.com:5432/postgres"
@@ -115,7 +117,13 @@ def test_the_line_can_be_pasted_as_supabase_shows_it(place, typed):
 
 def test_the_usual_mistakes_are_explained():
     line = "postgresql://postgres.abc:{}@aws-0-x.pooler.supabase.com:5432/postgres"
-    for place in ("[YOUR-PASSWORD]", "[your password]", "[PASSWORD]", "YOUR-PASSWORD"):
+    for place in (
+        "[YOUR-PASSWORD]",
+        "[your password]",
+        "[PASSWORD]",
+        "YOUR-PASSWORD",
+        "[YOUR-DATABASE-PASSWORD]",
+    ):
         with pytest.raises(ImproperlyConfigured, match="DATABASE_PASSWORD"):
             tidy(line.format(place))
     assert tidy(line.format("[Simple2026]")) == line.format("Simple2026")  # the brackets stayed

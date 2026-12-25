@@ -64,10 +64,15 @@ android {
         packaging.jniLibs.excludes.add("lib/x86*/**")
     }
 
-    // A copy for trying on phones (build_apk makes it): it may also talk to a
-    // server on the same Wi-Fi, which has no https, and it is packed small.
+    // A copy for trying on phones without a server on the internet (build_apk
+    // makes it): it may also talk to one on the same Wi-Fi, which has no https.
     if (project.hasProperty("trial")) {
         sourceSets.getByName("release").manifest.srcFile("src/profile/AndroidManifest.xml")
+    }
+
+    // People pass an APK around, so it is packed small: 20 MB instead of 40. The
+    // Play store packs its bundles by itself.
+    if (gradle.startParameter.taskNames.none { it.contains("bundle", ignoreCase = true) }) {
         packaging.jniLibs.useLegacyPackaging = true
     }
 

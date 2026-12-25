@@ -52,25 +52,27 @@ flutter run -d chrome
 
 ## على الإنترنت، بلا حاسوب (مجاناً)
 
-القاعدة والصور على **Supabase**، والخادم على **Render**. بعدها يعمل التطبيق على أي هاتف ومن أي مكان.
+| الجزء | أين | العنوان |
+|---|---|---|
+| التطبيق في المتصفح (iPhone والحاسوب وAndroid) | Render، من الفرع `web` | <https://ajdabiyaplay.onrender.com>‎ |
+| الخادم ولوحة الإدارة | Render، من المجلد `backend` | <https://ajdabiyaplay-api.onrender.com/admin/>‎ |
+| القاعدة والصور | Supabase | |
 
-1. في [Supabase](https://supabase.com/dashboard) افتح مشروعك، واضغط **Connect** ثم **Session pooler**، وانسخ السطر كما هو.
-2. من **Settings** ثم **API Keys** أنشئ مفتاحاً سرياً (Secret key). يستعمله الخادم لحفظ الصور.
-3. افتح [رابط النشر على Render](https://render.com/deploy?repo=https://github.com/md-tw26/ajdabiya-play-) واملأ ثلاث خانات:
-   - `DATABASE_URL`: السطر الذي نسخته.
-   - `DATABASE_PASSWORD`: كلمة مرور القاعدة التي اخترتها عند إنشاء المشروع.
-   - `SUPABASE_SECRET_KEY`: المفتاح السري.
-4. يعطيك Render عنواناً مثل `https://ajdabiyaplay.onrender.com`. اكتبه في التطبيق تحت «عنوان الخادم» لتجرّبه فوراً، ثم اكتبه في الملف `app/live_server.txt` ليبني GitHub نسخة APK مربوطة به.
+الملف `render.yaml` يصف الجزأين، وGitHub يبني نسخة المتصفح وحده. لتشغيله من حساب جديد:
 
-المفتاح وكلمة المرور يُكتبان في Render فقط: لا في الكود، ولا في GitHub، ولا في محادثة. إن نسيت كلمة مرور القاعدة فأنشئ غيرها من **Database** ثم **Settings** ثم **Reset database password**.
+1. افتح [رابط النشر على Render](https://render.com/deploy?repo=https://github.com/md-tw26/ajdabiya-play-) واملأ ثلاث خانات:
+   - `DATABASE_URL`: في Supabase اضغط **Connect** ثم **Session pooler**، وانسخ السطر كما هو.
+   - `DATABASE_PASSWORD`: كلمة مرور القاعدة. إن نسيتها فأنشئ غيرها من **Database** ثم **Settings** ثم **Reset database password**.
+   - `SUPABASE_SECRET_KEY`: مفتاح سري من **Settings** ثم **API Keys**. يستعمله الخادم لحفظ الصور.
+2. إن أعطاك Render عنواناً مختلفاً للخادم، فاكتبه في `app/live_server.txt`. منه تعرف نسخة المتصفح ونسخة APK أين الخادم.
 
-إن لم يبدأ الخادم، فسجل Render (Logs) يقول ما الذي يجب تصحيحه.
+المفتاح وكلمة المرور يُكتبان في Render فقط: لا في الكود، ولا في GitHub، ولا في محادثة. إن لم يبدأ الخادم، فسجل Render (Logs) يقول ما الذي يجب تصحيحه.
 
 | ما يجب أن تعرفه | |
 |---|---|
-| المنطقة | تراها في السطر الذي نسخته، مثل `eu-central-1`. الملف `render.yaml` يضع الخادم في `frankfurt` القريبة منها. إن كان مشروعك في قارة أخرى فغيّر `region` في الملف قبل النشر، وإلا صار التطبيق بطيئاً |
+| المنطقة | تراها في سطر الاتصال، مثل `eu-west-1`. الملف `render.yaml` يضع الخادم في `frankfurt` القريبة من أوروبا. إن كان مشروعك في قارة أخرى فغيّر `region` في الملف قبل النشر، وإلا صار التطبيق بطيئاً |
 | النوم | الخادم المجاني ينام بعد 15 دقيقة بلا استعمال، ويستيقظ في نحو دقيقة. التطبيق ينتظره ويخبرك |
-| لوحة الإدارة | على عنوان الخادم نفسه: ‎`/admin/`‎ بالاسم `admin`. كلمة المرور يولّدها Render في `ADMIN_PASSWORD` |
+| لوحة الإدارة | الاسم `admin`. كلمة المرور يولّدها Render في `ADMIN_PASSWORD` |
 | وضع التجربة | `TRIAL=1` يضيف بيانات تجريبية ورمز التحقق `123456` ليجرّب أي شخص. احذفه قبل أن يدخل ناس حقيقيون، واربط شركة SMS |
 
 ## ملف APK لهاتف Android
@@ -108,7 +110,7 @@ backend/             Django server      (accounts, bookings, wallet, matches …
 docs/                GUIDE.md: the plan and the code explained · API.md: every address
 start_server.*       starts the server and its database on this computer
 build_apk.*          makes AjdabiyaPlay.apk for Android phones
-.github/             lets GitHub build and try the APK by itself
+.github/             lets GitHub build the APK and the web version, and try them
 docker-compose.yml   a complete live server on a machine of your own
 render.yaml          the server on Render, with the database on Supabase
 ```

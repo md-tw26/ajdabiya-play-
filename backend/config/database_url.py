@@ -9,7 +9,9 @@ _PARTS = re.compile(
     r"(?P<kind>postgres(?:ql)?)://(?P<user>[^:@/]+)(?::(?P<password>.*))?@(?P<rest>[^@]+)", re.S
 )
 # What stands in the password's place in the line that Supabase shows.
-_PLACE = re.compile(r"\[(?:your[-_ ]?)?password\]|your[-_ ]?password", re.I)
+_PLACE = re.compile(
+    r"\[(?:your[-_ ])?(?:(?:database|db)[-_ ])?password\]|your[-_ ](?:(?:database|db)[-_ ])?password", re.I
+)
 _PROJECT = re.compile(r"postgres\.([a-z0-9]{8,40}):|@db\.([a-z0-9]{8,40})\.supabase\.co")
 
 
