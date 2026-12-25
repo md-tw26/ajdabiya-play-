@@ -1,0 +1,31 @@
+alive:
+memory:
+               total        used        free      shared  buff/cache   available
+Mem:           15983        1589       11594          80        3223       14393
+Swap:           3071           0        3071
+kernel:
+[Fri Dec 25 00:02:44 2026] hv_pci 52f0d471-928f-4828-870b-da2680d3a880: PCI host bridge to bus 928f:00
+[Fri Dec 25 00:02:44 2026] pci_bus 928f:00: root bus resource [mem 0xfc0000000-0xfc00fffff window]
+[Fri Dec 25 00:02:44 2026] pci_bus 928f:00: No busn resource found for root bus, will use [bus 00-ff]
+[Fri Dec 25 00:02:44 2026] pci 928f:00:02.0: [15b3:1016] type 00 class 0x020000 PCIe Endpoint
+[Fri Dec 25 00:02:44 2026] pci 928f:00:02.0: BAR 0 [mem 0xfc0000000-0xfc00fffff 64bit pref]
+[Fri Dec 25 00:02:44 2026] pci 928f:00:02.0: enabling Extended Tags
+[Fri Dec 25 00:02:44 2026] pci 928f:00:02.0: 0.000 Gb/s available PCIe bandwidth, limited by Unknown x0 link at 928f:00:02.0 (capable of 63.008 Gb/s with 8.0 GT/s PCIe x8 link)
+[Fri Dec 25 00:02:44 2026] pci_bus 928f:00: busn_res: [bus 00-ff] end is updated to 00
+[Fri Dec 25 00:02:44 2026] pci 928f:00:02.0: BAR 0 [mem 0xfc0000000-0xfc00fffff 64bit pref]: assigned
+[Fri Dec 25 00:02:44 2026] mlx5_core 928f:00:02.0: enabling device (0000 -> 0002)
+[Fri Dec 25 00:02:44 2026] mlx5_core 928f:00:02.0: firmware version: 14.30.5026
+[Fri Dec 25 00:02:44 2026] mlx5_core 928f:00:02.0: Flow counters bulk query buffer size increased, bulk_query_len(8)
+[Fri Dec 25 00:02:44 2026] systemd-fstab-generator[2043]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
+[Fri Dec 25 00:02:44 2026] hv_netvsc 000d3a33-c53e-000d-3a33-c53e000d3a33 eth0: VF registering: eth1
+[Fri Dec 25 00:02:44 2026] mlx5_core 928f:00:02.0 eth1: joined to eth0
+[Fri Dec 25 00:02:44 2026] mlx5_core 928f:00:02.0: MLX5E: StrdRq(0) RqSz(1024) StrdSz(256) RxCqeCmprss(0 basic)
+[Fri Dec 25 00:02:45 2026] mlx5_core 928f:00:02.0 enP37519s1: renamed from eth1
+[Fri Dec 25 00:02:45 2026] MACsec IEEE 802.1AE
+[Fri Dec 25 00:02:45 2026] mlx5_core 928f:00:02.0 enP37519s1: Link up
+[Fri Dec 25 00:02:45 2026] hv_netvsc 000d3a33-c53e-000d-3a33-c53e000d3a33 eth0: Data path switched to VF: enP37519s1
+[Fri Dec 25 00:02:45 2026] mlx5_core 928f:00:02.0 mlx5_0: Port: 1 Link ACTIVE
+[Fri Dec 25 00:02:45 2026] Adding 3145724k swap on /swapfile.  Priority:-1 extents:4 across:67854332k 
+[Fri Dec 25 00:02:47 2026] workqueue: drm_fb_helper_damage_work hogged CPU for >10000us 11 times, consider switching to WQ_UNBOUND
+[Fri Dec 25 00:03:20 2026] hv_balloon: Max. dynamic memory size: 16384 MB
+[Fri Dec 25 00:05:12 2026] kvm: kvm [4640]: vcpu0, guest rIP: 0xffffffff81060805 Unhandled WRMSR(0xc0010007) = 0xffff
