@@ -9,6 +9,7 @@ import threading
 import time
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from io import BytesIO, StringIO
+from unittest.mock import MagicMock
 
 import pytest
 from django.core.exceptions import ImproperlyConfigured
@@ -151,7 +152,44 @@ def test_the_first_start_says_what_to_correct(settings, monkeypatch, host, probl
     with pytest.raises(CommandError) as told:
         call_command("live", only_prepare=True, stdout=StringIO())
     assert advice in str(told.value) and problem in str(told.value)
-    assert len(asked) == 1 and "pool" not in asked[0]  # one try, or Supabase shuts the door
+    assert "pool" not in asked[0]
+    assert len(asked) == (4 if "Tenant" in problem else 1)  # one try, or Supabase shuts the door
+
+
+@pytest.mark.parametrize("password", ["right", "wrong"])
+def test_the_right_pooler_is_found(settings, monkeypatch, password):
+    """The line may say aws-1 while the project is behind aws-0."""
+    end = "-eu-west-1.pooler.supabase.com"
+
+    def answer(host, **_):
+        if host != "aws-0" + end:
+            raise connection.Database.OperationalError("FATAL:  Tenant or user not found")
+        if password == "wrong":
+            raise connection.Database.OperationalError("FATAL:  password authentication failed")
+        return MagicMock()
+
+    monkeypatch.setattr(connection.Database, "connect", answer)
+    monkeypatch.setitem(connection.settings_dict, "HOST", "aws-1" + end)
+    monkeypatch.setenv("DATABASE_URL", f"postgresql://postgres.abc:x@aws-1{end}:5432/postgres")
+    out = StringIO()
+    if password == "wrong":
+        with pytest.raises(CommandError, match=f"aws-0{end}.*The password is not right"):
+            live.Command(stdout=out)._reach_the_database()
+    else:
+        live.Command(stdout=out)._reach_the_database()
+        assert connection.settings_dict["HOST"] == "aws-0" + end and "aws-0" in os.environ["DATABASE_URL"]
+
+
+def test_the_web_version_may_talk_to_the_server(client, settings):
+    settings.CORS_ALLOWED_ORIGINS = ["https://play.example.ly"]
+    settings.WEB_APP_URL = "https://play.example.ly"
+    assert client.get("/").url == "https://play.example.ly"
+    asks = {"origin": "https://play.example.ly", "access-control-request-method": "POST"}
+    assert (
+        client.options(f"{V1}/auth/sign-in/", headers=asks)["access-control-allow-origin"] == asks["origin"]
+    )
+    asks["origin"] = "https://elsewhere.example"
+    assert "access-control-allow-origin" not in client.options(f"{V1}/auth/sign-in/", headers=asks)
 
 
 @pytest.mark.parametrize(("trip", "warned"), [(0.04, True), (0, False)])

@@ -8,9 +8,10 @@ from django.core.management.base import BaseCommand, CommandError
 from django.db import connection, connections
 
 from accounts.models import Role, User
-from config.database_url import hint
+from config.database_url import hint, other_poolers
 
 FAR = 0.03  # seconds there and back; a screen asks the database about ten times
+WRONG = "password authentication failed"
 
 
 class Command(BaseCommand):
@@ -67,25 +68,43 @@ class Command(BaseCommand):
         trying a wrong password, for which Supabase shuts the door for a while,
         and would then only say that it waited in vain."""
         params = {**connection.get_connection_params(), "connect_timeout": 15}
-        trips = []
-        try:
-            with connection.Database.connect(**params) as line:
-                for _ in range(3):
-                    start = perf_counter()
-                    line.execute("SELECT 1")
-                    trips.append(perf_counter() - start)
-        except connection.Database.OperationalError as problem:
-            where = params.get("host", "")
-            raise CommandError(
-                f"The database at {where} cannot be used. {hint(where, str(problem))}\n{problem}"
-            ) from None
-        if min(trips) > FAR:
-            self.stdout.write(
-                self.style.WARNING(
-                    f"The database is far from this server: {min(trips) * 1000:.0f} ms for every question. "
-                    "Put both in the same region, or the app will be slow."
+        given = params.get("host", "")
+        told = {}
+        for host in [given, *other_poolers(given)]:
+            try:
+                trip = self._knock({**params, "host": host} if host else params)
+            except connection.Database.OperationalError as problem:
+                told[host] = str(problem)
+                if "tenant" in told[given].lower() and WRONG not in told[host]:
+                    continue  # The project is not here: look behind the next one.
+                break
+            if host != given:
+                self.stdout.write(f"This Supabase project is behind {host}.")
+                connection.settings_dict["HOST"] = host
+                os.environ["DATABASE_URL"] = os.environ.get("DATABASE_URL", "").replace(given, host)
+            if trip > FAR:
+                self.stdout.write(
+                    self.style.WARNING(
+                        f"The database is far from this server: {trip * 1000:.0f} ms for every question. "
+                        "Put both in the same region, or the app will be slow."
+                    )
                 )
-            )
+            return
+        where = next((host for host, said in told.items() if WRONG in said), given)
+        raise CommandError(
+            f"The database at {where} cannot be used. {hint(where, told[where])}\n{told[where]}"
+        )
+
+    @staticmethod
+    def _knock(params) -> float:
+        """Connects, and returns the seconds that one question takes."""
+        trips = []
+        with connection.Database.connect(**params) as line:
+            for _ in range(3):
+                start = perf_counter()
+                line.execute("SELECT 1")
+                trips.append(perf_counter() - start)
+        return min(trips)
 
     def _prepare_the_storage(self, strict):
         """The first start has to get it right. Later on, a photo service that is

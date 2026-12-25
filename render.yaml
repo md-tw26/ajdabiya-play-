@@ -1,16 +1,30 @@
-# Runs the server on Render (render.com) with the database on Supabase. Free.
+# The whole app on Render (render.com), with the database on Supabase. Free.
 #
 #   https://render.com/deploy?repo=https://github.com/md-tw26/ajdabiya-play-
 #
 # Render reads this file and asks for the values marked "sync: false". Type
 # them there and nowhere else: they are secrets. README.md says where each is.
 services:
+  # What people open: https://ajdabiyaplay.onrender.com. GitHub builds it from
+  # app/ and keeps it in the branch "web" (.github/workflows/web.yml).
   - type: web
     name: ajdabiyaplay
+    runtime: static
+    branch: web
+    buildCommand: echo "GitHub has built it already"
+    staticPublishPath: .
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: no-cache
+
+  # The server behind it, which the phone app talks to as well.
+  - type: web
+    name: ajdabiyaplay-api
     runtime: docker
     plan: free
-    # Pick the region nearest to the one of your Supabase project:
-    # frankfurt, virginia, ohio, oregon or singapore.
+    # The nearest to a Supabase project in Europe. The others are virginia, ohio,
+    # oregon and singapore.
     region: frankfurt
     dockerfilePath: ./backend/Dockerfile
     dockerContext: ./backend
@@ -30,6 +44,8 @@ services:
         generateValue: true
       - key: CLIENT_IP_HEADER
         value: CF-Connecting-IP
+      - key: WEB_APP_URL
+        value: https://ajdabiyaplay.onrender.com
       # Supabase: Connect -> Session pooler. Paste that line just as it is.
       - key: DATABASE_URL
         sync: false

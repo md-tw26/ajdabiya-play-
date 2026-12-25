@@ -42,6 +42,13 @@ def supabase_project(url: str) -> str:
     return f"https://{found[1] or found[2]}.supabase.co" if found and "supabase.co" in url else ""
 
 
+def other_poolers(host: str) -> list[str]:
+    """Supabase has a few poolers in every region (aws-0-eu-west-1, aws-1-…). A
+    project lives behind one of them, and the others do not know it."""
+    found = re.fullmatch(r"aws-(\d)-(.+\.pooler\.supabase\.com)", host)
+    return [f"aws-{n}-{found[2]}" for n in "0123" if n != found[1]] if found else []
+
+
 def hint(host: str, problem: str = "") -> str:
     """What to try when the database at `host` answers with `problem`, or not at all."""
     supabase = host.endswith((".supabase.co", ".supabase.com"))

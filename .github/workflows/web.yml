@@ -1,0 +1,51 @@
+# Builds the web version, for iPhones and computers, and keeps it in the branch
+# "web". Render hands that branch out as a site (render.yaml).
+# app/live_server.txt holds the address of the server it talks to.
+name: Web version
+
+on:
+  push:
+    branches: [main]
+    paths: ["app/**", ".github/workflows/web.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: web
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+env:
+  FLUTTER: 3.50.4
+
+jobs:
+  build:
+    name: Build it
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v7
+      - name: Get Flutter
+        working-directory: .
+        run: |
+          git clone --quiet --depth 1 --branch "$FLUTTER" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - name: Build
+        run: |
+          SERVER=$(grep -v '^#' live_server.txt | tr -d '[:space:]')
+          flutter build web --release --no-web-resources-cdn "--dart-define=API_URL=${SERVER:-origin}"
+          du -sh build/web; ls -l build/web
+      - name: Put it in the branch "web"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd build/web
+          git init -q -b web
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Built from ${GITHUB_SHA::7}"
+          git push -q --force "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" web

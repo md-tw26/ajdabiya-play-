@@ -1,3 +1,4 @@
 # The address of your live server, for example https://ajdabiyaplay.onrender.com
 # GitHub and build_apk write it into the app. While there is none, the app asks
 # for the server on the same Wi-Fi.
+https://ajdabiyaplay-api.onrender.com

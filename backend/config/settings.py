@@ -31,6 +31,9 @@ SECRET_KEY = env("SECRET_KEY", default="dev-only-not-secret" if DEBUG else envir
 hosted_as = env("RENDER_EXTERNAL_HOSTNAME", default="")
 ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=["*"] if DEBUG else [hosted_as] if hosted_as else [])
 
+# Where people open the app in a browser, if it lives apart from this server.
+WEB_APP_URL = env("WEB_APP_URL", default="").rstrip("/")
+
 # ------------------------------------------------------------------- apps ----
 
 INSTALLED_APPS = [
@@ -118,6 +121,13 @@ if str(db.get("PORT", "")) == "6543":
 # start-up options; there `manage.py live` sets the same on the database's user.
 if options := env("DB_OPTIONS", default="" if pooler else "-c jit=off"):
     db["OPTIONS"]["options"] = options
+if not DEBUG:
+    # Keeps a quiet connection known to whatever stands between the two machines.
+    for key, value in {"keepalives_idle": 60, "keepalives_interval": 10, "keepalives_count": 3}.items():
+        db["OPTIONS"].setdefault(key, value)
+    # Asks before every use whether the connection still lives. Next door that
+    # costs nothing, and the database may restart whenever it likes.
+    db["CONN_HEALTH_CHECKS"] = str(db.get("HOST", "")).startswith("/")
 # Requests share a few open connections. Opening one takes several trips to the
 # database, which is slow when it is in another building.
 db["CONN_MAX_AGE"] = 0
@@ -216,8 +226,8 @@ SPECTACULAR_SETTINGS = {
     "SCHEMA_PATH_PREFIX": r"/api/v1/",
 }
 
-# The Flutter web build runs on another port while developing.
-CORS_ALLOWED_ORIGINS = env.list("CORS_ALLOWED_ORIGINS", default=[])
+# The web version is on an address of its own, and on another port while developing.
+CORS_ALLOWED_ORIGINS = env.list("CORS_ALLOWED_ORIGINS", default=[WEB_APP_URL] if WEB_APP_URL else [])
 if DEBUG:
     CORS_ALLOWED_ORIGIN_REGEXES = [r"^http://(localhost|127\.0\.0\.1)(:\d+)?$"]
 

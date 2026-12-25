@@ -154,7 +154,7 @@ api = [
 ]
 
 urlpatterns = [
-    path("", lambda request: redirect("/admin/")),
+    path("", lambda request: redirect(settings.WEB_APP_URL or "/admin/")),
     path("api/v1/", include(api)),
     path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
     path("api/docs/", SpectacularSwaggerView.as_view(url_name="schema")),

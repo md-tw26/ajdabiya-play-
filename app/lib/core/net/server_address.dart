@@ -6,6 +6,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 ///
 /// A published app is built with its address:
 /// `flutter build apk --dart-define=API_URL=https://api.example.ly`.
+/// For a web version that the server itself hands out, "origin" stands for
+/// whatever address it was opened at.
 ///
 /// While developing nothing is needed: the app looks for the server on the
 /// same computer. On a real phone the "server address" sheet finds the
@@ -15,7 +17,11 @@ class ServerAddress {
   static const String _built = String.fromEnvironment('API_URL');
   static const String _saved = 'server_address';
 
-  String _base = tidyAddress(_built.isEmpty ? _nearby() : _built);
+  String _base = tidyAddress(switch (_built) {
+    '' => _nearby(),
+    'origin' => Uri.base.origin,
+    _ => _built,
+  });
   bool _told = _built.isNotEmpty;
 
   /// Without a slash at the end: `http://127.0.0.1:8000`.
