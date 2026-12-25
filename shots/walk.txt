@@ -1,0 +1,16 @@
+ 1 no-server-yet
+ 2 server-sheet
+ 3 found-it
+ 4 home
+ 5 pitches
+ 6 pitch
+ 7 times
+ 8 time-chosen
+ 9 payment
+10 booked
+11 messages
+12 writing
+13 sent
+14 shared-link
+15 still-signed-in
+No errors in the phone's log.

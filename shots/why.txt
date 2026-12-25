@@ -1,0 +1,33 @@
+alive:
+runner      4601  183 25.0 7300928 4105772 ?     Sl   00:08   5:13 /usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/qemu-system-x86_64-headless -
+runner      4607  0.0  0.0 173072  4352 ?        Sl   00:08   0:00 /usr/local/lib/android/sdk/emulator/crashpad_handler --no-rate-limit --database=/tm
+memory:
+               total        used        free      shared  buff/cache   available
+Mem:           15983        5404        3959          81        7045       10578
+Swap:           3071           0        3071
+kernel:
+[Fri Dec 25 00:05:57 2026] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[Fri Dec 25 00:07:23 2026] systemd-fstab-generator[1866]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
+[Fri Dec 25 00:07:32 2026] systemd-fstab-generator[2069]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
+[Fri Dec 25 00:07:32 2026] Adding 3145724k swap on /swapfile.  Priority:-1 extents:17 across:154894336k SS
+[Fri Dec 25 00:08:45 2026] kvm: kvm [4601]: vcpu0, guest rIP: 0xffffffffb9f8970f Unhandled WRMSR(0xc0010007) = 0xffff
+[Fri Dec 25 00:09:48 2026] hv_netvsc f8615163-0000-1000-2000-000d3a5df947 eth0: VF slot 1 added
+[Fri Dec 25 00:09:49 2026] hv_pci 00000001-7870-47b5-b203-907d12ca697e: PCI VMBus probing: Using version 0x10004
+[Fri Dec 25 00:09:49 2026] hv_pci 00000001-7870-47b5-b203-907d12ca697e: PCI host bridge to bus 7870:00
+[Fri Dec 25 00:09:49 2026] pci_bus 7870:00: root bus resource [mem 0xfc2000000-0xfc4007fff window]
+[Fri Dec 25 00:09:49 2026] pci_bus 7870:00: No busn resource found for root bus, will use [bus 00-ff]
+[Fri Dec 25 00:09:49 2026] pci 7870:00:00.0: [1414:00ba] type 00 class 0x020000 PCIe Endpoint
+[Fri Dec 25 00:09:49 2026] pci 7870:00:00.0: BAR 0 [mem 0xfc2000000-0xfc3ffffff 64bit pref]
+[Fri Dec 25 00:09:49 2026] pci 7870:00:00.0: BAR 4 [mem 0xfc4000000-0xfc4007fff 64bit pref]
+[Fri Dec 25 00:09:49 2026] pci 7870:00:00.0: enabling Extended Tags
+[Fri Dec 25 00:09:49 2026] pci_bus 7870:00: busn_res: [bus 00-ff] end is updated to 00
+[Fri Dec 25 00:09:49 2026] pci 7870:00:00.0: BAR 0 [mem 0xfc2000000-0xfc3ffffff 64bit pref]: assigned
+[Fri Dec 25 00:09:49 2026] pci 7870:00:00.0: BAR 4 [mem 0xfc4000000-0xfc4007fff 64bit pref]: assigned
+[Fri Dec 25 00:09:49 2026] mana 7870:00:00.0: enabling device (0000 -> 0002)
+[Fri Dec 25 00:09:49 2026] mana 7870:00:00.0: Microsoft Azure Network Adapter protocol version: 0.1.1
+[Fri Dec 25 00:09:49 2026] hv_netvsc f8615163-0000-1000-2000-000d3a5df947 eth0: VF registering: eth1
+[Fri Dec 25 00:09:49 2026] mana 7870:00:00.0 eth1: joined to eth0
+[Fri Dec 25 00:09:49 2026] mana 7870:00:00.0 ens1: renamed from eth1
+[Fri Dec 25 00:09:49 2026] mana 7870:00:00.0 ens1: Configured vPort 0 PD 18 DB 16
+[Fri Dec 25 00:09:49 2026] mana 7870:00:00.0 ens1: Configured steering vPort 0 entries 64
+[Fri Dec 25 00:09:49 2026] hv_netvsc f8615163-0000-1000-2000-000d3a5df947 eth0: Data path switched to VF: ens1
