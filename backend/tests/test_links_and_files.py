@@ -119,11 +119,11 @@ def test_popular_shows_what_people_liked_and_guests_may_look(client, client_of, 
 
 
 @pytest.mark.django_db
-def test_ready_accounts_are_offered_only_while_developing(client, person, settings):
+def test_ready_accounts_are_offered_only_while_trying(client, person, settings):
     person("يوسف", username="youssef.mb")
-    settings.DEBUG = True
+    settings.TRYING = True
     assert client.get(f"{V1}/setup/").json()["demo"][0]["identifier"] == "youssef.mb"
-    settings.DEBUG = False
+    settings.TRYING = False
     assert client.get(f"{V1}/setup/").json()["demo"] == []
 
 

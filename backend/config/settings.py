@@ -10,14 +10,25 @@ from pathlib import Path
 
 import environ
 
+from config.database_url import supabase_project, tidy
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 env = environ.Env()
 environ.Env.read_env(BASE_DIR / ".env")
 
 DEBUG = env.bool("DEBUG", default=False)
+# A trial on the internet: guarded like a live server, but with sample data,
+# test cards, and sign-up codes that the app itself shows, so people can try
+# everything before there is an SMS company. Anyone can enter it: never keep
+# real people or real money there.
+TRIAL = env.bool("TRIAL", default=False)
+TRYING = DEBUG or TRIAL
+
 SECRET_KEY = env("SECRET_KEY", default="dev-only-not-secret" if DEBUG else environ.Env.NOTSET)
-ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=["*"] if DEBUG else [])
+# Render (render.com) tells the server its own name.
+hosted_as = env("RENDER_EXTERNAL_HOSTNAME", default="")
+ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=["*"] if DEBUG else [hosted_as] if hosted_as else [])
 
 # ------------------------------------------------------------------- apps ----
 
@@ -49,6 +60,7 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    "core.middleware.AtTheDoor",
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "corsheaders.middleware.CorsMiddleware",
@@ -80,8 +92,10 @@ TEMPLATES = [
 
 # --------------------------------------------------------------- database ----
 
-if env("DATABASE_URL", default=""):
-    DATABASES = {"default": env.db("DATABASE_URL")}
+# In small letters, so that it is not a setting: it has the password in it.
+database_url = tidy(env("DATABASE_URL", default=""))
+if database_url:
+    DATABASES = {"default": env.db_url_config(database_url)}
 elif DEBUG:
     # Nothing configured on a developer's computer: run a private PostgreSQL
     # from the project folder, so there is nothing to install.
@@ -91,13 +105,22 @@ elif DEBUG:
 else:
     raise environ.ImproperlyConfigured("Set DATABASE_URL to your PostgreSQL server.")
 
-DATABASES["default"]["CONN_MAX_AGE"] = env.int("CONN_MAX_AGE", default=0 if DEBUG else 60)
-DATABASES["default"]["CONN_HEALTH_CHECKS"] = True
+db = DATABASES["default"]
+db.setdefault("OPTIONS", {})
+# Supabase's shared pooler, port 5432 ("session") or 6543 ("transaction").
+pooler = ".pooler.supabase.com" in str(db.get("HOST", ""))
+if str(db.get("PORT", "")) == "6543":
+    db["DISABLE_SERVER_SIDE_CURSORS"] = True
 # PostgreSQL's JIT compiler is for long reports. On the short queries of an app
-# it costs far more than it saves (50 ms on a 1 ms query). Leave DB_OPTIONS empty
-# behind a pooler that refuses start-up options.
-if options := env("DB_OPTIONS", default="-c jit=off"):
-    DATABASES["default"].setdefault("OPTIONS", {})["options"] = options
+# it costs far more than it saves (50 ms on a 1 ms query). A pooler takes no
+# start-up options; there `manage.py live` sets the same on the database's user.
+if options := env("DB_OPTIONS", default="" if pooler else "-c jit=off"):
+    db["OPTIONS"]["options"] = options
+# Requests share a few open connections. Opening one takes several trips to the
+# database, which is slow when it is in another building.
+db["CONN_MAX_AGE"] = 0
+if pool := env.int("DB_POOL", default=0 if DEBUG else 8):
+    db["OPTIONS"]["pool"] = {"min_size": 1, "max_size": pool, "timeout": 15, "max_idle": 300}
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # ------------------------------------------------ cache and live messages ----
@@ -117,13 +140,16 @@ else:
 # Timed work (expired holds, reminders): inside the server while developing, in
 # its own process (`manage.py run_jobs`) on a live server.
 JOBS_IN_SERVER = env.bool("JOBS_IN_SERVER", default=DEBUG)
+# The header in which the host in front of this server puts the visitor's own
+# address, such as CF-Connecting-IP. Empty: see NUM_PROXIES.
+CLIENT_IP_HEADER = env("CLIENT_IP_HEADER", default="")
 
 # --------------------------------------------------------------- accounts ----
 
 AUTH_USER_MODEL = "accounts.User"
 AUTHENTICATION_BACKENDS = ["accounts.backends.IdentifierBackend"]
 PASSWORD_HASHERS = [
-    "django.contrib.auth.hashers.Argon2PasswordHasher",
+    "accounts.hashers.Argon2",
     "django.contrib.auth.hashers.PBKDF2PasswordHasher",
 ]
 AUTH_PASSWORD_VALIDATORS = [
@@ -134,9 +160,9 @@ AUTH_PASSWORD_VALIDATORS = [
 ACCESS_TOKEN_LIFE = timedelta(minutes=env.int("ACCESS_TOKEN_MINUTES", default=60))
 REFRESH_TOKEN_LIFE = timedelta(days=env.int("REFRESH_TOKEN_DAYS", default=60))
 
-# One-time codes. While DEBUG is on every code is OTP_FIXED_CODE, so you can
-# try the app without an SMS provider. `manage.py check --deploy` refuses it.
-OTP_FIXED_CODE = env("OTP_FIXED_CODE", default="123456" if DEBUG else "")
+# One-time codes. While trying things out every code is OTP_FIXED_CODE, so no
+# SMS company is needed. `manage.py check --deploy` refuses it on a live server.
+OTP_FIXED_CODE = env("OTP_FIXED_CODE", default="123456" if TRYING else "")
 SMS_SENDER = env("SMS_SENDER", default="accounts.sms.ConsoleSender")
 
 # ---------------------------------------------------------------- payments ----
@@ -145,7 +171,7 @@ SMS_SENDER = env("SMS_SENDER", default="accounts.sms.ConsoleSender")
 # is for trying things out; "none" hides cards until a company is connected.
 PAYMENT_PROVIDER = env(
     "PAYMENT_PROVIDER",
-    default="wallet.providers.sandbox.SandboxProvider" if DEBUG else "wallet.providers.none.NoCards",
+    default="wallet.providers.sandbox.SandboxProvider" if TRYING else "wallet.providers.none.NoCards",
 )
 PAYMENT_SETTINGS = env.json("PAYMENT_SETTINGS", default={})
 
@@ -204,7 +230,17 @@ STORAGES = {
     "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
     "staticfiles": {"BACKEND": "whitenoise.storage.CompressedStaticFilesStorage"},
 }
-if env("S3_BUCKET", default=""):
+if key := env("SUPABASE_SECRET_KEY", default="").strip():
+    # Photos and clips beside the database, in Supabase Storage.
+    STORAGES["default"] = {
+        "BACKEND": "uploads.supabase.SupabaseStorage",
+        "OPTIONS": {
+            "url": env("SUPABASE_URL", default=supabase_project(database_url)).rstrip("/"),
+            "key": key,
+            "bucket": env("SUPABASE_BUCKET", default="play"),
+        },
+    }
+elif env("S3_BUCKET", default=""):
     # Any S3-compatible storage: AWS, Cloudflare R2, Backblaze, MinIO.
     STORAGES["default"] = {
         "BACKEND": "storages.backends.s3.S3Storage",
@@ -222,7 +258,7 @@ WHITENOISE_USE_FINDERS = DEBUG
 warnings.filterwarnings("ignore", message="StreamingHttpResponse must consume synchronous")
 
 MAX_IMAGE_BYTES = 12 * 1024 * 1024
-MAX_VIDEO_BYTES = 60 * 1024 * 1024
+MAX_VIDEO_BYTES = 50 * 1024 * 1024  # as much as Supabase takes for free
 DATA_UPLOAD_MAX_MEMORY_SIZE = 2 * 1024 * 1024
 FILE_UPLOAD_MAX_MEMORY_SIZE = 5 * 1024 * 1024
 
@@ -237,7 +273,7 @@ USE_TZ = True
 # ---------------------------------------------------------------- security ----
 
 SESSION_COOKIE_HTTPONLY = True
-CSRF_TRUSTED_ORIGINS = env.list("CSRF_TRUSTED_ORIGINS", default=[])
+CSRF_TRUSTED_ORIGINS = env.list("CSRF_TRUSTED_ORIGINS", default=[f"https://{hosted_as}"] if hosted_as else [])
 SECURE_CONTENT_TYPE_NOSNIFF = True
 SECURE_REFERRER_POLICY = "same-origin"
 if not DEBUG:

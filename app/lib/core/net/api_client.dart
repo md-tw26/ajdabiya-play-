@@ -15,7 +15,6 @@ import 'package:flutter/foundation.dart';
 class ApiClient {
   ApiClient({required this.address, required this.store, Dio? dio}) : _dio = dio ?? Dio() {
     _dio.options = BaseOptions(
-      receiveTimeout: const Duration(seconds: 25),
       // Statuses are read below, together with the server's own error code.
       validateStatus: (int? status) => true,
       responseType: ResponseType.json,
@@ -29,6 +28,15 @@ class ApiClient {
 
   SessionKeys? _keys;
   Future<void>? _refreshing;
+  DateTime? _answered;
+
+  /// A free host puts a quiet server to sleep, and waking it takes about a
+  /// minute. So the first question after a pause gets more time.
+  Duration get _patience {
+    final DateTime? last = _answered;
+    final bool awake = last != null && DateTime.now().difference(last) < const Duration(minutes: 10);
+    return Duration(seconds: awake ? 25 : 90);
+  }
 
   /// Called when the server no longer accepts this phone's session.
   VoidCallback? onSignedOut;
@@ -155,8 +163,11 @@ class ApiClient {
   }) async {
     final String? key = keyed ? _keys?.access : null;
     final Object? data = body is Object Function() ? body() : body;
-    // A guess is right at once or not at all, so do not wait long for it.
-    _dio.options.connectTimeout = Duration(seconds: address.guessed ? 3 : 10);
+    // A guess is right at once or not at all, so do not wait long for it. (In a
+    // browser this limit would count until the answer, so it is left out.)
+    _dio.options
+      ..connectTimeout = kIsWeb ? null : Duration(seconds: address.guessed ? 3 : 10)
+      ..receiveTimeout = _patience;
     try {
       final Response<Object?> r = await _dio.request<Object?>(
         '${address.base}/api/v1$path',
@@ -176,6 +187,7 @@ class ApiClient {
         ),
       );
       reachable.value = true;
+      _answered = DateTime.now();
       return r;
     } on DioException catch (problem) {
       reachable.value = false;

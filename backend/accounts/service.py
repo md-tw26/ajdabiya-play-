@@ -9,7 +9,7 @@ from django.db import transaction
 from django.utils import timezone
 
 from accounts import codes, lookup, tokens
-from accounts.models import SIGN_UP_ROLES, AuthSession, CodePurpose, SignInGuard, User
+from accounts.models import SIGN_UP_ROLES, AuthSession, CodePurpose, Role, SignInGuard, User
 from core.errors import ApiError
 from core.models import City
 from core.text import libyan_mobile
@@ -120,6 +120,8 @@ def start_reset(identifier: str):
     """The same answer whether the account exists or not, so this form cannot
     be used to find out who has an account."""
     user = lookup.by_identifier(identifier)
+    if user and (user.is_staff or user.role == Role.ADMIN):
+        user = None  # The team's passwords change on the admin site only.
     return codes.start(CodePurpose.RESET, user.phone if user and user.phone else "", user=user)
 
 

@@ -15,6 +15,7 @@ import 'package:ajdabiya_play/features/auth/onboarding_screen.dart';
 import 'package:ajdabiya_play/features/auth/register_screen.dart';
 import 'package:ajdabiya_play/features/auth/server_sheet.dart';
 import 'package:ajdabiya_play/shared/failure_text.dart';
+import 'package:ajdabiya_play/shared/widgets/after_a_while.dart';
 import 'package:ajdabiya_play/shared/widgets/inline_link.dart';
 import 'package:ajdabiya_play/state/auth_controller.dart';
 import 'package:ajdabiya_play/state/outcome.dart';
@@ -295,6 +296,19 @@ class _LoginScreenState extends State<LoginScreen> {
       builder: (BuildContext context) {
         if (app.auth.setupLoad.failure != null) {
           return _lostServer(context);
+        }
+        if (app.auth.setupLoad.waiting) {
+          return AfterAWhile(
+            child: UiAlert(
+              variant: UiAlertVariant.info,
+              icon: Icons.hourglass_top_rounded,
+              title: context.t('نوقظ الخادم…', 'Waking the server…'),
+              description: context.t(
+                'بعد فترة هدوء يحتاج نحو دقيقة ليبدأ.',
+                'After a quiet while it needs about a minute to start.',
+              ),
+            ),
+          );
         }
         final List<DemoAccount> demo = app.auth.rules.demo;
         if (demo.isEmpty) {

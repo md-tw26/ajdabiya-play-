@@ -11,6 +11,7 @@ import random
 from datetime import datetime, timedelta
 from pathlib import Path
 
+from django.contrib.auth.hashers import make_password
 from django.db import transaction
 from django.utils import timezone
 
@@ -70,9 +71,10 @@ class Build:
 
 
 @transaction.atomic
-def fill() -> Build:
+def fill(admin_password: str | None = PASSWORD) -> Build:
+    """`admin_password`: on a trial that others can reach it must be a secret."""
     b = Build()
-    _people(b)
+    _people(b, admin_password)
     _teams(b)
     _venues(b)
     add_posts(b)
@@ -90,7 +92,8 @@ def fill() -> Build:
 # ---------------------------------------------------------------- people ----
 
 
-def _people(b: Build) -> None:
+def _people(b: Build, admin_password: str | None) -> None:
+    hashed = make_password(PASSWORD)  # once: this is slow on purpose
     for i, row in enumerate(b.data["users"]):
         joined = b.ago(row["days"] * 1440 + i)
         user = User(
@@ -118,12 +121,12 @@ def _people(b: Build) -> None:
             user.phone = None
             user.set_unusable_password()
         else:
-            user.set_password(PASSWORD)
+            user.password = hashed
         user.save()
         b.users[row["id"]] = user
         if user.role in (Role.PLAYER, Role.CAPTAIN):
             PlayerStats.objects.create(user=user, earlier=row["stats"], **row["stats"])
-    admin = User.objects.create_superuser("+218910000000", PASSWORD, name="مدير التجربة", username="admin")
+    admin = User.objects.create_superuser(None, admin_password, name="مدير التجربة", username="admin")
     admin.profile_done = True
     admin.save()
 

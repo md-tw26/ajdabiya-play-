@@ -31,7 +31,7 @@ def _challenge(challenge: CodeChallenge, *, show_phone: bool = True) -> dict:
         "expires_in": int(codes.LIFE.total_seconds()),
         "resend_in": int(codes.RESEND_AFTER.total_seconds()),
     }
-    if settings.OTP_FIXED_CODE:
+    if settings.OTP_FIXED_CODE and settings.TRYING:
         out["test_code"] = settings.OTP_FIXED_CODE
     return out
 

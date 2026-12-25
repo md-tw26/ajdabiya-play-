@@ -9,6 +9,10 @@ from django.core.checks import Error, Tags, Warning, register
 @register(Tags.security, deploy=True)
 def ready_for_real_people(app_configs, **kwargs):
     problems = []
+    if settings.TRIAL:
+        problems.append(
+            Error("TRIAL is on: anyone can enter with a sample account or the code 123456.", id="play.E004")
+        )
     if settings.OTP_FIXED_CODE:
         problems.append(Error("OTP_FIXED_CODE is set: anyone could sign up with any number.", id="play.E001"))
     if settings.SMS_SENDER.endswith("ConsoleSender"):

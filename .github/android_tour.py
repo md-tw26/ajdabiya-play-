@@ -12,6 +12,7 @@ error in the phone's log.
 """
 
 import json
+import os
 import re
 import subprocess
 import sys
@@ -28,8 +29,11 @@ shots = Path("shots")
 count = 0
 
 
-def adb(*args, check=True):
-    done = subprocess.run(["adb", *args], capture_output=True, timeout=180)
+def adb(*args, check=True, wait=60):
+    try:
+        done = subprocess.run(["adb", *args], capture_output=True, timeout=wait, check=False)
+    except subprocess.TimeoutExpired:
+        raise SystemExit(f"The phone stopped answering at: adb {' '.join(args)}") from None
     if check and done.returncode:
         raise SystemExit(f"adb {' '.join(args)}\n{done.stdout.decode()}{done.stderr.decode()}")
     return done.stdout
@@ -127,11 +131,22 @@ def wall(up):
     subprocess.run(["sudo", "iptables", "-I" if up else "-D", "INPUT", *WALL], check=True)
 
 
+def wait_for_wifi():
+    for _ in range(60):
+        if "inet " in shell("ip -4 addr show wlan0", check=False):
+            time.sleep(3)
+            return
+        time.sleep(1)
+    raise SystemExit("The phone did not join its Wi-Fi")
+
+
 def open_app():
-    shell("am", "start", "-W", "-n", SCREEN)
+    # FLUTTER_FLAGS works in debug and profile builds only.
+    shell("am", "start", "-W", "-n", SCREEN, *os.environ.get("FLUTTER_FLAGS", "").split())
 
 
 def meet_the_server():
+    wait_for_wifi()
     wall(up=True)
     try:
         open_app()
@@ -161,6 +176,7 @@ def book_a_pitch():
     tap("أرينا أجدابيا المغطاة", rest=2.5)
     picture("pitch")
     tap("احجز الآن", rest=2.5)
+    picture("times")
     days = [t for t in look() if t.works and re.match(r"\S+ \d+ \S+( \d{4})?\n", t.words)]
     touch(days[2], rest=2)  # the day after tomorrow has free hours
     hours = [t for t in look() if t.works and re.match(r"\d+:00 [صم]", t.words)]
@@ -176,19 +192,32 @@ def book_a_pitch():
     to_the_bar()
 
 
+def keyboard_is_open():
+    return "mInputShown=true" in shell("dumpsys", "input_method", check=False)
+
+
 def write_a_message():
     tap("الرسائل", low=True, rest=2.5)
     picture("messages")
     tap("نسور أجدابيا", rest=2.5)
-    find("إرسال")
-    touch([t for t in look() if t.box][-1])
+    find("أرسل كرة")
+    for _ in range(3):
+        box = [t for t in look() if t.box][-1]
+        print(f"   the box is at {box.x},{box.y}")
+        touch(box, rest=2.5)
+        if keyboard_is_open():
+            break
+    else:
+        picture("no-keyboard")
+        raise SystemExit("The keyboard does not open in a chat")
     shell("input", "text", "Salam%sfrom%sAndroid")
     time.sleep(1)
     picture("writing")
     tap("إرسال", rest=2)
     find("Salam from Android")
     picture("sent")
-    back()  # the keyboard
+    if keyboard_is_open():
+        back()
     to_the_bar()
 
 
@@ -211,21 +240,28 @@ def start_again():
     picture("still-signed-in")
 
 
-def trouble():
-    log = adb("logcat", "-d", "-v", "brief").decode(errors="replace").splitlines()
-    return [n for n in log if re.search(rf"E/flutter|FATAL EXCEPTION|ANR in {APP}", n)][:60]
+def trouble(log):
+    lines = log.read_text(errors="replace").splitlines()
+    bad = re.compile(rf"E/flutter|FATAL EXCEPTION|ANR in {APP}")
+    # The emulator's graphics report "Success" as an error.
+    return [n for n in lines if bad.search(n) and "EGL Error: Success" not in n][:60]
 
 
 if __name__ == "__main__":
     shots = Path(sys.argv[2])
     shots.mkdir(parents=True, exist_ok=True)
-    adb("install", "-r", sys.argv[1])
+    adb("install", "-r", sys.argv[1], wait=180)
     shell("settings", "put", "global", "window_animation_scale", "0")
     adb("logcat", "-c")
-    try:
-        for step in (meet_the_server, sign_in, book_a_pitch, write_a_message, follow_a_link, start_again):
-            step()
-    finally:
-        problems = trouble()
-        print("\n".join(problems) or "No errors in the phone's log.")
+    log = shots / "phone.log"
+    with log.open("wb") as file:
+        listening = subprocess.Popen(["adb", "logcat", "-v", "brief"], stdout=file)
+        try:
+            for step in (meet_the_server, sign_in, book_a_pitch, write_a_message, follow_a_link, start_again):
+                step()
+        finally:
+            time.sleep(1)
+            listening.kill()
+            problems = trouble(log)
+            print("\n".join(problems) or "No errors in the phone's log.")
     sys.exit(bool(problems))

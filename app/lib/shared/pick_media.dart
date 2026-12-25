@@ -10,7 +10,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:video_player/video_player.dart';
 
 /// What the server takes for a clip (settings.MAX_VIDEO_BYTES).
-const int _mostClipBytes = 60 * 1024 * 1024;
+const int _mostClipBytes = 50 * 1024 * 1024;
 
 final ImagePicker _picker = ImagePicker();
 
@@ -57,8 +57,8 @@ Future<List<OutgoingFile>> pickPhotos(BuildContext context, {required int most})
 Future<OutgoingFile?> pickClip(BuildContext context) async {
   final String refused = _refused(context);
   final String tooBig = context.t(
-    'المقطع أكبر من 60 ميغابايت. اختر مقطعاً أقصر.',
-    'The clip is over 60 MB. Choose a shorter one.',
+    'المقطع أكبر من 50 ميغابايت. اختر مقطعاً أقصر.',
+    'The clip is over 50 MB. Choose a shorter one.',
   );
   final ImageSource? source = await _source(context, context.t('إضافة مقطع', 'Add a clip'), video: true);
   if (source == null) {

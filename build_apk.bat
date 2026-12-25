@@ -1,8 +1,8 @@
 @echo off
 rem Builds AjdabiyaPlay.apk for Android phones, in this folder.
 rem Needs Flutter and the Android SDK (it comes with Android Studio).
-rem   build_apk.bat                          a copy for trying on the same Wi-Fi
-rem   build_apk.bat https://api.example.ly   a copy tied to your live server
+rem With an address in app\live_server.txt the copy is tied to that server.
+rem Without one it is for trying: it looks for the server on the same Wi-Fi.
 setlocal
 cd /d "%~dp0app"
 where flutter >nul 2>nul
@@ -11,9 +11,11 @@ if errorlevel 1 goto noflutter
 echo Building the app. The first time takes several minutes...
 call flutter pub get
 if errorlevel 1 goto failed
-if "%~1"=="" goto trial
+set "SERVER=%~1"
+if "%SERVER%"=="" for /f "usebackq eol=# tokens=*" %%a in ("live_server.txt") do set "SERVER=%%a"
+if "%SERVER%"=="" goto trial
 
-call flutter build apk --release --target-platform android-arm,android-arm64 "--dart-define=API_URL=%~1"
+call flutter build apk --release --target-platform android-arm,android-arm64 "--dart-define=API_URL=%SERVER%"
 if errorlevel 1 goto failed
 copy /y "build\app\outputs\flutter-apk\app-release.apk" "..\AjdabiyaPlay.apk" >nul
 if errorlevel 1 goto failed

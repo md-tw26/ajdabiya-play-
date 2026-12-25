@@ -1,0 +1,38 @@
+# Runs the server on Render (render.com) with the database on Supabase. Free.
+#
+#   https://render.com/deploy?repo=https://github.com/md-tw26/ajdabiya-play-
+#
+# Render reads this file and asks for the values marked "sync: false". Type
+# them there and nowhere else: they are secrets. README.md says where each is.
+services:
+  - type: web
+    name: ajdabiyaplay
+    runtime: docker
+    plan: free
+    # Pick the region nearest to the one of your Supabase project:
+    # frankfurt, virginia, ohio, oregon or singapore.
+    region: frankfurt
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    dockerCommand: python manage.py live
+    healthCheckPath: /healthz
+    buildFilter:
+      paths: [backend/**, render.yaml]
+    envVars:
+      # A trial: sample data, test cards, and sign-up codes that the app shows.
+      # Before real people come: delete this line and set SMS_SENDER.
+      - key: TRIAL
+        value: "1"
+      - key: SECRET_KEY
+        generateValue: true
+      # The password of "admin" on /admin/. Render makes it up and shows it to you.
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: CLIENT_IP_HEADER
+        value: CF-Connecting-IP
+      # Supabase: Connect -> Session pooler, with your database password in it.
+      - key: DATABASE_URL
+        sync: false
+      # Supabase: Settings -> API Keys -> Secret keys. For photos and clips.
+      - key: SUPABASE_SECRET_KEY
+        sync: false

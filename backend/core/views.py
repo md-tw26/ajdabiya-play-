@@ -42,15 +42,15 @@ def setup(request):
             },
             # The app shows every time on Libya's clock, wherever the phone is.
             "utc_offset_minutes": int(timezone.localtime().utcoffset().total_seconds() // 60),
-            "test_mode": settings.DEBUG,
-            "demo": _demo_accounts() if settings.DEBUG else [],
+            "test_mode": settings.TRYING,
+            "demo": _demo_accounts() if settings.TRYING else [],
         }
     )
 
 
 def _demo_accounts() -> list[dict]:
-    """While developing with the sample data, the sign-in screen offers one
-    account of each kind. A live server never answers with this."""
+    """While trying things out with the sample data, the sign-in screen offers
+    one account of each kind. A live server never answers with this."""
     from accounts.models import User
     from core.demo.build import PASSWORD, SHOWCASE
 

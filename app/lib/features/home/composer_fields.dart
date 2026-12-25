@@ -145,7 +145,7 @@ class MediaField extends StatelessWidget {
               const SizedBox(height: 4),
               Text(
                 clip
-                    ? context.t('حتى دقيقة أو 60 ميغابايت', 'Up to a minute or 60 MB')
+                    ? context.t('حتى دقيقة أو 50 ميغابايت', 'Up to a minute or 50 MB')
                     : context.t('من المعرض أو الكاميرا', 'From the gallery or the camera'),
                 style: context.tMutedSm,
               ),

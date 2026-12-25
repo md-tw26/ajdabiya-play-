@@ -1,8 +1,8 @@
 # Builds AjdabiyaPlay.apk and tries it on an Android emulator against the real server.
 #
 # The finished file is on the repository's page, under Releases.
-# To build a copy tied to your live server: Actions -> Android APK -> Run workflow,
-# and type its address (https://api.example.ly).
+# app/live_server.txt holds the address of the live server. While it is empty the
+# copy is for trying: it looks for the server on the same Wi-Fi.
 name: Android APK
 
 on:
@@ -10,10 +10,6 @@ on:
     branches: [main]
     paths: ["app/**", "backend/**", ".github/**"]
   workflow_dispatch:
-    inputs:
-      server:
-        description: "Address of the live server (empty: a copy for trying on the same Wi-Fi)"
-        required: false
 
 concurrency:
   group: android-apk
@@ -59,18 +55,18 @@ jobs:
       - name: Test
         run: flutter test
       - name: Build for phones
-        env:
-          SERVER: ${{ inputs.server }}
         run: |
           phones="android-arm,android-arm64"
+          SERVER=$(grep -v '^#' live_server.txt | tr -d '[:space:]')
           if [ -n "$SERVER" ]; then kind="--dart-define=API_URL=$SERVER"; else kind="--android-project-arg=trial=true"; fi
           flutter build apk --release --target-platform "$phones" "$kind"
           mv build/app/outputs/flutter-apk/app-release.apk AjdabiyaPlay.apk
           ls -l AjdabiyaPlay.apk
       - name: Build for the emulator
         run: |
-          flutter build apk --release --target-platform android-x64 --android-project-arg=trial=true
-          mv build/app/outputs/flutter-apk/app-release.apk emulator.apk
+          # A profile build, because only that takes FLUTTER_FLAGS (see below).
+          flutter build apk --profile --target-platform android-x64
+          mv build/app/outputs/flutter-apk/app-profile.apk emulator.apk
       - uses: actions/upload-artifact@v7
         with:
           name: apk
@@ -103,16 +99,20 @@ jobs:
           export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"
           # Without this the two tools look for the phone in different folders.
           export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"
-          image="system-images;android-34;default;x86_64"
+          image="system-images;android-30;default;x86_64"
           yes 2>/dev/null | sdkmanager --licenses > /dev/null || true
           sdkmanager --install emulator platform-tools "$image" > /dev/null
           echo no | avdmanager create avd --force --name phone --package "$image" --device pixel_6
           emulator -accel-check || true
-          nohup emulator -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 > emulator.log 2>&1 &
+          nohup emulator -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 -cores 4 > emulator.log 2>&1 &
           timeout 420 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 1; done' \
             || { tail -40 emulator.log; exit 1; }
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
       - name: Walk through the app
+        env:
+          # The emulator has no graphics card, and its stand-in crashes under
+          # Flutter's newer renderer (Impeller). Phones are not affected.
+          FLUTTER_FLAGS: --ez enable-impeller false
         run: python .github/android_tour.py emulator.apk shots
       - uses: actions/upload-artifact@v7
         if: always()

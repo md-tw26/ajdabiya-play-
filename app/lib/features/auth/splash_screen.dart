@@ -3,6 +3,7 @@ import 'package:ajdabiya_play/core/theme/app_palette.dart';
 import 'package:ajdabiya_play/core/theme/material.dart';
 import 'package:ajdabiya_play/core/ui/ui.dart';
 import 'package:ajdabiya_play/features/auth/auth_backdrop.dart';
+import 'package:ajdabiya_play/shared/widgets/after_a_while.dart';
 import 'package:ajdabiya_play/shared/widgets/brand_mark.dart';
 import 'package:ajdabiya_play/shared/widgets/wordmark.dart';
 
@@ -71,7 +72,20 @@ class SplashScreen extends StatelessWidget {
                       UiProgress(value: v, height: 4, gradient: true),
                 ),
               ),
-              const SizedBox(height: 40),
+              SizedBox(
+                height: 64,
+                child: AfterAWhile(
+                  child: Center(
+                    child: Text(
+                      context.t(
+                        'نوقظ الخادم… قد يستغرق هذا دقيقة',
+                        'Waking the server… this can take a minute',
+                      ),
+                      style: context.tMutedSm,
+                    ),
+                  ),
+                ),
+              ),
             ],
           ),
         ),
