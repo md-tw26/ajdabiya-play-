@@ -241,11 +241,15 @@ def start_again():
     picture("still-signed-in")
 
 
+# About the emulator, not the app: its graphics report "Success" as an error,
+# and now and then its clock gives a picture an earlier time than the last one.
+HARMLESS = re.compile("EGL Error: Success|Reported frame time is older than the last one")
+
+
 def trouble(log):
     lines = log.read_text(errors="replace").splitlines()
     bad = re.compile(rf"E/flutter|FATAL EXCEPTION|ANR in {APP}")
-    # The emulator's graphics report "Success" as an error.
-    return [n for n in lines if bad.search(n) and "EGL Error: Success" not in n][:60]
+    return [n for n in lines if bad.search(n) and not HARMLESS.search(n)][:60]
 
 
 if __name__ == "__main__":
