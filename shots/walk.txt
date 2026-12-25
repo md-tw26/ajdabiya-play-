@@ -1,0 +1,10 @@
+ 1 no-server-yet
+ 2 server-sheet
+ 3 found-it
+ 4 home
+ 5 pitches
+ 6 pitch
+No errors in the phone's log.
+adb exec-out screencap -p
+error: closed
+

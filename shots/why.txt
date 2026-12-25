@@ -1,0 +1,31 @@
+alive:
+memory:
+               total        used        free      shared  buff/cache   available
+Mem:           15983        1491       10227          78        4687       14491
+Swap:           3071           0        3071
+kernel:
+[Fri Dec 25 00:03:42 2026] mana 7870:00:00.0 ens1: Configured steering vPort 0 entries 64
+[Fri Dec 25 00:03:42 2026] hv_netvsc f8615163-0000-1000-2000-7ced8dcab9b8 eth0: Data path switched to VF: ens1
+[Fri Dec 25 00:03:42 2026] mana 7870:00:00.0 mana_0: Port: 1 Link ACTIVE
+[Fri Dec 25 00:03:43 2026] EXT4-fs (nvme0n1p1): resizing filesystem from 19370235 to 39031035 blocks
+[Fri Dec 25 00:03:44 2026] EXT4-fs (nvme0n1p1): resized filesystem to 39031035
+[Fri Dec 25 00:03:44 2026] ephemeral0: Can't lookup blockdev
+[Fri Dec 25 00:03:44 2026] systemd-fstab-generator[851]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
+[Fri Dec 25 00:03:45 2026] kauditd_printk_skb: 175 callbacks suppressed
+[Fri Dec 25 00:03:45 2026] audit: type=1400 audit(1798157025.427:186): apparmor="STATUS" operation="profile_replace" info="same as current profile, skipping" profile="unconfined" name="rsyslogd" pid=972 comm="apparmor_parser"
+[Fri Dec 25 00:03:45 2026] ephemeral0: Can't lookup blockdev
+[Fri Dec 25 00:03:45 2026] audit: type=1400 audit(1798157025.595:187): apparmor="DENIED" operation="sendmsg" class="file" profile="systemd-detect-virt" name="/att/systemd-detect-virt/run/systemd/journal/socket" pid=1108 comm="systemd-detect-" requested_mask="w" denied_mask="w" fsuid=0 ouid=0
+[Fri Dec 25 00:03:45 2026] audit: type=1400 audit(1798157025.595:188): apparmor="DENIED" operation="capable" class="cap" profile="systemd-detect-virt" pid=1108 comm="systemd-detect-" capability=38  capname="perfmon"
+[Fri Dec 25 00:03:45 2026] audit: type=1400 audit(1798157025.601:189): apparmor="DENIED" operation="sendmsg" class="file" profile="systemd-detect-virt" name="/att/systemd-detect-virt/run/systemd/notify" pid=1108 comm="systemd-detect-" requested_mask="w" denied_mask="w" fsuid=0 ouid=0
+[Fri Dec 25 00:03:45 2026] block nvme0n1: No UUID available providing old NGUID
+[Fri Dec 25 00:03:45 2026] loop0: detected capacity change from 0 to 8
+[Fri Dec 25 00:03:45 2026] NET: Registered PF_QIPCRTR protocol family
+[Fri Dec 25 00:03:46 2026] audit: type=1400 audit(1798157025.962:190): apparmor="STATUS" operation="profile_replace" info="same as current profile, skipping" profile="unconfined" name="/usr/lib/snapd/snap-confine" pid=1276 comm="apparmor_parser"
+[Fri Dec 25 00:03:46 2026] audit: type=1400 audit(1798157026.250:191): apparmor="STATUS" operation="profile_load" profile="unconfined" name="docker-default" pid=1441 comm="apparmor_parser"
+[Fri Dec 25 00:03:46 2026] Initializing XFRM netlink socket
+[Fri Dec 25 00:03:46 2026] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[Fri Dec 25 00:03:46 2026] systemd-fstab-generator[1726]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
+[Fri Dec 25 00:03:46 2026] systemd-fstab-generator[1833]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
+[Fri Dec 25 00:03:47 2026] Adding 3145724k swap on /swapfile.  Priority:-1 extents:4 across:67854332k SS
+[Fri Dec 25 00:04:26 2026] hv_balloon: Max. dynamic memory size: 16384 MB
+[Fri Dec 25 00:05:10 2026] kvm: kvm [4409]: vcpu0, guest rIP: 0xffffffffba860805 Unhandled WRMSR(0xc0010007) = 0xffff
