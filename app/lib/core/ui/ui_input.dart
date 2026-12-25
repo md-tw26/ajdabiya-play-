@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'package:ajdabiya_play/core/theme/material.dart';
 import 'package:ajdabiya_play/core/ui/ui_tokens.dart';
 import 'package:flutter/services.dart'
-    show FilteringTextInputFormatter, LengthLimitingTextInputFormatter, TextInputFormatter;
+    show FilteringTextInputFormatter, LengthLimitingTextInputFormatter, SystemChannels, TextInputFormatter;
 
 /// The fields here draw their own box. Without this the theme's border would
 /// show up a second time, around the text.
@@ -261,6 +261,21 @@ class _UiTextFieldState extends State<UiTextField> {
     super.dispose();
   }
 
+  /// A tap inside the box but beside the text field itself: on the icon, or in
+  /// the empty room under a short text. It means the field all the same.
+  void _enter() {
+    widget.onTap?.call();
+    if (widget.readOnly) {
+      return;
+    }
+    if (_focus.hasFocus) {
+      // The keyboard was put away with "back": bring it up again.
+      SystemChannels.textInput.invokeMethod<void>('TextInput.show');
+    } else {
+      _focus.requestFocus();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final UiPalette p = context.ui;
@@ -278,6 +293,11 @@ class _UiTextFieldState extends State<UiTextField> {
       height: 1.4,
       color: p.foreground,
     );
+
+    final Widget? eye = widget.isPassword
+        ? _EyeToggle(obscured: _obscured, onPressed: () => setState(() => _obscured = !_obscured))
+        : null;
+    final Widget? trailing = widget.trailing ?? eye;
 
     final Widget input = TextField(
       controller: _controller,
@@ -309,24 +329,26 @@ class _UiTextFieldState extends State<UiTextField> {
         required int? maxLength,
       }) => null,
       decoration: _bare.copyWith(
+        // The room around the text belongs to the field, so that it takes taps.
+        contentPadding: EdgeInsetsDirectional.fromSTEB(
+          widget.leading != null ? 10 : 14,
+          11,
+          trailing != null ? 4 : 14,
+          11,
+        ),
         hintText: widget.hint,
         hintTextDirection: widget.textDirection,
         hintStyle: style.copyWith(color: context.appColorsMuted),
       ),
     );
 
-    final Widget? eye = widget.isPassword
-        ? _EyeToggle(obscured: _obscured, onPressed: () => setState(() => _obscured = !_obscured))
-        : null;
-    final Widget? trailing = widget.trailing ?? eye;
-
     final Widget box = AnimatedContainer(
       duration: UiMotion.fast,
       curve: UiMotion.curve,
       constraints: BoxConstraints(minHeight: tall ? 88 : 46),
       padding: EdgeInsetsDirectional.only(
-        start: widget.leading != null ? 12 : 14,
-        end: trailing != null ? 4 : 14,
+        start: widget.leading != null ? 12 : 0,
+        end: trailing != null ? 4 : 0,
       ),
       decoration: BoxDecoration(
         color: widget.enabled ? p.solid(p.dark ? const Color(0x0AFFFFFF) : p.background) : p.muted,
@@ -348,26 +370,28 @@ class _UiTextFieldState extends State<UiTextField> {
                 ),
               ),
             ),
-            const SizedBox(width: 10),
           ],
           Expanded(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 11),
-              child: Semantics(label: widget.label, child: input),
-            ),
+            child: Semantics(label: widget.label, child: input),
           ),
-          if (trailing != null) ...<Widget>[
-            const SizedBox(width: 4),
+          if (trailing != null)
             IconTheme.merge(
               data: IconThemeData(size: 19, color: p.mutedForeground),
               child: trailing,
             ),
-          ],
         ],
       ),
     );
 
-    final Widget framed = Opacity(opacity: widget.enabled ? 1 : 0.6, child: box);
+    final Widget framed = Opacity(
+      opacity: widget.enabled ? 1 : 0.6,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        excludeFromSemantics: true,
+        onTap: widget.enabled ? _enter : null,
+        child: box,
+      ),
+    );
 
     return UiField(
       label: widget.label,
